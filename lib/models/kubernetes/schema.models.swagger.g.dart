@@ -1032,6 +1032,119 @@ Map<String, dynamic> _$IoFluxcdToolkitKustomizeV1KustomizationListToJson(
   'metadata': instance.metadata?.toJson(),
 };
 
+IoFluxcdToolkitNotificationV1Alert _$IoFluxcdToolkitNotificationV1AlertFromJson(
+  Map<String, dynamic> json,
+) => IoFluxcdToolkitNotificationV1Alert(
+  apiVersion: json['apiVersion'] as String?,
+  kind: json['kind'] as String?,
+  metadata: json['metadata'] == null
+      ? null
+      : IoK8sApimachineryPkgApisMetaV1ObjectMeta.fromJson(
+          json['metadata'] as Map<String, dynamic>,
+        ),
+  spec: json['spec'] == null
+      ? null
+      : IoFluxcdToolkitNotificationV1Alert$Spec.fromJson(
+          json['spec'] as Map<String, dynamic>,
+        ),
+);
+
+Map<String, dynamic> _$IoFluxcdToolkitNotificationV1AlertToJson(
+  IoFluxcdToolkitNotificationV1Alert instance,
+) => <String, dynamic>{
+  'apiVersion': instance.apiVersion,
+  'kind': instance.kind,
+  'metadata': instance.metadata?.toJson(),
+  'spec': instance.spec?.toJson(),
+};
+
+IoFluxcdToolkitNotificationV1AlertList
+_$IoFluxcdToolkitNotificationV1AlertListFromJson(Map<String, dynamic> json) =>
+    IoFluxcdToolkitNotificationV1AlertList(
+      apiVersion: json['apiVersion'] as String?,
+      items:
+          (json['items'] as List<dynamic>?)
+              ?.map(
+                (e) => IoFluxcdToolkitNotificationV1Alert.fromJson(
+                  e as Map<String, dynamic>,
+                ),
+              )
+              .toList() ??
+          [],
+      kind: json['kind'] as String?,
+      metadata: json['metadata'] == null
+          ? null
+          : IoK8sApimachineryPkgApisMetaV1ListMeta.fromJson(
+              json['metadata'] as Map<String, dynamic>,
+            ),
+    );
+
+Map<String, dynamic> _$IoFluxcdToolkitNotificationV1AlertListToJson(
+  IoFluxcdToolkitNotificationV1AlertList instance,
+) => <String, dynamic>{
+  'apiVersion': instance.apiVersion,
+  'items': instance.items.map((e) => e.toJson()).toList(),
+  'kind': instance.kind,
+  'metadata': instance.metadata?.toJson(),
+};
+
+IoFluxcdToolkitNotificationV1Provider
+_$IoFluxcdToolkitNotificationV1ProviderFromJson(Map<String, dynamic> json) =>
+    IoFluxcdToolkitNotificationV1Provider(
+      apiVersion: json['apiVersion'] as String?,
+      kind: json['kind'] as String?,
+      metadata: json['metadata'] == null
+          ? null
+          : IoK8sApimachineryPkgApisMetaV1ObjectMeta.fromJson(
+              json['metadata'] as Map<String, dynamic>,
+            ),
+      spec: json['spec'] == null
+          ? null
+          : IoFluxcdToolkitNotificationV1Provider$Spec.fromJson(
+              json['spec'] as Map<String, dynamic>,
+            ),
+    );
+
+Map<String, dynamic> _$IoFluxcdToolkitNotificationV1ProviderToJson(
+  IoFluxcdToolkitNotificationV1Provider instance,
+) => <String, dynamic>{
+  'apiVersion': instance.apiVersion,
+  'kind': instance.kind,
+  'metadata': instance.metadata?.toJson(),
+  'spec': instance.spec?.toJson(),
+};
+
+IoFluxcdToolkitNotificationV1ProviderList
+_$IoFluxcdToolkitNotificationV1ProviderListFromJson(
+  Map<String, dynamic> json,
+) => IoFluxcdToolkitNotificationV1ProviderList(
+  apiVersion: json['apiVersion'] as String?,
+  items:
+      (json['items'] as List<dynamic>?)
+          ?.map(
+            (e) => IoFluxcdToolkitNotificationV1Provider.fromJson(
+              e as Map<String, dynamic>,
+            ),
+          )
+          .toList() ??
+      [],
+  kind: json['kind'] as String?,
+  metadata: json['metadata'] == null
+      ? null
+      : IoK8sApimachineryPkgApisMetaV1ListMeta.fromJson(
+          json['metadata'] as Map<String, dynamic>,
+        ),
+);
+
+Map<String, dynamic> _$IoFluxcdToolkitNotificationV1ProviderListToJson(
+  IoFluxcdToolkitNotificationV1ProviderList instance,
+) => <String, dynamic>{
+  'apiVersion': instance.apiVersion,
+  'items': instance.items.map((e) => e.toJson()).toList(),
+  'kind': instance.kind,
+  'metadata': instance.metadata?.toJson(),
+};
+
 IoFluxcdToolkitNotificationV1Receiver
 _$IoFluxcdToolkitNotificationV1ReceiverFromJson(Map<String, dynamic> json) =>
     IoFluxcdToolkitNotificationV1Receiver(
@@ -2739,25 +2852,23 @@ IoK8sApiAppsV1ControllerRevision _$IoK8sApiAppsV1ControllerRevisionFromJson(
   Map<String, dynamic> json,
 ) => IoK8sApiAppsV1ControllerRevision(
   apiVersion: json['apiVersion'] as String?,
-  data: json['data'] == null
-      ? null
-      : IoK8sApimachineryPkgRuntimeRawExtension.fromJson(
-          json['data'] as Map<String, dynamic>,
-        ),
+  data: IoK8sApimachineryPkgRuntimeRawExtension.fromJson(
+    json['data'] as Map<String, dynamic>,
+  ),
   kind: json['kind'] as String?,
   metadata: json['metadata'] == null
       ? null
       : IoK8sApimachineryPkgApisMetaV1ObjectMeta.fromJson(
           json['metadata'] as Map<String, dynamic>,
         ),
-  revision: (json['revision'] as num).toInt(),
+  revision: (json['revision'] as num?)?.toInt(),
 );
 
 Map<String, dynamic> _$IoK8sApiAppsV1ControllerRevisionToJson(
   IoK8sApiAppsV1ControllerRevision instance,
 ) => <String, dynamic>{
   'apiVersion': instance.apiVersion,
-  'data': instance.data?.toJson(),
+  'data': instance.data.toJson(),
   'kind': instance.kind,
   'metadata': instance.metadata?.toJson(),
   'revision': instance.revision,
@@ -2803,11 +2914,9 @@ IoK8sApiAppsV1DaemonSet _$IoK8sApiAppsV1DaemonSetFromJson(
       : IoK8sApimachineryPkgApisMetaV1ObjectMeta.fromJson(
           json['metadata'] as Map<String, dynamic>,
         ),
-  spec: json['spec'] == null
-      ? null
-      : IoK8sApiAppsV1DaemonSetSpec.fromJson(
-          json['spec'] as Map<String, dynamic>,
-        ),
+  spec: IoK8sApiAppsV1DaemonSetSpec.fromJson(
+    json['spec'] as Map<String, dynamic>,
+  ),
   status: json['status'] == null
       ? null
       : IoK8sApiAppsV1DaemonSetStatus.fromJson(
@@ -2821,7 +2930,7 @@ Map<String, dynamic> _$IoK8sApiAppsV1DaemonSetToJson(
   'apiVersion': instance.apiVersion,
   'kind': instance.kind,
   'metadata': instance.metadata?.toJson(),
-  'spec': instance.spec?.toJson(),
+  'spec': instance.spec.toJson(),
   'status': instance.status?.toJson(),
 };
 
@@ -2833,8 +2942,8 @@ IoK8sApiAppsV1DaemonSetCondition _$IoK8sApiAppsV1DaemonSetConditionFromJson(
       : DateTime.parse(json['lastTransitionTime'] as String),
   message: json['message'] as String?,
   reason: json['reason'] as String?,
-  status: json['status'] as String,
-  type: json['type'] as String,
+  status: json['status'] as String?,
+  type: json['type'] as String?,
 );
 
 Map<String, dynamic> _$IoK8sApiAppsV1DaemonSetConditionToJson(
@@ -2973,11 +3082,9 @@ IoK8sApiAppsV1Deployment _$IoK8sApiAppsV1DeploymentFromJson(
       : IoK8sApimachineryPkgApisMetaV1ObjectMeta.fromJson(
           json['metadata'] as Map<String, dynamic>,
         ),
-  spec: json['spec'] == null
-      ? null
-      : IoK8sApiAppsV1DeploymentSpec.fromJson(
-          json['spec'] as Map<String, dynamic>,
-        ),
+  spec: IoK8sApiAppsV1DeploymentSpec.fromJson(
+    json['spec'] as Map<String, dynamic>,
+  ),
   status: json['status'] == null
       ? null
       : IoK8sApiAppsV1DeploymentStatus.fromJson(
@@ -2991,7 +3098,7 @@ Map<String, dynamic> _$IoK8sApiAppsV1DeploymentToJson(
   'apiVersion': instance.apiVersion,
   'kind': instance.kind,
   'metadata': instance.metadata?.toJson(),
-  'spec': instance.spec?.toJson(),
+  'spec': instance.spec.toJson(),
   'status': instance.status?.toJson(),
 };
 
@@ -3006,8 +3113,8 @@ IoK8sApiAppsV1DeploymentCondition _$IoK8sApiAppsV1DeploymentConditionFromJson(
       : DateTime.parse(json['lastUpdateTime'] as String),
   message: json['message'] as String?,
   reason: json['reason'] as String?,
-  status: json['status'] as String,
-  type: json['type'] as String,
+  status: json['status'] as String?,
+  type: json['type'] as String?,
 );
 
 Map<String, dynamic> _$IoK8sApiAppsV1DeploymentConditionToJson(
@@ -3147,11 +3254,9 @@ IoK8sApiAppsV1ReplicaSet _$IoK8sApiAppsV1ReplicaSetFromJson(
       : IoK8sApimachineryPkgApisMetaV1ObjectMeta.fromJson(
           json['metadata'] as Map<String, dynamic>,
         ),
-  spec: json['spec'] == null
-      ? null
-      : IoK8sApiAppsV1ReplicaSetSpec.fromJson(
-          json['spec'] as Map<String, dynamic>,
-        ),
+  spec: IoK8sApiAppsV1ReplicaSetSpec.fromJson(
+    json['spec'] as Map<String, dynamic>,
+  ),
   status: json['status'] == null
       ? null
       : IoK8sApiAppsV1ReplicaSetStatus.fromJson(
@@ -3165,7 +3270,7 @@ Map<String, dynamic> _$IoK8sApiAppsV1ReplicaSetToJson(
   'apiVersion': instance.apiVersion,
   'kind': instance.kind,
   'metadata': instance.metadata?.toJson(),
-  'spec': instance.spec?.toJson(),
+  'spec': instance.spec.toJson(),
   'status': instance.status?.toJson(),
 };
 
@@ -3177,8 +3282,8 @@ IoK8sApiAppsV1ReplicaSetCondition _$IoK8sApiAppsV1ReplicaSetConditionFromJson(
       : DateTime.parse(json['lastTransitionTime'] as String),
   message: json['message'] as String?,
   reason: json['reason'] as String?,
-  status: json['status'] as String,
-  type: json['type'] as String,
+  status: json['status'] as String?,
+  type: json['type'] as String?,
 );
 
 Map<String, dynamic> _$IoK8sApiAppsV1ReplicaSetConditionToJson(
@@ -3328,11 +3433,9 @@ IoK8sApiAppsV1StatefulSet _$IoK8sApiAppsV1StatefulSetFromJson(
       : IoK8sApimachineryPkgApisMetaV1ObjectMeta.fromJson(
           json['metadata'] as Map<String, dynamic>,
         ),
-  spec: json['spec'] == null
-      ? null
-      : IoK8sApiAppsV1StatefulSetSpec.fromJson(
-          json['spec'] as Map<String, dynamic>,
-        ),
+  spec: IoK8sApiAppsV1StatefulSetSpec.fromJson(
+    json['spec'] as Map<String, dynamic>,
+  ),
   status: json['status'] == null
       ? null
       : IoK8sApiAppsV1StatefulSetStatus.fromJson(
@@ -3346,7 +3449,7 @@ Map<String, dynamic> _$IoK8sApiAppsV1StatefulSetToJson(
   'apiVersion': instance.apiVersion,
   'kind': instance.kind,
   'metadata': instance.metadata?.toJson(),
-  'spec': instance.spec?.toJson(),
+  'spec': instance.spec.toJson(),
   'status': instance.status?.toJson(),
 };
 
@@ -3358,8 +3461,8 @@ IoK8sApiAppsV1StatefulSetCondition _$IoK8sApiAppsV1StatefulSetConditionFromJson(
       : DateTime.parse(json['lastTransitionTime'] as String),
   message: json['message'] as String?,
   reason: json['reason'] as String?,
-  status: json['status'] as String,
-  type: json['type'] as String,
+  status: json['status'] as String?,
+  type: json['type'] as String?,
 );
 
 Map<String, dynamic> _$IoK8sApiAppsV1StatefulSetConditionToJson(
@@ -3648,6 +3751,7 @@ Map<String, dynamic> _$IoK8sApiAuthenticationV1TokenRequestToJson(
 IoK8sApiAuthenticationV1TokenRequestSpec
 _$IoK8sApiAuthenticationV1TokenRequestSpecFromJson(Map<String, dynamic> json) =>
     IoK8sApiAuthenticationV1TokenRequestSpec(
+      attestations: json['attestations'] as Map<String, dynamic>?,
       audiences:
           (json['audiences'] as List<dynamic>?)
               ?.map((e) => e as String)
@@ -3664,6 +3768,7 @@ _$IoK8sApiAuthenticationV1TokenRequestSpecFromJson(Map<String, dynamic> json) =>
 Map<String, dynamic> _$IoK8sApiAuthenticationV1TokenRequestSpecToJson(
   IoK8sApiAuthenticationV1TokenRequestSpec instance,
 ) => <String, dynamic>{
+  'attestations': instance.attestations,
   'audiences': instance.audiences,
   'boundObjectRef': instance.boundObjectRef?.toJson(),
   'expirationSeconds': instance.expirationSeconds,
@@ -4549,6 +4654,7 @@ _$IoK8sApiAutoscalingV2HorizontalPodAutoscalerConditionFromJson(
       ? null
       : DateTime.parse(json['lastTransitionTime'] as String),
   message: json['message'] as String?,
+  observedGeneration: (json['observedGeneration'] as num?)?.toInt(),
   reason: json['reason'] as String?,
   status: json['status'] as String,
   type: json['type'] as String,
@@ -4560,6 +4666,7 @@ _$IoK8sApiAutoscalingV2HorizontalPodAutoscalerConditionToJson(
 ) => <String, dynamic>{
   'lastTransitionTime': instance.lastTransitionTime?.toIso8601String(),
   'message': instance.message,
+  'observedGeneration': instance.observedGeneration,
   'reason': instance.reason,
   'status': instance.status,
   'type': instance.type,
@@ -5128,6 +5235,46 @@ Map<String, dynamic> _$IoK8sApiBatchV1JobListToJson(
   'metadata': instance.metadata?.toJson(),
 };
 
+IoK8sApiBatchV1JobSchedulingConfiguration
+_$IoK8sApiBatchV1JobSchedulingConfigurationFromJson(
+  Map<String, dynamic> json,
+) => IoK8sApiBatchV1JobSchedulingConfiguration(
+  disruptionMode: json['disruptionMode'] == null
+      ? null
+      : IoK8sApiSchedulingV1alpha3WorkloadPodGroupDisruptionMode.fromJson(
+          json['disruptionMode'] as Map<String, dynamic>,
+        ),
+  resourceClaims:
+      (json['resourceClaims'] as List<dynamic>?)
+          ?.map(
+            (e) =>
+                IoK8sApiSchedulingV1alpha3WorkloadPodGroupResourceClaim.fromJson(
+                  e as Map<String, dynamic>,
+                ),
+          )
+          .toList() ??
+      [],
+  schedulingConstraints: json['schedulingConstraints'] == null
+      ? null
+      : IoK8sApiSchedulingV1alpha3WorkloadPodGroupSchedulingConstraints.fromJson(
+          json['schedulingConstraints'] as Map<String, dynamic>,
+        ),
+  schedulingPolicy: json['schedulingPolicy'] == null
+      ? null
+      : IoK8sApiSchedulingV1alpha3WorkloadPodGroupSchedulingPolicy.fromJson(
+          json['schedulingPolicy'] as Map<String, dynamic>,
+        ),
+);
+
+Map<String, dynamic> _$IoK8sApiBatchV1JobSchedulingConfigurationToJson(
+  IoK8sApiBatchV1JobSchedulingConfiguration instance,
+) => <String, dynamic>{
+  'disruptionMode': instance.disruptionMode?.toJson(),
+  'resourceClaims': instance.resourceClaims?.map((e) => e.toJson()).toList(),
+  'schedulingConstraints': instance.schedulingConstraints?.toJson(),
+  'schedulingPolicy': instance.schedulingPolicy?.toJson(),
+};
+
 IoK8sApiBatchV1JobSpec _$IoK8sApiBatchV1JobSpecFromJson(
   Map<String, dynamic> json,
 ) => IoK8sApiBatchV1JobSpec(
@@ -5151,6 +5298,11 @@ IoK8sApiBatchV1JobSpec _$IoK8sApiBatchV1JobSpecFromJson(
       ioK8sApiBatchV1JobSpecPodReplacementPolicyNullableFromJson(
         json['podReplacementPolicy'],
       ),
+  scheduling: json['scheduling'] == null
+      ? null
+      : IoK8sApiBatchV1JobSchedulingConfiguration.fromJson(
+          json['scheduling'] as Map<String, dynamic>,
+        ),
   selector: json['selector'] == null
       ? null
       : IoK8sApimachineryPkgApisMetaV1LabelSelector.fromJson(
@@ -5187,6 +5339,7 @@ Map<String, dynamic> _$IoK8sApiBatchV1JobSpecToJson(
       ioK8sApiBatchV1JobSpecPodReplacementPolicyNullableToJson(
         instance.podReplacementPolicy,
       ),
+  'scheduling': instance.scheduling?.toJson(),
   'selector': instance.selector?.toJson(),
   'successPolicy': instance.successPolicy?.toJson(),
   'suspend': instance.suspend,
@@ -5549,6 +5702,205 @@ _$IoK8sApiCertificatesV1CertificateSigningRequestStatusToJson(
 ) => <String, dynamic>{
   'certificate': instance.certificate,
   'conditions': instance.conditions?.map((e) => e.toJson()).toList(),
+};
+
+IoK8sApiCertificatesV1ClusterTrustBundle
+_$IoK8sApiCertificatesV1ClusterTrustBundleFromJson(Map<String, dynamic> json) =>
+    IoK8sApiCertificatesV1ClusterTrustBundle(
+      apiVersion: json['apiVersion'] as String?,
+      kind: json['kind'] as String?,
+      metadata: json['metadata'] == null
+          ? null
+          : IoK8sApimachineryPkgApisMetaV1ObjectMeta.fromJson(
+              json['metadata'] as Map<String, dynamic>,
+            ),
+      spec: IoK8sApiCertificatesV1ClusterTrustBundleSpec.fromJson(
+        json['spec'] as Map<String, dynamic>,
+      ),
+    );
+
+Map<String, dynamic> _$IoK8sApiCertificatesV1ClusterTrustBundleToJson(
+  IoK8sApiCertificatesV1ClusterTrustBundle instance,
+) => <String, dynamic>{
+  'apiVersion': instance.apiVersion,
+  'kind': instance.kind,
+  'metadata': instance.metadata?.toJson(),
+  'spec': instance.spec.toJson(),
+};
+
+IoK8sApiCertificatesV1ClusterTrustBundleList
+_$IoK8sApiCertificatesV1ClusterTrustBundleListFromJson(
+  Map<String, dynamic> json,
+) => IoK8sApiCertificatesV1ClusterTrustBundleList(
+  apiVersion: json['apiVersion'] as String?,
+  items:
+      (json['items'] as List<dynamic>?)
+          ?.map(
+            (e) => IoK8sApiCertificatesV1ClusterTrustBundle.fromJson(
+              e as Map<String, dynamic>,
+            ),
+          )
+          .toList() ??
+      [],
+  kind: json['kind'] as String?,
+  metadata: json['metadata'] == null
+      ? null
+      : IoK8sApimachineryPkgApisMetaV1ListMeta.fromJson(
+          json['metadata'] as Map<String, dynamic>,
+        ),
+);
+
+Map<String, dynamic> _$IoK8sApiCertificatesV1ClusterTrustBundleListToJson(
+  IoK8sApiCertificatesV1ClusterTrustBundleList instance,
+) => <String, dynamic>{
+  'apiVersion': instance.apiVersion,
+  'items': instance.items.map((e) => e.toJson()).toList(),
+  'kind': instance.kind,
+  'metadata': instance.metadata?.toJson(),
+};
+
+IoK8sApiCertificatesV1ClusterTrustBundleSpec
+_$IoK8sApiCertificatesV1ClusterTrustBundleSpecFromJson(
+  Map<String, dynamic> json,
+) => IoK8sApiCertificatesV1ClusterTrustBundleSpec(
+  signerName: json['signerName'] as String?,
+  trustBundle: json['trustBundle'] as String,
+);
+
+Map<String, dynamic> _$IoK8sApiCertificatesV1ClusterTrustBundleSpecToJson(
+  IoK8sApiCertificatesV1ClusterTrustBundleSpec instance,
+) => <String, dynamic>{
+  'signerName': instance.signerName,
+  'trustBundle': instance.trustBundle,
+};
+
+IoK8sApiCertificatesV1PodCertificateRequest
+_$IoK8sApiCertificatesV1PodCertificateRequestFromJson(
+  Map<String, dynamic> json,
+) => IoK8sApiCertificatesV1PodCertificateRequest(
+  apiVersion: json['apiVersion'] as String?,
+  kind: json['kind'] as String?,
+  metadata: json['metadata'] == null
+      ? null
+      : IoK8sApimachineryPkgApisMetaV1ObjectMeta.fromJson(
+          json['metadata'] as Map<String, dynamic>,
+        ),
+  spec: IoK8sApiCertificatesV1PodCertificateRequestSpec.fromJson(
+    json['spec'] as Map<String, dynamic>,
+  ),
+  status: json['status'] == null
+      ? null
+      : IoK8sApiCertificatesV1PodCertificateRequestStatus.fromJson(
+          json['status'] as Map<String, dynamic>,
+        ),
+);
+
+Map<String, dynamic> _$IoK8sApiCertificatesV1PodCertificateRequestToJson(
+  IoK8sApiCertificatesV1PodCertificateRequest instance,
+) => <String, dynamic>{
+  'apiVersion': instance.apiVersion,
+  'kind': instance.kind,
+  'metadata': instance.metadata?.toJson(),
+  'spec': instance.spec.toJson(),
+  'status': instance.status?.toJson(),
+};
+
+IoK8sApiCertificatesV1PodCertificateRequestList
+_$IoK8sApiCertificatesV1PodCertificateRequestListFromJson(
+  Map<String, dynamic> json,
+) => IoK8sApiCertificatesV1PodCertificateRequestList(
+  apiVersion: json['apiVersion'] as String?,
+  items:
+      (json['items'] as List<dynamic>?)
+          ?.map(
+            (e) => IoK8sApiCertificatesV1PodCertificateRequest.fromJson(
+              e as Map<String, dynamic>,
+            ),
+          )
+          .toList() ??
+      [],
+  kind: json['kind'] as String?,
+  metadata: json['metadata'] == null
+      ? null
+      : IoK8sApimachineryPkgApisMetaV1ListMeta.fromJson(
+          json['metadata'] as Map<String, dynamic>,
+        ),
+);
+
+Map<String, dynamic> _$IoK8sApiCertificatesV1PodCertificateRequestListToJson(
+  IoK8sApiCertificatesV1PodCertificateRequestList instance,
+) => <String, dynamic>{
+  'apiVersion': instance.apiVersion,
+  'items': instance.items.map((e) => e.toJson()).toList(),
+  'kind': instance.kind,
+  'metadata': instance.metadata?.toJson(),
+};
+
+IoK8sApiCertificatesV1PodCertificateRequestSpec
+_$IoK8sApiCertificatesV1PodCertificateRequestSpecFromJson(
+  Map<String, dynamic> json,
+) => IoK8sApiCertificatesV1PodCertificateRequestSpec(
+  maxExpirationSeconds: (json['maxExpirationSeconds'] as num?)?.toInt(),
+  nodeName: json['nodeName'] as String,
+  nodeUID: json['nodeUID'] as String,
+  podName: json['podName'] as String,
+  podUID: json['podUID'] as String,
+  serviceAccountName: json['serviceAccountName'] as String,
+  serviceAccountUID: json['serviceAccountUID'] as String,
+  signerName: json['signerName'] as String,
+  stubPKCS10Request: json['stubPKCS10Request'] as String,
+  unverifiedUserAnnotations:
+      json['unverifiedUserAnnotations'] as Map<String, dynamic>?,
+);
+
+Map<String, dynamic> _$IoK8sApiCertificatesV1PodCertificateRequestSpecToJson(
+  IoK8sApiCertificatesV1PodCertificateRequestSpec instance,
+) => <String, dynamic>{
+  'maxExpirationSeconds': instance.maxExpirationSeconds,
+  'nodeName': instance.nodeName,
+  'nodeUID': instance.nodeUID,
+  'podName': instance.podName,
+  'podUID': instance.podUID,
+  'serviceAccountName': instance.serviceAccountName,
+  'serviceAccountUID': instance.serviceAccountUID,
+  'signerName': instance.signerName,
+  'stubPKCS10Request': instance.stubPKCS10Request,
+  'unverifiedUserAnnotations': instance.unverifiedUserAnnotations,
+};
+
+IoK8sApiCertificatesV1PodCertificateRequestStatus
+_$IoK8sApiCertificatesV1PodCertificateRequestStatusFromJson(
+  Map<String, dynamic> json,
+) => IoK8sApiCertificatesV1PodCertificateRequestStatus(
+  beginRefreshAt: json['beginRefreshAt'] == null
+      ? null
+      : DateTime.parse(json['beginRefreshAt'] as String),
+  certificateChain: json['certificateChain'] as String?,
+  conditions:
+      (json['conditions'] as List<dynamic>?)
+          ?.map(
+            (e) => IoK8sApimachineryPkgApisMetaV1Condition.fromJson(
+              e as Map<String, dynamic>,
+            ),
+          )
+          .toList() ??
+      [],
+  notAfter: json['notAfter'] == null
+      ? null
+      : DateTime.parse(json['notAfter'] as String),
+  notBefore: json['notBefore'] == null
+      ? null
+      : DateTime.parse(json['notBefore'] as String),
+);
+
+Map<String, dynamic> _$IoK8sApiCertificatesV1PodCertificateRequestStatusToJson(
+  IoK8sApiCertificatesV1PodCertificateRequestStatus instance,
+) => <String, dynamic>{
+  'beginRefreshAt': instance.beginRefreshAt?.toIso8601String(),
+  'certificateChain': instance.certificateChain,
+  'conditions': instance.conditions?.map((e) => e.toJson()).toList(),
+  'notAfter': instance.notAfter?.toIso8601String(),
+  'notBefore': instance.notBefore?.toIso8601String(),
 };
 
 IoK8sApiCoordinationV1Lease _$IoK8sApiCoordinationV1LeaseFromJson(
@@ -6006,6 +6358,7 @@ _$IoK8sApiCoreV1ClusterTrustBundleProjectionFromJson(
   optional: json['optional'] as bool?,
   path: json['path'] as String,
   signerName: json['signerName'] as String?,
+  user: (json['user'] as num?)?.toInt(),
 );
 
 Map<String, dynamic> _$IoK8sApiCoreV1ClusterTrustBundleProjectionToJson(
@@ -6016,6 +6369,7 @@ Map<String, dynamic> _$IoK8sApiCoreV1ClusterTrustBundleProjectionToJson(
   'optional': instance.optional,
   'path': instance.path,
   'signerName': instance.signerName,
+  'user': instance.user,
 };
 
 IoK8sApiCoreV1ComponentCondition _$IoK8sApiCoreV1ComponentConditionFromJson(
@@ -6223,6 +6577,7 @@ IoK8sApiCoreV1ConfigMapVolumeSource
 _$IoK8sApiCoreV1ConfigMapVolumeSourceFromJson(Map<String, dynamic> json) =>
     IoK8sApiCoreV1ConfigMapVolumeSource(
       defaultMode: (json['defaultMode'] as num?)?.toInt(),
+      defaultUser: (json['defaultUser'] as num?)?.toInt(),
       items:
           (json['items'] as List<dynamic>?)
               ?.map(
@@ -6239,6 +6594,7 @@ Map<String, dynamic> _$IoK8sApiCoreV1ConfigMapVolumeSourceToJson(
   IoK8sApiCoreV1ConfigMapVolumeSource instance,
 ) => <String, dynamic>{
   'defaultMode': instance.defaultMode,
+  'defaultUser': instance.defaultUser,
   'items': instance.items?.map((e) => e.toJson()).toList(),
   'name': instance.name,
   'optional': instance.optional,
@@ -6712,6 +7068,7 @@ _$IoK8sApiCoreV1DownwardAPIVolumeFileFromJson(Map<String, dynamic> json) =>
           : IoK8sApiCoreV1ResourceFieldSelector.fromJson(
               json['resourceFieldRef'] as Map<String, dynamic>,
             ),
+      user: (json['user'] as num?)?.toInt(),
     );
 
 Map<String, dynamic> _$IoK8sApiCoreV1DownwardAPIVolumeFileToJson(
@@ -6721,12 +7078,14 @@ Map<String, dynamic> _$IoK8sApiCoreV1DownwardAPIVolumeFileToJson(
   'mode': instance.mode,
   'path': instance.path,
   'resourceFieldRef': instance.resourceFieldRef?.toJson(),
+  'user': instance.user,
 };
 
 IoK8sApiCoreV1DownwardAPIVolumeSource
 _$IoK8sApiCoreV1DownwardAPIVolumeSourceFromJson(Map<String, dynamic> json) =>
     IoK8sApiCoreV1DownwardAPIVolumeSource(
       defaultMode: (json['defaultMode'] as num?)?.toInt(),
+      defaultUser: (json['defaultUser'] as num?)?.toInt(),
       items:
           (json['items'] as List<dynamic>?)
               ?.map(
@@ -6742,6 +7101,7 @@ Map<String, dynamic> _$IoK8sApiCoreV1DownwardAPIVolumeSourceToJson(
   IoK8sApiCoreV1DownwardAPIVolumeSource instance,
 ) => <String, dynamic>{
   'defaultMode': instance.defaultMode,
+  'defaultUser': instance.defaultUser,
   'items': instance.items?.map((e) => e.toJson()).toList(),
 };
 
@@ -6749,6 +7109,7 @@ IoK8sApiCoreV1EmptyDirVolumeSource _$IoK8sApiCoreV1EmptyDirVolumeSourceFromJson(
   Map<String, dynamic> json,
 ) => IoK8sApiCoreV1EmptyDirVolumeSource(
   medium: json['medium'] as String?,
+  mode: (json['mode'] as num?)?.toInt(),
   sizeLimit: json['sizeLimit'] as String?,
 );
 
@@ -6756,6 +7117,7 @@ Map<String, dynamic> _$IoK8sApiCoreV1EmptyDirVolumeSourceToJson(
   IoK8sApiCoreV1EmptyDirVolumeSource instance,
 ) => <String, dynamic>{
   'medium': instance.medium,
+  'mode': instance.mode,
   'sizeLimit': instance.sizeLimit,
 };
 
@@ -7271,6 +7633,17 @@ Map<String, dynamic> _$IoK8sApiCoreV1EventSourceToJson(
   IoK8sApiCoreV1EventSource instance,
 ) => <String, dynamic>{'component': instance.component, 'host': instance.host};
 
+IoK8sApiCoreV1EvictionResponder _$IoK8sApiCoreV1EvictionResponderFromJson(
+  Map<String, dynamic> json,
+) => IoK8sApiCoreV1EvictionResponder(
+  name: json['name'] as String,
+  priority: (json['priority'] as num).toInt(),
+);
+
+Map<String, dynamic> _$IoK8sApiCoreV1EvictionResponderToJson(
+  IoK8sApiCoreV1EvictionResponder instance,
+) => <String, dynamic>{'name': instance.name, 'priority': instance.priority};
+
 IoK8sApiCoreV1ExecAction _$IoK8sApiCoreV1ExecActionFromJson(
   Map<String, dynamic> json,
 ) => IoK8sApiCoreV1ExecAction(
@@ -7410,13 +7783,18 @@ Map<String, dynamic> _$IoK8sApiCoreV1GCEPersistentDiskVolumeSourceToJson(
 IoK8sApiCoreV1GRPCAction _$IoK8sApiCoreV1GRPCActionFromJson(
   Map<String, dynamic> json,
 ) => IoK8sApiCoreV1GRPCAction(
+  mode: ioK8sApiCoreV1GRPCActionModeNullableFromJson(json['mode']),
   port: (json['port'] as num).toInt(),
   service: json['service'] as String?,
 );
 
 Map<String, dynamic> _$IoK8sApiCoreV1GRPCActionToJson(
   IoK8sApiCoreV1GRPCAction instance,
-) => <String, dynamic>{'port': instance.port, 'service': instance.service};
+) => <String, dynamic>{
+  'mode': ioK8sApiCoreV1GRPCActionModeNullableToJson(instance.mode),
+  'port': instance.port,
+  'service': instance.service,
+};
 
 IoK8sApiCoreV1GitRepoVolumeSource _$IoK8sApiCoreV1GitRepoVolumeSourceFromJson(
   Map<String, dynamic> json,
@@ -7482,6 +7860,9 @@ IoK8sApiCoreV1HTTPGetAction _$IoK8sApiCoreV1HTTPGetActionFromJson(
       [],
   path: json['path'] as String?,
   port: json['port'],
+  protocol: ioK8sApiCoreV1HTTPGetActionProtocolNullableFromJson(
+    json['protocol'],
+  ),
   scheme: ioK8sApiCoreV1HTTPGetActionSchemeNullableFromJson(json['scheme']),
 );
 
@@ -7492,6 +7873,9 @@ Map<String, dynamic> _$IoK8sApiCoreV1HTTPGetActionToJson(
   'httpHeaders': instance.httpHeaders?.map((e) => e.toJson()).toList(),
   'path': instance.path,
   'port': instance.port,
+  'protocol': ioK8sApiCoreV1HTTPGetActionProtocolNullableToJson(
+    instance.protocol,
+  ),
   'scheme': ioK8sApiCoreV1HTTPGetActionSchemeNullableToJson(instance.scheme),
 };
 
@@ -7650,6 +8034,7 @@ IoK8sApiCoreV1KeyToPath _$IoK8sApiCoreV1KeyToPathFromJson(
   key: json['key'] as String,
   mode: (json['mode'] as num?)?.toInt(),
   path: json['path'] as String,
+  user: (json['user'] as num?)?.toInt(),
 );
 
 Map<String, dynamic> _$IoK8sApiCoreV1KeyToPathToJson(
@@ -7658,6 +8043,7 @@ Map<String, dynamic> _$IoK8sApiCoreV1KeyToPathToJson(
   'key': instance.key,
   'mode': instance.mode,
   'path': instance.path,
+  'user': instance.user,
 };
 
 IoK8sApiCoreV1Lifecycle _$IoK8sApiCoreV1LifecycleFromJson(
@@ -8123,6 +8509,35 @@ Map<String, dynamic> _$IoK8sApiCoreV1NodeAffinityToJson(
       ?.toJson(),
 };
 
+IoK8sApiCoreV1NodeAllocatableMappedResources
+_$IoK8sApiCoreV1NodeAllocatableMappedResourcesFromJson(
+  Map<String, dynamic> json,
+) => IoK8sApiCoreV1NodeAllocatableMappedResources(
+  name: json['name'] as String,
+  quantity: json['quantity'] as String,
+);
+
+Map<String, dynamic> _$IoK8sApiCoreV1NodeAllocatableMappedResourcesToJson(
+  IoK8sApiCoreV1NodeAllocatableMappedResources instance,
+) => <String, dynamic>{'name': instance.name, 'quantity': instance.quantity};
+
+IoK8sApiCoreV1NodeAllocatableOverheadResources
+_$IoK8sApiCoreV1NodeAllocatableOverheadResourcesFromJson(
+  Map<String, dynamic> json,
+) => IoK8sApiCoreV1NodeAllocatableOverheadResources(
+  name: json['name'] as String,
+  perContainer: json['perContainer'] as String?,
+  perPod: json['perPod'] as String?,
+);
+
+Map<String, dynamic> _$IoK8sApiCoreV1NodeAllocatableOverheadResourcesToJson(
+  IoK8sApiCoreV1NodeAllocatableOverheadResources instance,
+) => <String, dynamic>{
+  'name': instance.name,
+  'perContainer': instance.perContainer,
+  'perPod': instance.perPod,
+};
+
 IoK8sApiCoreV1NodeAllocatableResourceClaimStatus
 _$IoK8sApiCoreV1NodeAllocatableResourceClaimStatusFromJson(
   Map<String, dynamic> json,
@@ -8132,16 +8547,34 @@ _$IoK8sApiCoreV1NodeAllocatableResourceClaimStatusFromJson(
           ?.map((e) => e as String)
           .toList() ??
       [],
+  mapping:
+      (json['mapping'] as List<dynamic>?)
+          ?.map(
+            (e) => IoK8sApiCoreV1NodeAllocatableMappedResources.fromJson(
+              e as Map<String, dynamic>,
+            ),
+          )
+          .toList() ??
+      [],
+  overhead:
+      (json['overhead'] as List<dynamic>?)
+          ?.map(
+            (e) => IoK8sApiCoreV1NodeAllocatableOverheadResources.fromJson(
+              e as Map<String, dynamic>,
+            ),
+          )
+          .toList() ??
+      [],
   resourceClaimName: json['resourceClaimName'] as String,
-  resources: json['resources'] as Map<String, dynamic>,
 );
 
 Map<String, dynamic> _$IoK8sApiCoreV1NodeAllocatableResourceClaimStatusToJson(
   IoK8sApiCoreV1NodeAllocatableResourceClaimStatus instance,
 ) => <String, dynamic>{
   'containers': instance.containers,
+  'mapping': instance.mapping?.map((e) => e.toJson()).toList(),
+  'overhead': instance.overhead?.map((e) => e.toJson()).toList(),
   'resourceClaimName': instance.resourceClaimName,
-  'resources': instance.resources,
 };
 
 IoK8sApiCoreV1NodeCondition _$IoK8sApiCoreV1NodeConditionFromJson(
@@ -8264,6 +8697,22 @@ Map<String, dynamic> _$IoK8sApiCoreV1NodeListToJson(
   'items': instance.items.map((e) => e.toJson()).toList(),
   'kind': instance.kind,
   'metadata': instance.metadata?.toJson(),
+};
+
+IoK8sApiCoreV1NodePodPreemptionPolicy
+_$IoK8sApiCoreV1NodePodPreemptionPolicyFromJson(Map<String, dynamic> json) =>
+    IoK8sApiCoreV1NodePodPreemptionPolicy(
+      disableResizePreemption:
+          (json['disableResizePreemption'] as List<dynamic>?)
+              ?.map((e) => e as String)
+              .toList() ??
+          [],
+    );
+
+Map<String, dynamic> _$IoK8sApiCoreV1NodePodPreemptionPolicyToJson(
+  IoK8sApiCoreV1NodePodPreemptionPolicy instance,
+) => <String, dynamic>{
+  'disableResizePreemption': instance.disableResizePreemption,
 };
 
 IoK8sApiCoreV1NodeRuntimeHandler _$IoK8sApiCoreV1NodeRuntimeHandlerFromJson(
@@ -8389,6 +8838,11 @@ IoK8sApiCoreV1NodeSpec _$IoK8sApiCoreV1NodeSpecFromJson(
   podCIDRs:
       (json['podCIDRs'] as List<dynamic>?)?.map((e) => e as String).toList() ??
       [],
+  podPreemptionPolicy: json['podPreemptionPolicy'] == null
+      ? null
+      : IoK8sApiCoreV1NodePodPreemptionPolicy.fromJson(
+          json['podPreemptionPolicy'] as Map<String, dynamic>,
+        ),
   providerID: json['providerID'] as String?,
   taints:
       (json['taints'] as List<dynamic>?)
@@ -8405,6 +8859,7 @@ Map<String, dynamic> _$IoK8sApiCoreV1NodeSpecToJson(
   'externalID': instance.externalID,
   'podCIDR': instance.podCIDR,
   'podCIDRs': instance.podCIDRs,
+  'podPreemptionPolicy': instance.podPreemptionPolicy?.toJson(),
   'providerID': instance.providerID,
   'taints': instance.taints?.map((e) => e.toJson()).toList(),
   'unschedulable': instance.unschedulable,
@@ -8531,6 +8986,7 @@ IoK8sApiCoreV1NodeSystemInfo _$IoK8sApiCoreV1NodeSystemInfoFromJson(
   machineID: json['machineID'] as String,
   operatingSystem: json['operatingSystem'] as String,
   osImage: json['osImage'] as String,
+  runningInUserNamespace: json['runningInUserNamespace'] as bool?,
   swap: json['swap'] == null
       ? null
       : IoK8sApiCoreV1NodeSwapStatus.fromJson(
@@ -8551,6 +9007,7 @@ Map<String, dynamic> _$IoK8sApiCoreV1NodeSystemInfoToJson(
   'machineID': instance.machineID,
   'operatingSystem': instance.operatingSystem,
   'osImage': instance.osImage,
+  'runningInUserNamespace': instance.runningInUserNamespace,
   'swap': instance.swap?.toJson(),
   'systemUUID': instance.systemUUID,
 };
@@ -8789,6 +9246,11 @@ _$IoK8sApiCoreV1PersistentVolumeClaimStatusFromJson(
       [],
   currentVolumeAttributesClassName:
       json['currentVolumeAttributesClassName'] as String?,
+  healthStatus: json['healthStatus'] == null
+      ? null
+      : IoK8sApiCoreV1VolumeHealthStatus.fromJson(
+          json['healthStatus'] as Map<String, dynamic>,
+        ),
   modifyVolumeStatus: json['modifyVolumeStatus'] == null
       ? null
       : IoK8sApiCoreV1ModifyVolumeStatus.fromJson(
@@ -8810,6 +9272,7 @@ Map<String, dynamic> _$IoK8sApiCoreV1PersistentVolumeClaimStatusToJson(
   'capacity': instance.capacity,
   'conditions': instance.conditions?.map((e) => e.toJson()).toList(),
   'currentVolumeAttributesClassName': instance.currentVolumeAttributesClassName,
+  'healthStatus': instance.healthStatus?.toJson(),
   'modifyVolumeStatus': instance.modifyVolumeStatus?.toJson(),
   'phase': ioK8sApiCoreV1PersistentVolumeClaimStatusPhaseNullableToJson(
     instance.phase,
@@ -9260,6 +9723,7 @@ _$IoK8sApiCoreV1PodCertificateProjectionFromJson(Map<String, dynamic> json) =>
       keyType: json['keyType'] as String,
       maxExpirationSeconds: (json['maxExpirationSeconds'] as num?)?.toInt(),
       signerName: json['signerName'] as String,
+      user: (json['user'] as num?)?.toInt(),
       userAnnotations: json['userAnnotations'] as Map<String, dynamic>?,
     );
 
@@ -9272,6 +9736,7 @@ Map<String, dynamic> _$IoK8sApiCoreV1PodCertificateProjectionToJson(
   'keyType': instance.keyType,
   'maxExpirationSeconds': instance.maxExpirationSeconds,
   'signerName': instance.signerName,
+  'user': instance.user,
   'userAnnotations': instance.userAnnotations,
 };
 
@@ -9570,6 +10035,15 @@ IoK8sApiCoreV1PodSpec _$IoK8sApiCoreV1PodSpecFromJson(
           )
           .toList() ??
       [],
+  evictionResponders:
+      (json['evictionResponders'] as List<dynamic>?)
+          ?.map(
+            (e) => IoK8sApiCoreV1EvictionResponder.fromJson(
+              e as Map<String, dynamic>,
+            ),
+          )
+          .toList() ??
+      [],
   hostAliases:
       (json['hostAliases'] as List<dynamic>?)
           ?.map(
@@ -9698,6 +10172,9 @@ Map<String, dynamic> _$IoK8sApiCoreV1PodSpecToJson(
   'dnsPolicy': ioK8sApiCoreV1PodSpecDnsPolicyNullableToJson(instance.dnsPolicy),
   'enableServiceLinks': instance.enableServiceLinks,
   'ephemeralContainers': instance.ephemeralContainers
+      ?.map((e) => e.toJson())
+      .toList(),
+  'evictionResponders': instance.evictionResponders
       ?.map((e) => e.toJson())
       .toList(),
   'hostAliases': instance.hostAliases?.map((e) => e.toJson()).toList(),
@@ -9833,6 +10310,15 @@ IoK8sApiCoreV1PodStatus _$IoK8sApiCoreV1PodStatusFromJson(
   startTime: json['startTime'] == null
       ? null
       : DateTime.parse(json['startTime'] as String),
+  volumeHealth:
+      (json['volumeHealth'] as List<dynamic>?)
+          ?.map(
+            (e) => IoK8sApiCoreV1PodVolumeHealth.fromJson(
+              e as Map<String, dynamic>,
+            ),
+          )
+          .toList() ??
+      [],
 );
 
 Map<String, dynamic> _$IoK8sApiCoreV1PodStatusToJson(
@@ -9870,6 +10356,7 @@ Map<String, dynamic> _$IoK8sApiCoreV1PodStatusToJson(
       .toList(),
   'resources': instance.resources?.toJson(),
   'startTime': instance.startTime?.toIso8601String(),
+  'volumeHealth': instance.volumeHealth?.map((e) => e.toJson()).toList(),
 };
 
 IoK8sApiCoreV1PodTemplate _$IoK8sApiCoreV1PodTemplateFromJson(
@@ -9945,6 +10432,34 @@ Map<String, dynamic> _$IoK8sApiCoreV1PodTemplateSpecToJson(
 ) => <String, dynamic>{
   'metadata': instance.metadata?.toJson(),
   'spec': instance.spec?.toJson(),
+};
+
+IoK8sApiCoreV1PodVolumeHealth _$IoK8sApiCoreV1PodVolumeHealthFromJson(
+  Map<String, dynamic> json,
+) => IoK8sApiCoreV1PodVolumeHealth(
+  healthConditions:
+      (json['healthConditions'] as List<dynamic>?)
+          ?.map(
+            (e) => IoK8sApiCoreV1VolumeHealthCondition.fromJson(
+              e as Map<String, dynamic>,
+            ),
+          )
+          .toList() ??
+      [],
+  lastTransitionTime: json['lastTransitionTime'] == null
+      ? null
+      : DateTime.parse(json['lastTransitionTime'] as String),
+  name: json['name'] as String,
+);
+
+Map<String, dynamic> _$IoK8sApiCoreV1PodVolumeHealthToJson(
+  IoK8sApiCoreV1PodVolumeHealth instance,
+) => <String, dynamic>{
+  'healthConditions': instance.healthConditions
+      ?.map((e) => e.toJson())
+      .toList(),
+  'lastTransitionTime': instance.lastTransitionTime?.toIso8601String(),
+  'name': instance.name,
 };
 
 IoK8sApiCoreV1PortStatus _$IoK8sApiCoreV1PortStatusFromJson(
@@ -10042,6 +10557,7 @@ IoK8sApiCoreV1ProjectedVolumeSource
 _$IoK8sApiCoreV1ProjectedVolumeSourceFromJson(Map<String, dynamic> json) =>
     IoK8sApiCoreV1ProjectedVolumeSource(
       defaultMode: (json['defaultMode'] as num?)?.toInt(),
+      defaultUser: (json['defaultUser'] as num?)?.toInt(),
       sources:
           (json['sources'] as List<dynamic>?)
               ?.map(
@@ -10057,6 +10573,7 @@ Map<String, dynamic> _$IoK8sApiCoreV1ProjectedVolumeSourceToJson(
   IoK8sApiCoreV1ProjectedVolumeSource instance,
 ) => <String, dynamic>{
   'defaultMode': instance.defaultMode,
+  'defaultUser': instance.defaultUser,
   'sources': instance.sources?.map((e) => e.toJson()).toList(),
 };
 
@@ -10732,6 +11249,7 @@ IoK8sApiCoreV1SecretVolumeSource _$IoK8sApiCoreV1SecretVolumeSourceFromJson(
   Map<String, dynamic> json,
 ) => IoK8sApiCoreV1SecretVolumeSource(
   defaultMode: (json['defaultMode'] as num?)?.toInt(),
+  defaultUser: (json['defaultUser'] as num?)?.toInt(),
   items:
       (json['items'] as List<dynamic>?)
           ?.map(
@@ -10747,6 +11265,7 @@ Map<String, dynamic> _$IoK8sApiCoreV1SecretVolumeSourceToJson(
   IoK8sApiCoreV1SecretVolumeSource instance,
 ) => <String, dynamic>{
   'defaultMode': instance.defaultMode,
+  'defaultUser': instance.defaultUser,
   'items': instance.items?.map((e) => e.toJson()).toList(),
   'optional': instance.optional,
   'secretName': instance.secretName,
@@ -10923,6 +11442,7 @@ _$IoK8sApiCoreV1ServiceAccountTokenProjectionFromJson(
   audience: json['audience'] as String?,
   expirationSeconds: (json['expirationSeconds'] as num?)?.toInt(),
   path: json['path'] as String,
+  user: (json['user'] as num?)?.toInt(),
 );
 
 Map<String, dynamic> _$IoK8sApiCoreV1ServiceAccountTokenProjectionToJson(
@@ -10931,6 +11451,7 @@ Map<String, dynamic> _$IoK8sApiCoreV1ServiceAccountTokenProjectionToJson(
   'audience': instance.audience,
   'expirationSeconds': instance.expirationSeconds,
   'path': instance.path,
+  'user': instance.user,
 };
 
 IoK8sApiCoreV1ServiceList _$IoK8sApiCoreV1ServiceListFromJson(
@@ -11571,9 +12092,56 @@ Map<String, dynamic> _$IoK8sApiCoreV1VolumeDeviceToJson(
   'name': instance.name,
 };
 
+IoK8sApiCoreV1VolumeHealthCondition
+_$IoK8sApiCoreV1VolumeHealthConditionFromJson(Map<String, dynamic> json) =>
+    IoK8sApiCoreV1VolumeHealthCondition(
+      message: json['message'] as String?,
+      reason: json['reason'] as String,
+      status: ioK8sApiCoreV1VolumeHealthConditionStatusFromJson(json['status']),
+    );
+
+Map<String, dynamic> _$IoK8sApiCoreV1VolumeHealthConditionToJson(
+  IoK8sApiCoreV1VolumeHealthCondition instance,
+) => <String, dynamic>{
+  'message': instance.message,
+  'reason': instance.reason,
+  'status': ioK8sApiCoreV1VolumeHealthConditionStatusToJson(instance.status),
+};
+
+IoK8sApiCoreV1VolumeHealthStatus _$IoK8sApiCoreV1VolumeHealthStatusFromJson(
+  Map<String, dynamic> json,
+) => IoK8sApiCoreV1VolumeHealthStatus(
+  healthConditions:
+      (json['healthConditions'] as List<dynamic>?)
+          ?.map(
+            (e) => IoK8sApiCoreV1VolumeHealthCondition.fromJson(
+              e as Map<String, dynamic>,
+            ),
+          )
+          .toList() ??
+      [],
+  lastTransitionTime: json['lastTransitionTime'] == null
+      ? null
+      : DateTime.parse(json['lastTransitionTime'] as String),
+);
+
+Map<String, dynamic> _$IoK8sApiCoreV1VolumeHealthStatusToJson(
+  IoK8sApiCoreV1VolumeHealthStatus instance,
+) => <String, dynamic>{
+  'healthConditions': instance.healthConditions
+      ?.map((e) => e.toJson())
+      .toList(),
+  'lastTransitionTime': instance.lastTransitionTime?.toIso8601String(),
+};
+
 IoK8sApiCoreV1VolumeMount _$IoK8sApiCoreV1VolumeMountFromJson(
   Map<String, dynamic> json,
 ) => IoK8sApiCoreV1VolumeMount(
+  bindMountOptions:
+      (json['bindMountOptions'] as List<dynamic>?)
+          ?.map((e) => e as String)
+          .toList() ??
+      [],
   mountPath: json['mountPath'] as String,
   mountPropagation: ioK8sApiCoreV1VolumeMountMountPropagationNullableFromJson(
     json['mountPropagation'],
@@ -11588,6 +12156,7 @@ IoK8sApiCoreV1VolumeMount _$IoK8sApiCoreV1VolumeMountFromJson(
 Map<String, dynamic> _$IoK8sApiCoreV1VolumeMountToJson(
   IoK8sApiCoreV1VolumeMount instance,
 ) => <String, dynamic>{
+  'bindMountOptions': instance.bindMountOptions,
   'mountPath': instance.mountPath,
   'mountPropagation': ioK8sApiCoreV1VolumeMountMountPropagationNullableToJson(
     instance.mountPropagation,
@@ -12109,11 +12678,9 @@ IoK8sApiFlowcontrolV1FlowSchema _$IoK8sApiFlowcontrolV1FlowSchemaFromJson(
       : IoK8sApimachineryPkgApisMetaV1ObjectMeta.fromJson(
           json['metadata'] as Map<String, dynamic>,
         ),
-  spec: json['spec'] == null
-      ? null
-      : IoK8sApiFlowcontrolV1FlowSchemaSpec.fromJson(
-          json['spec'] as Map<String, dynamic>,
-        ),
+  spec: IoK8sApiFlowcontrolV1FlowSchemaSpec.fromJson(
+    json['spec'] as Map<String, dynamic>,
+  ),
   status: json['status'] == null
       ? null
       : IoK8sApiFlowcontrolV1FlowSchemaStatus.fromJson(
@@ -12127,7 +12694,7 @@ Map<String, dynamic> _$IoK8sApiFlowcontrolV1FlowSchemaToJson(
   'apiVersion': instance.apiVersion,
   'kind': instance.kind,
   'metadata': instance.metadata?.toJson(),
-  'spec': instance.spec?.toJson(),
+  'spec': instance.spec.toJson(),
   'status': instance.status?.toJson(),
 };
 
@@ -12140,7 +12707,7 @@ _$IoK8sApiFlowcontrolV1FlowSchemaConditionFromJson(Map<String, dynamic> json) =>
       message: json['message'] as String?,
       reason: json['reason'] as String?,
       status: json['status'] as String?,
-      type: json['type'] as String?,
+      type: json['type'] as String,
     );
 
 Map<String, dynamic> _$IoK8sApiFlowcontrolV1FlowSchemaConditionToJson(
@@ -12268,11 +12835,9 @@ _$IoK8sApiFlowcontrolV1LimitedPriorityLevelConfigurationFromJson(
 ) => IoK8sApiFlowcontrolV1LimitedPriorityLevelConfiguration(
   borrowingLimitPercent: (json['borrowingLimitPercent'] as num?)?.toInt(),
   lendablePercent: (json['lendablePercent'] as num?)?.toInt(),
-  limitResponse: json['limitResponse'] == null
-      ? null
-      : IoK8sApiFlowcontrolV1LimitResponse.fromJson(
-          json['limitResponse'] as Map<String, dynamic>,
-        ),
+  limitResponse: IoK8sApiFlowcontrolV1LimitResponse.fromJson(
+    json['limitResponse'] as Map<String, dynamic>,
+  ),
   nominalConcurrencyShares: (json['nominalConcurrencyShares'] as num?)?.toInt(),
 );
 
@@ -12282,7 +12847,7 @@ _$IoK8sApiFlowcontrolV1LimitedPriorityLevelConfigurationToJson(
 ) => <String, dynamic>{
   'borrowingLimitPercent': instance.borrowingLimitPercent,
   'lendablePercent': instance.lendablePercent,
-  'limitResponse': instance.limitResponse?.toJson(),
+  'limitResponse': instance.limitResponse.toJson(),
   'nominalConcurrencyShares': instance.nominalConcurrencyShares,
 };
 
@@ -12360,11 +12925,9 @@ _$IoK8sApiFlowcontrolV1PriorityLevelConfigurationFromJson(
       : IoK8sApimachineryPkgApisMetaV1ObjectMeta.fromJson(
           json['metadata'] as Map<String, dynamic>,
         ),
-  spec: json['spec'] == null
-      ? null
-      : IoK8sApiFlowcontrolV1PriorityLevelConfigurationSpec.fromJson(
-          json['spec'] as Map<String, dynamic>,
-        ),
+  spec: IoK8sApiFlowcontrolV1PriorityLevelConfigurationSpec.fromJson(
+    json['spec'] as Map<String, dynamic>,
+  ),
   status: json['status'] == null
       ? null
       : IoK8sApiFlowcontrolV1PriorityLevelConfigurationStatus.fromJson(
@@ -12378,7 +12941,7 @@ Map<String, dynamic> _$IoK8sApiFlowcontrolV1PriorityLevelConfigurationToJson(
   'apiVersion': instance.apiVersion,
   'kind': instance.kind,
   'metadata': instance.metadata?.toJson(),
-  'spec': instance.spec?.toJson(),
+  'spec': instance.spec.toJson(),
   'status': instance.status?.toJson(),
 };
 
@@ -12392,7 +12955,7 @@ _$IoK8sApiFlowcontrolV1PriorityLevelConfigurationConditionFromJson(
   message: json['message'] as String?,
   reason: json['reason'] as String?,
   status: json['status'] as String?,
-  type: json['type'] as String?,
+  type: json['type'] as String,
 );
 
 Map<String, dynamic>
@@ -14134,8 +14697,8 @@ IoK8sApiResourceV1Device _$IoK8sApiResourceV1DeviceFromJson(
           .toList() ??
       [],
   name: json['name'] as String,
-  nodeAllocatableResourceMappings:
-      json['nodeAllocatableResourceMappings'] as Map<String, dynamic>?,
+  nodeAllocatableResources:
+      json['nodeAllocatableResources'] as Map<String, dynamic>?,
   nodeName: json['nodeName'] as String?,
   nodeSelector: json['nodeSelector'] == null
       ? null
@@ -14167,7 +14730,7 @@ Map<String, dynamic> _$IoK8sApiResourceV1DeviceToJson(
       ?.map((e) => e.toJson())
       .toList(),
   'name': instance.name,
-  'nodeAllocatableResourceMappings': instance.nodeAllocatableResourceMappings,
+  'nodeAllocatableResources': instance.nodeAllocatableResources,
   'nodeName': instance.nodeName,
   'nodeSelector': instance.nodeSelector?.toJson(),
   'taints': instance.taints?.map((e) => e.toJson()).toList(),
@@ -14354,9 +14917,11 @@ IoK8sApiResourceV1DeviceClass _$IoK8sApiResourceV1DeviceClassFromJson(
       : IoK8sApimachineryPkgApisMetaV1ObjectMeta.fromJson(
           json['metadata'] as Map<String, dynamic>,
         ),
-  spec: IoK8sApiResourceV1DeviceClassSpec.fromJson(
-    json['spec'] as Map<String, dynamic>,
-  ),
+  spec: json['spec'] == null
+      ? null
+      : IoK8sApiResourceV1DeviceClassSpec.fromJson(
+          json['spec'] as Map<String, dynamic>,
+        ),
 );
 
 Map<String, dynamic> _$IoK8sApiResourceV1DeviceClassToJson(
@@ -14365,7 +14930,7 @@ Map<String, dynamic> _$IoK8sApiResourceV1DeviceClassToJson(
   'apiVersion': instance.apiVersion,
   'kind': instance.kind,
   'metadata': instance.metadata?.toJson(),
-  'spec': instance.spec.toJson(),
+  'spec': instance.spec?.toJson(),
 };
 
 IoK8sApiResourceV1DeviceClassConfiguration
@@ -14467,6 +15032,11 @@ IoK8sApiResourceV1DeviceCounterConsumption
 _$IoK8sApiResourceV1DeviceCounterConsumptionFromJson(
   Map<String, dynamic> json,
 ) => IoK8sApiResourceV1DeviceCounterConsumption(
+  compatibilityGroups:
+      (json['compatibilityGroups'] as List<dynamic>?)
+          ?.map((e) => e as String)
+          .toList() ??
+      [],
   counterSet: json['counterSet'] as String,
   counters: json['counters'] as Map<String, dynamic>,
 );
@@ -14474,8 +15044,23 @@ _$IoK8sApiResourceV1DeviceCounterConsumptionFromJson(
 Map<String, dynamic> _$IoK8sApiResourceV1DeviceCounterConsumptionToJson(
   IoK8sApiResourceV1DeviceCounterConsumption instance,
 ) => <String, dynamic>{
+  'compatibilityGroups': instance.compatibilityGroups,
   'counterSet': instance.counterSet,
   'counters': instance.counters,
+};
+
+IoK8sApiResourceV1DeviceDerivedAttribute
+_$IoK8sApiResourceV1DeviceDerivedAttributeFromJson(Map<String, dynamic> json) =>
+    IoK8sApiResourceV1DeviceDerivedAttribute(
+      expression: json['expression'] as String,
+      name: json['name'] as String,
+    );
+
+Map<String, dynamic> _$IoK8sApiResourceV1DeviceDerivedAttributeToJson(
+  IoK8sApiResourceV1DeviceDerivedAttribute instance,
+) => <String, dynamic>{
+  'expression': instance.expression,
+  'name': instance.name,
 };
 
 IoK8sApiResourceV1DeviceRequest _$IoK8sApiResourceV1DeviceRequestFromJson(
@@ -14527,6 +15112,10 @@ _$IoK8sApiResourceV1DeviceRequestAllocationResultFromJson(
   pool: json['pool'] as String,
   request: json['request'] as String,
   shareID: json['shareID'] as String?,
+  skipNodeOperations:
+      ioK8sApiResourceV1DeviceRequestAllocationResultSkipNodeOperationsListFromJson(
+        json['skipNodeOperations'] as List?,
+      ),
   tolerations:
       (json['tolerations'] as List<dynamic>?)
           ?.map(
@@ -14550,6 +15139,10 @@ Map<String, dynamic> _$IoK8sApiResourceV1DeviceRequestAllocationResultToJson(
   'pool': instance.pool,
   'request': instance.request,
   'shareID': instance.shareID,
+  'skipNodeOperations':
+      ioK8sApiResourceV1DeviceRequestAllocationResultSkipNodeOperationsListToJson(
+        instance.skipNodeOperations,
+      ),
   'tolerations': instance.tolerations?.map((e) => e.toJson()).toList(),
 };
 
@@ -14580,6 +15173,15 @@ IoK8sApiResourceV1DeviceSubRequest _$IoK8sApiResourceV1DeviceSubRequestFromJson(
           json['capacity'] as Map<String, dynamic>,
         ),
   count: (json['count'] as num?)?.toInt(),
+  derivedAttributes:
+      (json['derivedAttributes'] as List<dynamic>?)
+          ?.map(
+            (e) => IoK8sApiResourceV1DeviceDerivedAttribute.fromJson(
+              e as Map<String, dynamic>,
+            ),
+          )
+          .toList() ??
+      [],
   deviceClassName: json['deviceClassName'] as String,
   name: json['name'] as String,
   selectors:
@@ -14611,6 +15213,9 @@ Map<String, dynamic> _$IoK8sApiResourceV1DeviceSubRequestToJson(
       ),
   'capacity': instance.capacity?.toJson(),
   'count': instance.count,
+  'derivedAttributes': instance.derivedAttributes
+      ?.map((e) => e.toJson())
+      .toList(),
   'deviceClassName': instance.deviceClassName,
   'name': instance.name,
   'selectors': instance.selectors?.map((e) => e.toJson()).toList(),
@@ -14635,6 +15240,122 @@ Map<String, dynamic> _$IoK8sApiResourceV1DeviceTaintToJson(
   'key': instance.key,
   'timeAdded': instance.timeAdded?.toIso8601String(),
   'value': instance.value,
+};
+
+IoK8sApiResourceV1DeviceTaintRule _$IoK8sApiResourceV1DeviceTaintRuleFromJson(
+  Map<String, dynamic> json,
+) => IoK8sApiResourceV1DeviceTaintRule(
+  apiVersion: json['apiVersion'] as String?,
+  kind: json['kind'] as String?,
+  metadata: json['metadata'] == null
+      ? null
+      : IoK8sApimachineryPkgApisMetaV1ObjectMeta.fromJson(
+          json['metadata'] as Map<String, dynamic>,
+        ),
+  spec: IoK8sApiResourceV1DeviceTaintRuleSpec.fromJson(
+    json['spec'] as Map<String, dynamic>,
+  ),
+  status: json['status'] == null
+      ? null
+      : IoK8sApiResourceV1DeviceTaintRuleStatus.fromJson(
+          json['status'] as Map<String, dynamic>,
+        ),
+);
+
+Map<String, dynamic> _$IoK8sApiResourceV1DeviceTaintRuleToJson(
+  IoK8sApiResourceV1DeviceTaintRule instance,
+) => <String, dynamic>{
+  'apiVersion': instance.apiVersion,
+  'kind': instance.kind,
+  'metadata': instance.metadata?.toJson(),
+  'spec': instance.spec.toJson(),
+  'status': instance.status?.toJson(),
+};
+
+IoK8sApiResourceV1DeviceTaintRuleList
+_$IoK8sApiResourceV1DeviceTaintRuleListFromJson(Map<String, dynamic> json) =>
+    IoK8sApiResourceV1DeviceTaintRuleList(
+      apiVersion: json['apiVersion'] as String?,
+      items:
+          (json['items'] as List<dynamic>?)
+              ?.map(
+                (e) => IoK8sApiResourceV1DeviceTaintRule.fromJson(
+                  e as Map<String, dynamic>,
+                ),
+              )
+              .toList() ??
+          [],
+      kind: json['kind'] as String?,
+      metadata: json['metadata'] == null
+          ? null
+          : IoK8sApimachineryPkgApisMetaV1ListMeta.fromJson(
+              json['metadata'] as Map<String, dynamic>,
+            ),
+    );
+
+Map<String, dynamic> _$IoK8sApiResourceV1DeviceTaintRuleListToJson(
+  IoK8sApiResourceV1DeviceTaintRuleList instance,
+) => <String, dynamic>{
+  'apiVersion': instance.apiVersion,
+  'items': instance.items.map((e) => e.toJson()).toList(),
+  'kind': instance.kind,
+  'metadata': instance.metadata?.toJson(),
+};
+
+IoK8sApiResourceV1DeviceTaintRuleSpec
+_$IoK8sApiResourceV1DeviceTaintRuleSpecFromJson(Map<String, dynamic> json) =>
+    IoK8sApiResourceV1DeviceTaintRuleSpec(
+      deviceSelector: json['deviceSelector'] == null
+          ? null
+          : IoK8sApiResourceV1DeviceTaintSelector.fromJson(
+              json['deviceSelector'] as Map<String, dynamic>,
+            ),
+      taint: IoK8sApiResourceV1DeviceTaint.fromJson(
+        json['taint'] as Map<String, dynamic>,
+      ),
+    );
+
+Map<String, dynamic> _$IoK8sApiResourceV1DeviceTaintRuleSpecToJson(
+  IoK8sApiResourceV1DeviceTaintRuleSpec instance,
+) => <String, dynamic>{
+  'deviceSelector': instance.deviceSelector?.toJson(),
+  'taint': instance.taint.toJson(),
+};
+
+IoK8sApiResourceV1DeviceTaintRuleStatus
+_$IoK8sApiResourceV1DeviceTaintRuleStatusFromJson(Map<String, dynamic> json) =>
+    IoK8sApiResourceV1DeviceTaintRuleStatus(
+      conditions:
+          (json['conditions'] as List<dynamic>?)
+              ?.map(
+                (e) => IoK8sApimachineryPkgApisMetaV1Condition.fromJson(
+                  e as Map<String, dynamic>,
+                ),
+              )
+              .toList() ??
+          [],
+    );
+
+Map<String, dynamic> _$IoK8sApiResourceV1DeviceTaintRuleStatusToJson(
+  IoK8sApiResourceV1DeviceTaintRuleStatus instance,
+) => <String, dynamic>{
+  'conditions': instance.conditions?.map((e) => e.toJson()).toList(),
+};
+
+IoK8sApiResourceV1DeviceTaintSelector
+_$IoK8sApiResourceV1DeviceTaintSelectorFromJson(Map<String, dynamic> json) =>
+    IoK8sApiResourceV1DeviceTaintSelector(
+      device: json['device'] as String?,
+      driver: json['driver'] as String?,
+      pool: json['pool'] as String?,
+    );
+
+Map<String, dynamic> _$IoK8sApiResourceV1DeviceTaintSelectorToJson(
+  IoK8sApiResourceV1DeviceTaintSelector instance,
+) => <String, dynamic>{
+  'device': instance.device,
+  'driver': instance.driver,
+  'pool': instance.pool,
 };
 
 IoK8sApiResourceV1DeviceToleration _$IoK8sApiResourceV1DeviceTolerationFromJson(
@@ -14679,6 +15400,15 @@ _$IoK8sApiResourceV1ExactDeviceRequestFromJson(Map<String, dynamic> json) =>
               json['capacity'] as Map<String, dynamic>,
             ),
       count: (json['count'] as num?)?.toInt(),
+      derivedAttributes:
+          (json['derivedAttributes'] as List<dynamic>?)
+              ?.map(
+                (e) => IoK8sApiResourceV1DeviceDerivedAttribute.fromJson(
+                  e as Map<String, dynamic>,
+                ),
+              )
+              .toList() ??
+          [],
       deviceClassName: json['deviceClassName'] as String,
       selectors:
           (json['selectors'] as List<dynamic>?)
@@ -14710,6 +15440,9 @@ Map<String, dynamic> _$IoK8sApiResourceV1ExactDeviceRequestToJson(
       ),
   'capacity': instance.capacity?.toJson(),
   'count': instance.count,
+  'derivedAttributes': instance.derivedAttributes
+      ?.map((e) => e.toJson())
+      .toList(),
   'deviceClassName': instance.deviceClassName,
   'selectors': instance.selectors?.map((e) => e.toJson()).toList(),
   'tolerations': instance.tolerations?.map((e) => e.toJson()).toList(),
@@ -14732,19 +15465,58 @@ Map<String, dynamic> _$IoK8sApiResourceV1NetworkDeviceDataToJson(
   'ips': instance.ips,
 };
 
-IoK8sApiResourceV1NodeAllocatableResourceMapping
-_$IoK8sApiResourceV1NodeAllocatableResourceMappingFromJson(
+IoK8sApiResourceV1NodeAllocatableMapping
+_$IoK8sApiResourceV1NodeAllocatableMappingFromJson(Map<String, dynamic> json) =>
+    IoK8sApiResourceV1NodeAllocatableMapping(
+      capacityKey: json['capacityKey'] as String?,
+      capacityMultiplier: json['capacityMultiplier'] as String?,
+      deviceMultiplier: json['deviceMultiplier'] as String?,
+    );
+
+Map<String, dynamic> _$IoK8sApiResourceV1NodeAllocatableMappingToJson(
+  IoK8sApiResourceV1NodeAllocatableMapping instance,
+) => <String, dynamic>{
+  'capacityKey': instance.capacityKey,
+  'capacityMultiplier': instance.capacityMultiplier,
+  'deviceMultiplier': instance.deviceMultiplier,
+};
+
+IoK8sApiResourceV1NodeAllocatableOverhead
+_$IoK8sApiResourceV1NodeAllocatableOverheadFromJson(
   Map<String, dynamic> json,
-) => IoK8sApiResourceV1NodeAllocatableResourceMapping(
-  allocationMultiplier: json['allocationMultiplier'] as String?,
-  capacityKey: json['capacityKey'] as String?,
+) => IoK8sApiResourceV1NodeAllocatableOverhead(
+  perContainer: json['perContainer'] as String?,
+  perPod: json['perPod'] as String?,
 );
 
-Map<String, dynamic> _$IoK8sApiResourceV1NodeAllocatableResourceMappingToJson(
-  IoK8sApiResourceV1NodeAllocatableResourceMapping instance,
+Map<String, dynamic> _$IoK8sApiResourceV1NodeAllocatableOverheadToJson(
+  IoK8sApiResourceV1NodeAllocatableOverhead instance,
 ) => <String, dynamic>{
-  'allocationMultiplier': instance.allocationMultiplier,
-  'capacityKey': instance.capacityKey,
+  'perContainer': instance.perContainer,
+  'perPod': instance.perPod,
+};
+
+IoK8sApiResourceV1NodeAllocatableResource
+_$IoK8sApiResourceV1NodeAllocatableResourceFromJson(
+  Map<String, dynamic> json,
+) => IoK8sApiResourceV1NodeAllocatableResource(
+  mapping: json['mapping'] == null
+      ? null
+      : IoK8sApiResourceV1NodeAllocatableMapping.fromJson(
+          json['mapping'] as Map<String, dynamic>,
+        ),
+  overhead: json['overhead'] == null
+      ? null
+      : IoK8sApiResourceV1NodeAllocatableOverhead.fromJson(
+          json['overhead'] as Map<String, dynamic>,
+        ),
+);
+
+Map<String, dynamic> _$IoK8sApiResourceV1NodeAllocatableResourceToJson(
+  IoK8sApiResourceV1NodeAllocatableResource instance,
+) => <String, dynamic>{
+  'mapping': instance.mapping?.toJson(),
+  'overhead': instance.overhead?.toJson(),
 };
 
 IoK8sApiResourceV1OpaqueDeviceConfiguration
@@ -14774,9 +15546,11 @@ IoK8sApiResourceV1ResourceClaim _$IoK8sApiResourceV1ResourceClaimFromJson(
       : IoK8sApimachineryPkgApisMetaV1ObjectMeta.fromJson(
           json['metadata'] as Map<String, dynamic>,
         ),
-  spec: IoK8sApiResourceV1ResourceClaimSpec.fromJson(
-    json['spec'] as Map<String, dynamic>,
-  ),
+  spec: json['spec'] == null
+      ? null
+      : IoK8sApiResourceV1ResourceClaimSpec.fromJson(
+          json['spec'] as Map<String, dynamic>,
+        ),
   status: json['status'] == null
       ? null
       : IoK8sApiResourceV1ResourceClaimStatus.fromJson(
@@ -14790,7 +15564,7 @@ Map<String, dynamic> _$IoK8sApiResourceV1ResourceClaimToJson(
   'apiVersion': instance.apiVersion,
   'kind': instance.kind,
   'metadata': instance.metadata?.toJson(),
-  'spec': instance.spec.toJson(),
+  'spec': instance.spec?.toJson(),
   'status': instance.status?.toJson(),
 };
 
@@ -14904,9 +15678,11 @@ _$IoK8sApiResourceV1ResourceClaimTemplateFromJson(Map<String, dynamic> json) =>
           : IoK8sApimachineryPkgApisMetaV1ObjectMeta.fromJson(
               json['metadata'] as Map<String, dynamic>,
             ),
-      spec: IoK8sApiResourceV1ResourceClaimTemplateSpec.fromJson(
-        json['spec'] as Map<String, dynamic>,
-      ),
+      spec: json['spec'] == null
+          ? null
+          : IoK8sApiResourceV1ResourceClaimTemplateSpec.fromJson(
+              json['spec'] as Map<String, dynamic>,
+            ),
     );
 
 Map<String, dynamic> _$IoK8sApiResourceV1ResourceClaimTemplateToJson(
@@ -14915,7 +15691,7 @@ Map<String, dynamic> _$IoK8sApiResourceV1ResourceClaimTemplateToJson(
   'apiVersion': instance.apiVersion,
   'kind': instance.kind,
   'metadata': instance.metadata?.toJson(),
-  'spec': instance.spec.toJson(),
+  'spec': instance.spec?.toJson(),
 };
 
 IoK8sApiResourceV1ResourceClaimTemplateList
@@ -14958,16 +15734,18 @@ _$IoK8sApiResourceV1ResourceClaimTemplateSpecFromJson(
       : IoK8sApimachineryPkgApisMetaV1ObjectMeta.fromJson(
           json['metadata'] as Map<String, dynamic>,
         ),
-  spec: IoK8sApiResourceV1ResourceClaimSpec.fromJson(
-    json['spec'] as Map<String, dynamic>,
-  ),
+  spec: json['spec'] == null
+      ? null
+      : IoK8sApiResourceV1ResourceClaimSpec.fromJson(
+          json['spec'] as Map<String, dynamic>,
+        ),
 );
 
 Map<String, dynamic> _$IoK8sApiResourceV1ResourceClaimTemplateSpecToJson(
   IoK8sApiResourceV1ResourceClaimTemplateSpec instance,
 ) => <String, dynamic>{
   'metadata': instance.metadata?.toJson(),
-  'spec': instance.spec.toJson(),
+  'spec': instance.spec?.toJson(),
 };
 
 IoK8sApiResourceV1ResourcePool _$IoK8sApiResourceV1ResourcePoolFromJson(
@@ -15060,6 +15838,7 @@ _$IoK8sApiResourceV1ResourceSliceSpecFromJson(Map<String, dynamic> json) =>
           : IoK8sApiCoreV1NodeSelector.fromJson(
               json['nodeSelector'] as Map<String, dynamic>,
             ),
+      partitionTypeAttribute: json['partitionTypeAttribute'] as String?,
       perDeviceNodeSelection: json['perDeviceNodeSelection'] as bool?,
       pool: IoK8sApiResourceV1ResourcePool.fromJson(
         json['pool'] as Map<String, dynamic>,
@@ -15073,6 +15852,10 @@ _$IoK8sApiResourceV1ResourceSliceSpecFromJson(Map<String, dynamic> json) =>
               )
               .toList() ??
           [],
+      skipNodeOperations:
+          ioK8sApiResourceV1ResourceSliceSpecSkipNodeOperationsListFromJson(
+            json['skipNodeOperations'] as List?,
+          ),
     );
 
 Map<String, dynamic> _$IoK8sApiResourceV1ResourceSliceSpecToJson(
@@ -15083,9 +15866,14 @@ Map<String, dynamic> _$IoK8sApiResourceV1ResourceSliceSpecToJson(
   'driver': instance.driver,
   'nodeName': instance.nodeName,
   'nodeSelector': instance.nodeSelector?.toJson(),
+  'partitionTypeAttribute': instance.partitionTypeAttribute,
   'perDeviceNodeSelection': instance.perDeviceNodeSelection,
   'pool': instance.pool.toJson(),
   'sharedCounters': instance.sharedCounters?.map((e) => e.toJson()).toList(),
+  'skipNodeOperations':
+      ioK8sApiResourceV1ResourceSliceSpecSkipNodeOperationsListToJson(
+        instance.skipNodeOperations,
+      ),
 };
 
 IoK8sApiSchedulingV1PriorityClass _$IoK8sApiSchedulingV1PriorityClassFromJson(
@@ -15151,6 +15939,145 @@ Map<String, dynamic> _$IoK8sApiSchedulingV1PriorityClassListToJson(
   'kind': instance.kind,
   'metadata': instance.metadata?.toJson(),
 };
+
+IoK8sApiSchedulingV1alpha3TopologyConstraint
+_$IoK8sApiSchedulingV1alpha3TopologyConstraintFromJson(
+  Map<String, dynamic> json,
+) => IoK8sApiSchedulingV1alpha3TopologyConstraint(key: json['key'] as String);
+
+Map<String, dynamic> _$IoK8sApiSchedulingV1alpha3TopologyConstraintToJson(
+  IoK8sApiSchedulingV1alpha3TopologyConstraint instance,
+) => <String, dynamic>{'key': instance.key};
+
+IoK8sApiSchedulingV1alpha3WorkloadPodGroupAllDisruptionMode
+_$IoK8sApiSchedulingV1alpha3WorkloadPodGroupAllDisruptionModeFromJson(
+  Map<String, dynamic> json,
+) => IoK8sApiSchedulingV1alpha3WorkloadPodGroupAllDisruptionMode();
+
+Map<String, dynamic>
+_$IoK8sApiSchedulingV1alpha3WorkloadPodGroupAllDisruptionModeToJson(
+  IoK8sApiSchedulingV1alpha3WorkloadPodGroupAllDisruptionMode instance,
+) => <String, dynamic>{};
+
+IoK8sApiSchedulingV1alpha3WorkloadPodGroupBasicSchedulingPolicy
+_$IoK8sApiSchedulingV1alpha3WorkloadPodGroupBasicSchedulingPolicyFromJson(
+  Map<String, dynamic> json,
+) => IoK8sApiSchedulingV1alpha3WorkloadPodGroupBasicSchedulingPolicy();
+
+Map<String, dynamic>
+_$IoK8sApiSchedulingV1alpha3WorkloadPodGroupBasicSchedulingPolicyToJson(
+  IoK8sApiSchedulingV1alpha3WorkloadPodGroupBasicSchedulingPolicy instance,
+) => <String, dynamic>{};
+
+IoK8sApiSchedulingV1alpha3WorkloadPodGroupDisruptionMode
+_$IoK8sApiSchedulingV1alpha3WorkloadPodGroupDisruptionModeFromJson(
+  Map<String, dynamic> json,
+) => IoK8sApiSchedulingV1alpha3WorkloadPodGroupDisruptionMode(
+  all: json['all'] == null
+      ? null
+      : IoK8sApiSchedulingV1alpha3WorkloadPodGroupAllDisruptionMode.fromJson(
+          json['all'] as Map<String, dynamic>,
+        ),
+  single: json['single'] == null
+      ? null
+      : IoK8sApiSchedulingV1alpha3WorkloadPodGroupSingleDisruptionMode.fromJson(
+          json['single'] as Map<String, dynamic>,
+        ),
+);
+
+Map<String, dynamic>
+_$IoK8sApiSchedulingV1alpha3WorkloadPodGroupDisruptionModeToJson(
+  IoK8sApiSchedulingV1alpha3WorkloadPodGroupDisruptionMode instance,
+) => <String, dynamic>{
+  'all': instance.all?.toJson(),
+  'single': instance.single?.toJson(),
+};
+
+IoK8sApiSchedulingV1alpha3WorkloadPodGroupGangSchedulingPolicy
+_$IoK8sApiSchedulingV1alpha3WorkloadPodGroupGangSchedulingPolicyFromJson(
+  Map<String, dynamic> json,
+) => IoK8sApiSchedulingV1alpha3WorkloadPodGroupGangSchedulingPolicy(
+  minCount: (json['minCount'] as num?)?.toInt(),
+);
+
+Map<String, dynamic>
+_$IoK8sApiSchedulingV1alpha3WorkloadPodGroupGangSchedulingPolicyToJson(
+  IoK8sApiSchedulingV1alpha3WorkloadPodGroupGangSchedulingPolicy instance,
+) => <String, dynamic>{'minCount': instance.minCount};
+
+IoK8sApiSchedulingV1alpha3WorkloadPodGroupResourceClaim
+_$IoK8sApiSchedulingV1alpha3WorkloadPodGroupResourceClaimFromJson(
+  Map<String, dynamic> json,
+) => IoK8sApiSchedulingV1alpha3WorkloadPodGroupResourceClaim(
+  name: json['name'] as String,
+  resourceClaimName: json['resourceClaimName'] as String?,
+  resourceClaimTemplateName: json['resourceClaimTemplateName'] as String?,
+);
+
+Map<String, dynamic>
+_$IoK8sApiSchedulingV1alpha3WorkloadPodGroupResourceClaimToJson(
+  IoK8sApiSchedulingV1alpha3WorkloadPodGroupResourceClaim instance,
+) => <String, dynamic>{
+  'name': instance.name,
+  'resourceClaimName': instance.resourceClaimName,
+  'resourceClaimTemplateName': instance.resourceClaimTemplateName,
+};
+
+IoK8sApiSchedulingV1alpha3WorkloadPodGroupSchedulingConstraints
+_$IoK8sApiSchedulingV1alpha3WorkloadPodGroupSchedulingConstraintsFromJson(
+  Map<String, dynamic> json,
+) => IoK8sApiSchedulingV1alpha3WorkloadPodGroupSchedulingConstraints(
+  topology:
+      (json['topology'] as List<dynamic>?)
+          ?.map(
+            (e) => IoK8sApiSchedulingV1alpha3TopologyConstraint.fromJson(
+              e as Map<String, dynamic>,
+            ),
+          )
+          .toList() ??
+      [],
+);
+
+Map<String, dynamic>
+_$IoK8sApiSchedulingV1alpha3WorkloadPodGroupSchedulingConstraintsToJson(
+  IoK8sApiSchedulingV1alpha3WorkloadPodGroupSchedulingConstraints instance,
+) => <String, dynamic>{
+  'topology': instance.topology?.map((e) => e.toJson()).toList(),
+};
+
+IoK8sApiSchedulingV1alpha3WorkloadPodGroupSchedulingPolicy
+_$IoK8sApiSchedulingV1alpha3WorkloadPodGroupSchedulingPolicyFromJson(
+  Map<String, dynamic> json,
+) => IoK8sApiSchedulingV1alpha3WorkloadPodGroupSchedulingPolicy(
+  basic: json['basic'] == null
+      ? null
+      : IoK8sApiSchedulingV1alpha3WorkloadPodGroupBasicSchedulingPolicy.fromJson(
+          json['basic'] as Map<String, dynamic>,
+        ),
+  gang: json['gang'] == null
+      ? null
+      : IoK8sApiSchedulingV1alpha3WorkloadPodGroupGangSchedulingPolicy.fromJson(
+          json['gang'] as Map<String, dynamic>,
+        ),
+);
+
+Map<String, dynamic>
+_$IoK8sApiSchedulingV1alpha3WorkloadPodGroupSchedulingPolicyToJson(
+  IoK8sApiSchedulingV1alpha3WorkloadPodGroupSchedulingPolicy instance,
+) => <String, dynamic>{
+  'basic': instance.basic?.toJson(),
+  'gang': instance.gang?.toJson(),
+};
+
+IoK8sApiSchedulingV1alpha3WorkloadPodGroupSingleDisruptionMode
+_$IoK8sApiSchedulingV1alpha3WorkloadPodGroupSingleDisruptionModeFromJson(
+  Map<String, dynamic> json,
+) => IoK8sApiSchedulingV1alpha3WorkloadPodGroupSingleDisruptionMode();
+
+Map<String, dynamic>
+_$IoK8sApiSchedulingV1alpha3WorkloadPodGroupSingleDisruptionModeToJson(
+  IoK8sApiSchedulingV1alpha3WorkloadPodGroupSingleDisruptionMode instance,
+) => <String, dynamic>{};
 
 IoK8sApiStorageV1CSIDriver _$IoK8sApiStorageV1CSIDriverFromJson(
   Map<String, dynamic> json,
@@ -15264,6 +16191,11 @@ IoK8sApiStorageV1CSINode _$IoK8sApiStorageV1CSINodeFromJson(
   spec: IoK8sApiStorageV1CSINodeSpec.fromJson(
     json['spec'] as Map<String, dynamic>,
   ),
+  status: json['status'] == null
+      ? null
+      : IoK8sApiStorageV1CSINodeStatus.fromJson(
+          json['status'] as Map<String, dynamic>,
+        ),
 );
 
 Map<String, dynamic> _$IoK8sApiStorageV1CSINodeToJson(
@@ -15273,6 +16205,7 @@ Map<String, dynamic> _$IoK8sApiStorageV1CSINodeToJson(
   'kind': instance.kind,
   'metadata': instance.metadata?.toJson(),
   'spec': instance.spec.toJson(),
+  'status': instance.status?.toJson(),
 };
 
 IoK8sApiStorageV1CSINodeDriver _$IoK8sApiStorageV1CSINodeDriverFromJson(
@@ -15347,6 +16280,26 @@ Map<String, dynamic> _$IoK8sApiStorageV1CSINodeSpecToJson(
   IoK8sApiStorageV1CSINodeSpec instance,
 ) => <String, dynamic>{
   'drivers': instance.drivers.map((e) => e.toJson()).toList(),
+};
+
+IoK8sApiStorageV1CSINodeStatus _$IoK8sApiStorageV1CSINodeStatusFromJson(
+  Map<String, dynamic> json,
+) => IoK8sApiStorageV1CSINodeStatus(
+  storageHealth:
+      (json['storageHealth'] as List<dynamic>?)
+          ?.map(
+            (e) => IoK8sApiStorageV1StorageHealth.fromJson(
+              e as Map<String, dynamic>,
+            ),
+          )
+          .toList() ??
+      [],
+);
+
+Map<String, dynamic> _$IoK8sApiStorageV1CSINodeStatusToJson(
+  IoK8sApiStorageV1CSINodeStatus instance,
+) => <String, dynamic>{
+  'storageHealth': instance.storageHealth?.map((e) => e.toJson()).toList(),
 };
 
 IoK8sApiStorageV1CSIStorageCapacity
@@ -15497,6 +16450,65 @@ Map<String, dynamic> _$IoK8sApiStorageV1StorageClassListToJson(
   'items': instance.items.map((e) => e.toJson()).toList(),
   'kind': instance.kind,
   'metadata': instance.metadata?.toJson(),
+};
+
+IoK8sApiStorageV1StorageHealth _$IoK8sApiStorageV1StorageHealthFromJson(
+  Map<String, dynamic> json,
+) => IoK8sApiStorageV1StorageHealth(
+  healthConditions:
+      (json['healthConditions'] as List<dynamic>?)
+          ?.map(
+            (e) => IoK8sApiStorageV1StorageHealthCondition.fromJson(
+              e as Map<String, dynamic>,
+            ),
+          )
+          .toList() ??
+      [],
+  name: json['name'] as String,
+);
+
+Map<String, dynamic> _$IoK8sApiStorageV1StorageHealthToJson(
+  IoK8sApiStorageV1StorageHealth instance,
+) => <String, dynamic>{
+  'healthConditions': instance.healthConditions
+      ?.map((e) => e.toJson())
+      .toList(),
+  'name': instance.name,
+};
+
+IoK8sApiStorageV1StorageHealthCondition
+_$IoK8sApiStorageV1StorageHealthConditionFromJson(
+  Map<String, dynamic> json,
+) => IoK8sApiStorageV1StorageHealthCondition(
+  accessMode: ioK8sApiStorageV1StorageHealthConditionAccessModeNullableFromJson(
+    json['accessMode'],
+  ),
+  lastTransitionTime: json['lastTransitionTime'] == null
+      ? null
+      : DateTime.parse(json['lastTransitionTime'] as String),
+  message: json['message'] as String?,
+  reason: json['reason'] as String,
+  status: ioK8sApiStorageV1StorageHealthConditionStatusFromJson(json['status']),
+  volumeMode: ioK8sApiStorageV1StorageHealthConditionVolumeModeNullableFromJson(
+    json['volumeMode'],
+  ),
+);
+
+Map<String, dynamic> _$IoK8sApiStorageV1StorageHealthConditionToJson(
+  IoK8sApiStorageV1StorageHealthCondition instance,
+) => <String, dynamic>{
+  'accessMode': ioK8sApiStorageV1StorageHealthConditionAccessModeNullableToJson(
+    instance.accessMode,
+  ),
+  'lastTransitionTime': instance.lastTransitionTime?.toIso8601String(),
+  'message': instance.message,
+  'reason': instance.reason,
+  'status': ioK8sApiStorageV1StorageHealthConditionStatusToJson(
+    instance.status,
+  ),
+  'volumeMode': ioK8sApiStorageV1StorageHealthConditionVolumeModeNullableToJson(
+    instance.volumeMode,
+  ),
 };
 
 IoK8sApiStorageV1TokenRequest _$IoK8sApiStorageV1TokenRequestFromJson(
@@ -15715,6 +16727,109 @@ _$IoK8sApiStorageV1VolumeNodeResourcesFromJson(Map<String, dynamic> json) =>
 Map<String, dynamic> _$IoK8sApiStorageV1VolumeNodeResourcesToJson(
   IoK8sApiStorageV1VolumeNodeResources instance,
 ) => <String, dynamic>{'count': instance.count};
+
+IoK8sApiStoragemigrationV1StorageVersionMigration
+_$IoK8sApiStoragemigrationV1StorageVersionMigrationFromJson(
+  Map<String, dynamic> json,
+) => IoK8sApiStoragemigrationV1StorageVersionMigration(
+  apiVersion: json['apiVersion'] as String?,
+  kind: json['kind'] as String?,
+  metadata: json['metadata'] == null
+      ? null
+      : IoK8sApimachineryPkgApisMetaV1ObjectMeta.fromJson(
+          json['metadata'] as Map<String, dynamic>,
+        ),
+  spec: json['spec'] == null
+      ? null
+      : IoK8sApiStoragemigrationV1StorageVersionMigrationSpec.fromJson(
+          json['spec'] as Map<String, dynamic>,
+        ),
+  status: json['status'] == null
+      ? null
+      : IoK8sApiStoragemigrationV1StorageVersionMigrationStatus.fromJson(
+          json['status'] as Map<String, dynamic>,
+        ),
+);
+
+Map<String, dynamic> _$IoK8sApiStoragemigrationV1StorageVersionMigrationToJson(
+  IoK8sApiStoragemigrationV1StorageVersionMigration instance,
+) => <String, dynamic>{
+  'apiVersion': instance.apiVersion,
+  'kind': instance.kind,
+  'metadata': instance.metadata?.toJson(),
+  'spec': instance.spec?.toJson(),
+  'status': instance.status?.toJson(),
+};
+
+IoK8sApiStoragemigrationV1StorageVersionMigrationList
+_$IoK8sApiStoragemigrationV1StorageVersionMigrationListFromJson(
+  Map<String, dynamic> json,
+) => IoK8sApiStoragemigrationV1StorageVersionMigrationList(
+  apiVersion: json['apiVersion'] as String?,
+  items:
+      (json['items'] as List<dynamic>?)
+          ?.map(
+            (e) => IoK8sApiStoragemigrationV1StorageVersionMigration.fromJson(
+              e as Map<String, dynamic>,
+            ),
+          )
+          .toList() ??
+      [],
+  kind: json['kind'] as String?,
+  metadata: json['metadata'] == null
+      ? null
+      : IoK8sApimachineryPkgApisMetaV1ListMeta.fromJson(
+          json['metadata'] as Map<String, dynamic>,
+        ),
+);
+
+Map<String, dynamic>
+_$IoK8sApiStoragemigrationV1StorageVersionMigrationListToJson(
+  IoK8sApiStoragemigrationV1StorageVersionMigrationList instance,
+) => <String, dynamic>{
+  'apiVersion': instance.apiVersion,
+  'items': instance.items.map((e) => e.toJson()).toList(),
+  'kind': instance.kind,
+  'metadata': instance.metadata?.toJson(),
+};
+
+IoK8sApiStoragemigrationV1StorageVersionMigrationSpec
+_$IoK8sApiStoragemigrationV1StorageVersionMigrationSpecFromJson(
+  Map<String, dynamic> json,
+) => IoK8sApiStoragemigrationV1StorageVersionMigrationSpec(
+  resource: IoK8sApimachineryPkgApisMetaV1GroupResource.fromJson(
+    json['resource'] as Map<String, dynamic>,
+  ),
+);
+
+Map<String, dynamic>
+_$IoK8sApiStoragemigrationV1StorageVersionMigrationSpecToJson(
+  IoK8sApiStoragemigrationV1StorageVersionMigrationSpec instance,
+) => <String, dynamic>{'resource': instance.resource.toJson()};
+
+IoK8sApiStoragemigrationV1StorageVersionMigrationStatus
+_$IoK8sApiStoragemigrationV1StorageVersionMigrationStatusFromJson(
+  Map<String, dynamic> json,
+) => IoK8sApiStoragemigrationV1StorageVersionMigrationStatus(
+  conditions:
+      (json['conditions'] as List<dynamic>?)
+          ?.map(
+            (e) => IoK8sApimachineryPkgApisMetaV1Condition.fromJson(
+              e as Map<String, dynamic>,
+            ),
+          )
+          .toList() ??
+      [],
+  resourceVersion: json['resourceVersion'] as String?,
+);
+
+Map<String, dynamic>
+_$IoK8sApiStoragemigrationV1StorageVersionMigrationStatusToJson(
+  IoK8sApiStoragemigrationV1StorageVersionMigrationStatus instance,
+) => <String, dynamic>{
+  'conditions': instance.conditions?.map((e) => e.toJson()).toList(),
+  'resourceVersion': instance.resourceVersion,
+};
 
 IoK8sApiextensionsApiserverPkgApisApiextensionsV1CustomResourceColumnDefinition
 _$IoK8sApiextensionsApiserverPkgApisApiextensionsV1CustomResourceColumnDefinitionFromJson(
@@ -16714,6 +17829,18 @@ _$IoK8sApimachineryPkgApisMetaV1FieldsV1FromJson(Map<String, dynamic> json) =>
 Map<String, dynamic> _$IoK8sApimachineryPkgApisMetaV1FieldsV1ToJson(
   IoK8sApimachineryPkgApisMetaV1FieldsV1 instance,
 ) => <String, dynamic>{};
+
+IoK8sApimachineryPkgApisMetaV1GroupResource
+_$IoK8sApimachineryPkgApisMetaV1GroupResourceFromJson(
+  Map<String, dynamic> json,
+) => IoK8sApimachineryPkgApisMetaV1GroupResource(
+  group: json['group'] as String,
+  resource: json['resource'] as String,
+);
+
+Map<String, dynamic> _$IoK8sApimachineryPkgApisMetaV1GroupResourceToJson(
+  IoK8sApimachineryPkgApisMetaV1GroupResource instance,
+) => <String, dynamic>{'group': instance.group, 'resource': instance.resource};
 
 IoK8sApimachineryPkgApisMetaV1GroupVersionForDiscovery
 _$IoK8sApimachineryPkgApisMetaV1GroupVersionForDiscoveryFromJson(
@@ -18264,7 +19391,13 @@ _$IoFluxcdExtensionsSourceV1beta1ArtifactGenerator$SpecFromJson(
       : IoFluxcdExtensionsSourceV1beta1ArtifactGenerator$Spec$CommonMetadata.fromJson(
           json['commonMetadata'] as Map<String, dynamic>,
         ),
+  managedNamespaces: json['managedNamespaces'] == null
+      ? null
+      : IoFluxcdExtensionsSourceV1beta1ArtifactGenerator$Spec$ManagedNamespaces.fromJson(
+          json['managedNamespaces'] as Map<String, dynamic>,
+        ),
   pathPattern: json['pathPattern'] as String?,
+  serviceAccountName: json['serviceAccountName'] as String?,
   sources: (json['sources'] as List<dynamic>)
       .map(
         (e) =>
@@ -18281,7 +19414,9 @@ _$IoFluxcdExtensionsSourceV1beta1ArtifactGenerator$SpecToJson(
 ) => <String, dynamic>{
   'artifacts': instance.artifacts.map((e) => e.toJson()).toList(),
   'commonMetadata': instance.commonMetadata?.toJson(),
+  'managedNamespaces': instance.managedNamespaces?.toJson(),
   'pathPattern': instance.pathPattern,
+  'serviceAccountName': instance.serviceAccountName,
   'sources': instance.sources.map((e) => e.toJson()).toList(),
 };
 
@@ -18720,6 +19855,7 @@ _$IoFluxcdToolkitImageV1ImageUpdateAutomation$SpecFromJson(
           json['git'] as Map<String, dynamic>,
         ),
   interval: json['interval'] as String,
+  policyChangeDelay: json['policyChangeDelay'] as String?,
   policySelector: json['policySelector'] == null
       ? null
       : IoFluxcdToolkitImageV1ImageUpdateAutomation$Spec$PolicySelector.fromJson(
@@ -18742,6 +19878,7 @@ Map<String, dynamic> _$IoFluxcdToolkitImageV1ImageUpdateAutomation$SpecToJson(
 ) => <String, dynamic>{
   'git': instance.git?.toJson(),
   'interval': instance.interval,
+  'policyChangeDelay': instance.policyChangeDelay,
   'policySelector': instance.policySelector?.toJson(),
   'sourceRef': instance.sourceRef.toJson(),
   'suspend': instance.suspend,
@@ -18972,6 +20109,99 @@ Map<String, dynamic> _$IoFluxcdToolkitKustomizeV1Kustomization$StatusToJson(
   'lastAttemptedRevision': instance.lastAttemptedRevision,
   'lastHandledReconcileAt': instance.lastHandledReconcileAt,
   'observedGeneration': instance.observedGeneration,
+};
+
+IoFluxcdToolkitNotificationV1Alert$Spec
+_$IoFluxcdToolkitNotificationV1Alert$SpecFromJson(
+  Map<String, dynamic> json,
+) => IoFluxcdToolkitNotificationV1Alert$Spec(
+  eventMetadata: json['eventMetadata'] as Map<String, dynamic>?,
+  eventSeverity:
+      ioFluxcdToolkitNotificationV1Alert$SpecEventSeverityNullableFromJson(
+        json['eventSeverity'],
+      ),
+  eventSources: (json['eventSources'] as List<dynamic>)
+      .map(
+        (e) =>
+            IoFluxcdToolkitNotificationV1Alert$Spec$EventSources$Item.fromJson(
+              e as Map<String, dynamic>,
+            ),
+      )
+      .toList(),
+  exclusionList:
+      (json['exclusionList'] as List<dynamic>?)
+          ?.map((e) => e as String)
+          .toList() ??
+      [],
+  inclusionList:
+      (json['inclusionList'] as List<dynamic>?)
+          ?.map((e) => e as String)
+          .toList() ??
+      [],
+  providerRef: IoFluxcdToolkitNotificationV1Alert$Spec$ProviderRef.fromJson(
+    json['providerRef'] as Map<String, dynamic>,
+  ),
+  suspend: json['suspend'] as bool?,
+);
+
+Map<String, dynamic> _$IoFluxcdToolkitNotificationV1Alert$SpecToJson(
+  IoFluxcdToolkitNotificationV1Alert$Spec instance,
+) => <String, dynamic>{
+  'eventMetadata': instance.eventMetadata,
+  'eventSeverity':
+      ioFluxcdToolkitNotificationV1Alert$SpecEventSeverityNullableToJson(
+        instance.eventSeverity,
+      ),
+  'eventSources': instance.eventSources.map((e) => e.toJson()).toList(),
+  'exclusionList': instance.exclusionList,
+  'inclusionList': instance.inclusionList,
+  'providerRef': instance.providerRef.toJson(),
+  'suspend': instance.suspend,
+};
+
+IoFluxcdToolkitNotificationV1Provider$Spec
+_$IoFluxcdToolkitNotificationV1Provider$SpecFromJson(
+  Map<String, dynamic> json,
+) => IoFluxcdToolkitNotificationV1Provider$Spec(
+  address: json['address'] as String?,
+  certSecretRef: json['certSecretRef'] == null
+      ? null
+      : IoFluxcdToolkitNotificationV1Provider$Spec$CertSecretRef.fromJson(
+          json['certSecretRef'] as Map<String, dynamic>,
+        ),
+  channel: json['channel'] as String?,
+  commitStatusExpr: json['commitStatusExpr'] as String?,
+  proxySecretRef: json['proxySecretRef'] == null
+      ? null
+      : IoFluxcdToolkitNotificationV1Provider$Spec$ProxySecretRef.fromJson(
+          json['proxySecretRef'] as Map<String, dynamic>,
+        ),
+  secretRef: json['secretRef'] == null
+      ? null
+      : IoFluxcdToolkitNotificationV1Provider$Spec$SecretRef.fromJson(
+          json['secretRef'] as Map<String, dynamic>,
+        ),
+  serviceAccountName: json['serviceAccountName'] as String?,
+  suspend: json['suspend'] as bool?,
+  timeout: json['timeout'] as String?,
+  type: ioFluxcdToolkitNotificationV1Provider$SpecTypeFromJson(json['type']),
+  username: json['username'] as String?,
+);
+
+Map<String, dynamic> _$IoFluxcdToolkitNotificationV1Provider$SpecToJson(
+  IoFluxcdToolkitNotificationV1Provider$Spec instance,
+) => <String, dynamic>{
+  'address': instance.address,
+  'certSecretRef': instance.certSecretRef?.toJson(),
+  'channel': instance.channel,
+  'commitStatusExpr': instance.commitStatusExpr,
+  'proxySecretRef': instance.proxySecretRef?.toJson(),
+  'secretRef': instance.secretRef?.toJson(),
+  'serviceAccountName': instance.serviceAccountName,
+  'suspend': instance.suspend,
+  'timeout': instance.timeout,
+  'type': ioFluxcdToolkitNotificationV1Provider$SpecTypeToJson(instance.type),
+  'username': instance.username,
 };
 
 IoFluxcdToolkitNotificationV1Receiver$Spec
@@ -19276,6 +20506,7 @@ _$IoFluxcdToolkitSourceV1ExternalArtifact$StatusFromJson(
             ),
       )
       .toList(),
+  exportedInputs: json['exportedInputs'] as Map<String, dynamic>?,
 );
 
 Map<String, dynamic> _$IoFluxcdToolkitSourceV1ExternalArtifact$StatusToJson(
@@ -19283,6 +20514,7 @@ Map<String, dynamic> _$IoFluxcdToolkitSourceV1ExternalArtifact$StatusToJson(
 ) => <String, dynamic>{
   'artifact': instance.artifact?.toJson(),
   'conditions': instance.conditions?.map((e) => e.toJson()).toList(),
+  'exportedInputs': instance.exportedInputs,
 };
 
 IoFluxcdToolkitSourceV1GitRepository$Spec
@@ -19396,6 +20628,8 @@ _$IoFluxcdToolkitSourceV1GitRepository$StatusFromJson(
           ?.map((e) => e as String)
           .toList() ??
       [],
+  sourceVerificationFingerprint:
+      json['sourceVerificationFingerprint'] as String?,
   sourceVerificationMode: json['sourceVerificationMode'] as String?,
 );
 
@@ -19413,6 +20647,7 @@ Map<String, dynamic> _$IoFluxcdToolkitSourceV1GitRepository$StatusToJson(
   'observedInclude': instance.observedInclude?.map((e) => e.toJson()).toList(),
   'observedRecurseSubmodules': instance.observedRecurseSubmodules,
   'observedSparseCheckout': instance.observedSparseCheckout,
+  'sourceVerificationFingerprint': instance.sourceVerificationFingerprint,
   'sourceVerificationMode': instance.sourceVerificationMode,
 };
 
@@ -19599,7 +20834,7 @@ _$IoFluxcdToolkitSourceV1OCIRepository$SpecFromJson(
         ),
   ignore: json['ignore'] as String?,
   insecure: json['insecure'] as bool?,
-  interval: json['interval'] as String,
+  interval: json['interval'] as String?,
   layerSelector: json['layerSelector'] == null
       ? null
       : IoFluxcdToolkitSourceV1OCIRepository$Spec$LayerSelector.fromJson(
@@ -19626,7 +20861,7 @@ _$IoFluxcdToolkitSourceV1OCIRepository$SpecFromJson(
   serviceAccountName: json['serviceAccountName'] as String?,
   suspend: json['suspend'] as bool?,
   timeout: json['timeout'] as String?,
-  url: json['url'] as String,
+  url: json['url'] as String?,
   verify: json['verify'] == null
       ? null
       : IoFluxcdToolkitSourceV1OCIRepository$Spec$Verify.fromJson(
@@ -19680,6 +20915,8 @@ _$IoFluxcdToolkitSourceV1OCIRepository$StatusFromJson(
       : IoFluxcdToolkitSourceV1OCIRepository$Status$ObservedLayerSelector.fromJson(
           json['observedLayerSelector'] as Map<String, dynamic>,
         ),
+  sourceVerificationFingerprint:
+      json['sourceVerificationFingerprint'] as String?,
   url: json['url'] as String?,
 );
 
@@ -19692,6 +20929,7 @@ Map<String, dynamic> _$IoFluxcdToolkitSourceV1OCIRepository$StatusToJson(
   'observedGeneration': instance.observedGeneration,
   'observedIgnore': instance.observedIgnore,
   'observedLayerSelector': instance.observedLayerSelector?.toJson(),
+  'sourceVerificationFingerprint': instance.sourceVerificationFingerprint,
   'url': instance.url,
 };
 
@@ -20521,6 +21759,11 @@ _$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$ItemFromJson(
       : IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge.fromJson(
           json['merge'] as Map<String, dynamic>,
         ),
+  oci: json['oci'] == null
+      ? null
+      : IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci.fromJson(
+          json['oci'] as Map<String, dynamic>,
+        ),
   plugin: json['plugin'] == null
       ? null
       : IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Plugin.fromJson(
@@ -20553,6 +21796,7 @@ _$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$ItemToJson(
   'list': instance.list?.toJson(),
   'matrix': instance.matrix?.toJson(),
   'merge': instance.merge?.toJson(),
+  'oci': instance.oci?.toJson(),
   'plugin': instance.plugin?.toJson(),
   'pullRequest': instance.pullRequest?.toJson(),
   'scmProvider': instance.scmProvider?.toJson(),
@@ -21660,7 +22904,9 @@ _$IoFluxcdExtensionsSourceV1beta1ArtifactGenerator$Spec$Artifacts$ItemFromJson(
             ),
       )
       .toList(),
+  inputsFrom: json['inputsFrom'] as String?,
   name: json['name'] as String,
+  namespace: json['namespace'] as String?,
   originRevision: json['originRevision'] as String?,
   revision: json['revision'] as String?,
 );
@@ -21670,7 +22916,9 @@ _$IoFluxcdExtensionsSourceV1beta1ArtifactGenerator$Spec$Artifacts$ItemToJson(
   IoFluxcdExtensionsSourceV1beta1ArtifactGenerator$Spec$Artifacts$Item instance,
 ) => <String, dynamic>{
   'copy': instance.copy.map((e) => e.toJson()).toList(),
+  'inputsFrom': instance.inputsFrom,
   'name': instance.name,
+  'namespace': instance.namespace,
   'originRevision': instance.originRevision,
   'revision': instance.revision,
 };
@@ -21689,6 +22937,33 @@ _$IoFluxcdExtensionsSourceV1beta1ArtifactGenerator$Spec$CommonMetadataToJson(
 ) => <String, dynamic>{
   'annotations': instance.annotations,
   'labels': instance.labels,
+};
+
+IoFluxcdExtensionsSourceV1beta1ArtifactGenerator$Spec$ManagedNamespaces
+_$IoFluxcdExtensionsSourceV1beta1ArtifactGenerator$Spec$ManagedNamespacesFromJson(
+  Map<String, dynamic> json,
+) => IoFluxcdExtensionsSourceV1beta1ArtifactGenerator$Spec$ManagedNamespaces(
+  allowedNames:
+      (json['allowedNames'] as List<dynamic>?)
+          ?.map((e) => e as String)
+          .toList() ??
+      [],
+  metadata: json['metadata'] == null
+      ? null
+      : IoFluxcdExtensionsSourceV1beta1ArtifactGenerator$Spec$ManagedNamespaces$Metadata.fromJson(
+          json['metadata'] as Map<String, dynamic>,
+        ),
+  prune: json['prune'] as bool,
+);
+
+Map<String, dynamic>
+_$IoFluxcdExtensionsSourceV1beta1ArtifactGenerator$Spec$ManagedNamespacesToJson(
+  IoFluxcdExtensionsSourceV1beta1ArtifactGenerator$Spec$ManagedNamespaces
+  instance,
+) => <String, dynamic>{
+  'allowedNames': instance.allowedNames,
+  'metadata': instance.metadata?.toJson(),
+  'prune': instance.prune,
 };
 
 IoFluxcdExtensionsSourceV1beta1ArtifactGenerator$Spec$Sources$Item
@@ -21753,9 +23028,13 @@ _$IoFluxcdExtensionsSourceV1beta1ArtifactGenerator$Status$Inventory$ItemFromJson
   Map<String, dynamic> json,
 ) => IoFluxcdExtensionsSourceV1beta1ArtifactGenerator$Status$Inventory$Item(
   digest: json['digest'] as String,
-  filename: json['filename'] as String,
+  filename: json['filename'] as String?,
+  kind:
+      ioFluxcdExtensionsSourceV1beta1ArtifactGenerator$Status$Inventory$ItemKindNullableFromJson(
+        json['kind'],
+      ),
   name: json['name'] as String,
-  namespace: json['namespace'] as String,
+  namespace: json['namespace'] as String?,
 );
 
 Map<String, dynamic>
@@ -21765,6 +23044,10 @@ _$IoFluxcdExtensionsSourceV1beta1ArtifactGenerator$Status$Inventory$ItemToJson(
 ) => <String, dynamic>{
   'digest': instance.digest,
   'filename': instance.filename,
+  'kind':
+      ioFluxcdExtensionsSourceV1beta1ArtifactGenerator$Status$Inventory$ItemKindNullableToJson(
+        instance.kind,
+      ),
   'name': instance.name,
   'namespace': instance.namespace,
 };
@@ -21773,6 +23056,9 @@ IoFluxcdToolkitHelmV2HelmRelease$Spec$Chart
 _$IoFluxcdToolkitHelmV2HelmRelease$Spec$ChartFromJson(
   Map<String, dynamic> json,
 ) => IoFluxcdToolkitHelmV2HelmRelease$Spec$Chart(
+  kind: ioFluxcdToolkitHelmV2HelmRelease$Spec$ChartKindNullableFromJson(
+    json['kind'],
+  ),
   metadata: json['metadata'] == null
       ? null
       : IoFluxcdToolkitHelmV2HelmRelease$Spec$Chart$Metadata.fromJson(
@@ -21786,6 +23072,9 @@ _$IoFluxcdToolkitHelmV2HelmRelease$Spec$ChartFromJson(
 Map<String, dynamic> _$IoFluxcdToolkitHelmV2HelmRelease$Spec$ChartToJson(
   IoFluxcdToolkitHelmV2HelmRelease$Spec$Chart instance,
 ) => <String, dynamic>{
+  'kind': ioFluxcdToolkitHelmV2HelmRelease$Spec$ChartKindNullableToJson(
+    instance.kind,
+  ),
   'metadata': instance.metadata?.toJson(),
   'spec': instance.spec.toJson(),
 };
@@ -22963,6 +24252,80 @@ _$IoFluxcdToolkitKustomizeV1Kustomization$Status$InventoryToJson(
 ) => <String, dynamic>{
   'entries': instance.entries.map((e) => e.toJson()).toList(),
 };
+
+IoFluxcdToolkitNotificationV1Alert$Spec$EventSources$Item
+_$IoFluxcdToolkitNotificationV1Alert$Spec$EventSources$ItemFromJson(
+  Map<String, dynamic> json,
+) => IoFluxcdToolkitNotificationV1Alert$Spec$EventSources$Item(
+  apiVersion: json['apiVersion'] as String?,
+  kind: ioFluxcdToolkitNotificationV1Alert$Spec$EventSources$ItemKindFromJson(
+    json['kind'],
+  ),
+  matchLabels: json['matchLabels'] as Map<String, dynamic>?,
+  name: json['name'] as String,
+  namespace: json['namespace'] as String?,
+);
+
+Map<String, dynamic>
+_$IoFluxcdToolkitNotificationV1Alert$Spec$EventSources$ItemToJson(
+  IoFluxcdToolkitNotificationV1Alert$Spec$EventSources$Item instance,
+) => <String, dynamic>{
+  'apiVersion': instance.apiVersion,
+  'kind': ioFluxcdToolkitNotificationV1Alert$Spec$EventSources$ItemKindToJson(
+    instance.kind,
+  ),
+  'matchLabels': instance.matchLabels,
+  'name': instance.name,
+  'namespace': instance.namespace,
+};
+
+IoFluxcdToolkitNotificationV1Alert$Spec$ProviderRef
+_$IoFluxcdToolkitNotificationV1Alert$Spec$ProviderRefFromJson(
+  Map<String, dynamic> json,
+) => IoFluxcdToolkitNotificationV1Alert$Spec$ProviderRef(
+  name: json['name'] as String,
+);
+
+Map<String, dynamic>
+_$IoFluxcdToolkitNotificationV1Alert$Spec$ProviderRefToJson(
+  IoFluxcdToolkitNotificationV1Alert$Spec$ProviderRef instance,
+) => <String, dynamic>{'name': instance.name};
+
+IoFluxcdToolkitNotificationV1Provider$Spec$CertSecretRef
+_$IoFluxcdToolkitNotificationV1Provider$Spec$CertSecretRefFromJson(
+  Map<String, dynamic> json,
+) => IoFluxcdToolkitNotificationV1Provider$Spec$CertSecretRef(
+  name: json['name'] as String,
+);
+
+Map<String, dynamic>
+_$IoFluxcdToolkitNotificationV1Provider$Spec$CertSecretRefToJson(
+  IoFluxcdToolkitNotificationV1Provider$Spec$CertSecretRef instance,
+) => <String, dynamic>{'name': instance.name};
+
+IoFluxcdToolkitNotificationV1Provider$Spec$ProxySecretRef
+_$IoFluxcdToolkitNotificationV1Provider$Spec$ProxySecretRefFromJson(
+  Map<String, dynamic> json,
+) => IoFluxcdToolkitNotificationV1Provider$Spec$ProxySecretRef(
+  name: json['name'] as String,
+);
+
+Map<String, dynamic>
+_$IoFluxcdToolkitNotificationV1Provider$Spec$ProxySecretRefToJson(
+  IoFluxcdToolkitNotificationV1Provider$Spec$ProxySecretRef instance,
+) => <String, dynamic>{'name': instance.name};
+
+IoFluxcdToolkitNotificationV1Provider$Spec$SecretRef
+_$IoFluxcdToolkitNotificationV1Provider$Spec$SecretRefFromJson(
+  Map<String, dynamic> json,
+) => IoFluxcdToolkitNotificationV1Provider$Spec$SecretRef(
+  name: json['name'] as String,
+);
+
+Map<String, dynamic>
+_$IoFluxcdToolkitNotificationV1Provider$Spec$SecretRefToJson(
+  IoFluxcdToolkitNotificationV1Provider$Spec$SecretRef instance,
+) => <String, dynamic>{'name': instance.name};
 
 IoFluxcdToolkitNotificationV1Receiver$Spec$OidcProviders$Item
 _$IoFluxcdToolkitNotificationV1Receiver$Spec$OidcProviders$ItemFromJson(
@@ -24154,6 +25517,7 @@ IoArgoprojV1alpha1Application$Spec$Source$Directory
 _$IoArgoprojV1alpha1Application$Spec$Source$DirectoryFromJson(
   Map<String, dynamic> json,
 ) => IoArgoprojV1alpha1Application$Spec$Source$Directory(
+  disableExtensionFilter: json['disableExtensionFilter'] as bool?,
   exclude: json['exclude'] as String?,
   include: json['include'] as String?,
   jsonnet: json['jsonnet'] == null
@@ -24168,6 +25532,7 @@ Map<String, dynamic>
 _$IoArgoprojV1alpha1Application$Spec$Source$DirectoryToJson(
   IoArgoprojV1alpha1Application$Spec$Source$Directory instance,
 ) => <String, dynamic>{
+  'disableExtensionFilter': instance.disableExtensionFilter,
   'exclude': instance.exclude,
   'include': instance.include,
   'jsonnet': instance.jsonnet?.toJson(),
@@ -24416,6 +25781,7 @@ IoArgoprojV1alpha1Application$Spec$Sources$Item$Directory
 _$IoArgoprojV1alpha1Application$Spec$Sources$Item$DirectoryFromJson(
   Map<String, dynamic> json,
 ) => IoArgoprojV1alpha1Application$Spec$Sources$Item$Directory(
+  disableExtensionFilter: json['disableExtensionFilter'] as bool?,
   exclude: json['exclude'] as String?,
   include: json['include'] as String?,
   jsonnet: json['jsonnet'] == null
@@ -24430,6 +25796,7 @@ Map<String, dynamic>
 _$IoArgoprojV1alpha1Application$Spec$Sources$Item$DirectoryToJson(
   IoArgoprojV1alpha1Application$Spec$Sources$Item$Directory instance,
 ) => <String, dynamic>{
+  'disableExtensionFilter': instance.disableExtensionFilter,
   'exclude': instance.exclude,
   'include': instance.include,
   'jsonnet': instance.jsonnet?.toJson(),
@@ -25181,6 +26548,52 @@ _$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$MergeToJson(
   'template': instance.template?.toJson(),
 };
 
+IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$OciFromJson(
+  Map<String, dynamic> json,
+) => IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci(
+  directories: (json['directories'] as List<dynamic>?)
+      ?.map(
+        (e) =>
+            IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Directories$Item.fromJson(
+              e as Map<String, dynamic>,
+            ),
+      )
+      .toList(),
+  files: (json['files'] as List<dynamic>?)
+      ?.map(
+        (e) =>
+            IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Files$Item.fromJson(
+              e as Map<String, dynamic>,
+            ),
+      )
+      .toList(),
+  pathParamPrefix: json['pathParamPrefix'] as String?,
+  repoURL: json['repoURL'] as String,
+  requeueAfterSeconds: (json['requeueAfterSeconds'] as num?)?.toInt(),
+  revision: json['revision'] as String,
+  template: json['template'] == null
+      ? null
+      : IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template.fromJson(
+          json['template'] as Map<String, dynamic>,
+        ),
+  values: json['values'] as Map<String, dynamic>?,
+);
+
+Map<String, dynamic>
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$OciToJson(
+  IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci instance,
+) => <String, dynamic>{
+  'directories': instance.directories?.map((e) => e.toJson()).toList(),
+  'files': instance.files?.map((e) => e.toJson()).toList(),
+  'pathParamPrefix': instance.pathParamPrefix,
+  'repoURL': instance.repoURL,
+  'requeueAfterSeconds': instance.requeueAfterSeconds,
+  'revision': instance.revision,
+  'template': instance.template?.toJson(),
+  'values': instance.values,
+};
+
 IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Plugin
 _$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$PluginFromJson(
   Map<String, dynamic> json,
@@ -25795,6 +27208,7 @@ IoCertManagerV1Certificate$Status$Acme$Ari
 _$IoCertManagerV1Certificate$Status$Acme$AriFromJson(
   Map<String, dynamic> json,
 ) => IoCertManagerV1Certificate$Status$Acme$Ari(
+  certID: json['certID'] as String?,
   explanationURL: json['explanationURL'] as String?,
   lastChecked: json['lastChecked'] == null
       ? null
@@ -25813,6 +27227,7 @@ _$IoCertManagerV1Certificate$Status$Acme$AriFromJson(
 Map<String, dynamic> _$IoCertManagerV1Certificate$Status$Acme$AriToJson(
   IoCertManagerV1Certificate$Status$Acme$Ari instance,
 ) => <String, dynamic>{
+  'certID': instance.certID,
   'explanationURL': instance.explanationURL,
   'lastChecked': instance.lastChecked?.toIso8601String(),
   'lastError': instance.lastError,
@@ -26258,6 +27673,7 @@ _$IoFluxcdExtensionsSourceV1beta1ArtifactGenerator$Spec$Artifacts$Item$Copy$Item
       (json['exclude'] as List<dynamic>?)?.map((e) => e as Object).toList() ??
       [],
   from: json['from'] as String,
+  optional: json['optional'] as bool?,
   strategy:
       ioFluxcdExtensionsSourceV1beta1ArtifactGenerator$Spec$Artifacts$Item$Copy$ItemStrategyNullableFromJson(
         json['strategy'],
@@ -26272,11 +27688,40 @@ _$IoFluxcdExtensionsSourceV1beta1ArtifactGenerator$Spec$Artifacts$Item$Copy$Item
 ) => <String, dynamic>{
   'exclude': instance.exclude,
   'from': instance.from,
+  'optional': instance.optional,
   'strategy':
       ioFluxcdExtensionsSourceV1beta1ArtifactGenerator$Spec$Artifacts$Item$Copy$ItemStrategyNullableToJson(
         instance.strategy,
       ),
   'to': instance.to,
+};
+
+IoFluxcdExtensionsSourceV1beta1ArtifactGenerator$Spec$ManagedNamespaces$Metadata
+_$IoFluxcdExtensionsSourceV1beta1ArtifactGenerator$Spec$ManagedNamespaces$MetadataFromJson(
+  Map<String, dynamic> json,
+) => IoFluxcdExtensionsSourceV1beta1ArtifactGenerator$Spec$ManagedNamespaces$Metadata(
+  from: (json['from'] as List<dynamic>?)
+      ?.map(
+        (e) =>
+            IoFluxcdExtensionsSourceV1beta1ArtifactGenerator$Spec$ManagedNamespaces$Metadata$From$Item.fromJson(
+              e as Map<String, dynamic>,
+            ),
+      )
+      .toList(),
+  fromSource: json['fromSource'] == null
+      ? null
+      : IoFluxcdExtensionsSourceV1beta1ArtifactGenerator$Spec$ManagedNamespaces$Metadata$FromSource.fromJson(
+          json['fromSource'] as Map<String, dynamic>,
+        ),
+);
+
+Map<String, dynamic>
+_$IoFluxcdExtensionsSourceV1beta1ArtifactGenerator$Spec$ManagedNamespaces$MetadataToJson(
+  IoFluxcdExtensionsSourceV1beta1ArtifactGenerator$Spec$ManagedNamespaces$Metadata
+  instance,
+) => <String, dynamic>{
+  'from': instance.from?.map((e) => e.toJson()).toList(),
+  'fromSource': instance.fromSource?.toJson(),
 };
 
 IoFluxcdToolkitHelmV2HelmRelease$Spec$Chart$Metadata
@@ -26299,17 +27744,53 @@ IoFluxcdToolkitHelmV2HelmRelease$Spec$Chart$Spec
 _$IoFluxcdToolkitHelmV2HelmRelease$Spec$Chart$SpecFromJson(
   Map<String, dynamic> json,
 ) => IoFluxcdToolkitHelmV2HelmRelease$Spec$Chart$Spec(
-  chart: json['chart'] as String,
+  certSecretRef: json['certSecretRef'] == null
+      ? null
+      : IoFluxcdToolkitHelmV2HelmRelease$Spec$Chart$Spec$CertSecretRef.fromJson(
+          json['certSecretRef'] as Map<String, dynamic>,
+        ),
+  chart: json['chart'] as String?,
+  ignore: json['ignore'] as String?,
   ignoreMissingValuesFiles: json['ignoreMissingValuesFiles'] as bool?,
+  insecure: json['insecure'] as bool?,
   interval: json['interval'] as String?,
+  layerSelector: json['layerSelector'] == null
+      ? null
+      : IoFluxcdToolkitHelmV2HelmRelease$Spec$Chart$Spec$LayerSelector.fromJson(
+          json['layerSelector'] as Map<String, dynamic>,
+        ),
+  provider:
+      ioFluxcdToolkitHelmV2HelmRelease$Spec$Chart$SpecProviderNullableFromJson(
+        json['provider'],
+      ),
+  proxySecretRef: json['proxySecretRef'] == null
+      ? null
+      : IoFluxcdToolkitHelmV2HelmRelease$Spec$Chart$Spec$ProxySecretRef.fromJson(
+          json['proxySecretRef'] as Map<String, dynamic>,
+        ),
   reconcileStrategy:
       ioFluxcdToolkitHelmV2HelmRelease$Spec$Chart$SpecReconcileStrategyNullableFromJson(
         json['reconcileStrategy'],
       ),
-  sourceRef:
-      IoFluxcdToolkitHelmV2HelmRelease$Spec$Chart$Spec$SourceRef.fromJson(
-        json['sourceRef'] as Map<String, dynamic>,
-      ),
+  ref: json['ref'] == null
+      ? null
+      : IoFluxcdToolkitHelmV2HelmRelease$Spec$Chart$Spec$Ref.fromJson(
+          json['ref'] as Map<String, dynamic>,
+        ),
+  secretRef: json['secretRef'] == null
+      ? null
+      : IoFluxcdToolkitHelmV2HelmRelease$Spec$Chart$Spec$SecretRef.fromJson(
+          json['secretRef'] as Map<String, dynamic>,
+        ),
+  serviceAccountName: json['serviceAccountName'] as String?,
+  sourceRef: json['sourceRef'] == null
+      ? null
+      : IoFluxcdToolkitHelmV2HelmRelease$Spec$Chart$Spec$SourceRef.fromJson(
+          json['sourceRef'] as Map<String, dynamic>,
+        ),
+  suspend: json['suspend'] as bool?,
+  timeout: json['timeout'] as String?,
+  url: json['url'] as String?,
   valuesFiles:
       (json['valuesFiles'] as List<dynamic>?)
           ?.map((e) => e as String)
@@ -26326,14 +27807,29 @@ _$IoFluxcdToolkitHelmV2HelmRelease$Spec$Chart$SpecFromJson(
 Map<String, dynamic> _$IoFluxcdToolkitHelmV2HelmRelease$Spec$Chart$SpecToJson(
   IoFluxcdToolkitHelmV2HelmRelease$Spec$Chart$Spec instance,
 ) => <String, dynamic>{
+  'certSecretRef': instance.certSecretRef?.toJson(),
   'chart': instance.chart,
+  'ignore': instance.ignore,
   'ignoreMissingValuesFiles': instance.ignoreMissingValuesFiles,
+  'insecure': instance.insecure,
   'interval': instance.interval,
+  'layerSelector': instance.layerSelector?.toJson(),
+  'provider':
+      ioFluxcdToolkitHelmV2HelmRelease$Spec$Chart$SpecProviderNullableToJson(
+        instance.provider,
+      ),
+  'proxySecretRef': instance.proxySecretRef?.toJson(),
   'reconcileStrategy':
       ioFluxcdToolkitHelmV2HelmRelease$Spec$Chart$SpecReconcileStrategyNullableToJson(
         instance.reconcileStrategy,
       ),
-  'sourceRef': instance.sourceRef.toJson(),
+  'ref': instance.ref?.toJson(),
+  'secretRef': instance.secretRef?.toJson(),
+  'serviceAccountName': instance.serviceAccountName,
+  'sourceRef': instance.sourceRef?.toJson(),
+  'suspend': instance.suspend,
+  'timeout': instance.timeout,
+  'url': instance.url,
   'valuesFiles': instance.valuesFiles,
   'verify': instance.verify?.toJson(),
   'version': instance.version,
@@ -27008,6 +28504,7 @@ IoArgoprojV1alpha1Application$Operation$Sync$Source$Directory
 _$IoArgoprojV1alpha1Application$Operation$Sync$Source$DirectoryFromJson(
   Map<String, dynamic> json,
 ) => IoArgoprojV1alpha1Application$Operation$Sync$Source$Directory(
+  disableExtensionFilter: json['disableExtensionFilter'] as bool?,
   exclude: json['exclude'] as String?,
   include: json['include'] as String?,
   jsonnet: json['jsonnet'] == null
@@ -27022,6 +28519,7 @@ Map<String, dynamic>
 _$IoArgoprojV1alpha1Application$Operation$Sync$Source$DirectoryToJson(
   IoArgoprojV1alpha1Application$Operation$Sync$Source$Directory instance,
 ) => <String, dynamic>{
+  'disableExtensionFilter': instance.disableExtensionFilter,
   'exclude': instance.exclude,
   'include': instance.include,
   'jsonnet': instance.jsonnet?.toJson(),
@@ -27200,6 +28698,7 @@ IoArgoprojV1alpha1Application$Operation$Sync$Sources$Item$Directory
 _$IoArgoprojV1alpha1Application$Operation$Sync$Sources$Item$DirectoryFromJson(
   Map<String, dynamic> json,
 ) => IoArgoprojV1alpha1Application$Operation$Sync$Sources$Item$Directory(
+  disableExtensionFilter: json['disableExtensionFilter'] as bool?,
   exclude: json['exclude'] as String?,
   include: json['include'] as String?,
   jsonnet: json['jsonnet'] == null
@@ -27214,6 +28713,7 @@ Map<String, dynamic>
 _$IoArgoprojV1alpha1Application$Operation$Sync$Sources$Item$DirectoryToJson(
   IoArgoprojV1alpha1Application$Operation$Sync$Sources$Item$Directory instance,
 ) => <String, dynamic>{
+  'disableExtensionFilter': instance.disableExtensionFilter,
   'exclude': instance.exclude,
   'include': instance.include,
   'jsonnet': instance.jsonnet?.toJson(),
@@ -27551,6 +29051,7 @@ IoArgoprojV1alpha1Application$Spec$SourceHydrator$DrySource$Directory
 _$IoArgoprojV1alpha1Application$Spec$SourceHydrator$DrySource$DirectoryFromJson(
   Map<String, dynamic> json,
 ) => IoArgoprojV1alpha1Application$Spec$SourceHydrator$DrySource$Directory(
+  disableExtensionFilter: json['disableExtensionFilter'] as bool?,
   exclude: json['exclude'] as String?,
   include: json['include'] as String?,
   jsonnet: json['jsonnet'] == null
@@ -27566,6 +29067,7 @@ _$IoArgoprojV1alpha1Application$Spec$SourceHydrator$DrySource$DirectoryToJson(
   IoArgoprojV1alpha1Application$Spec$SourceHydrator$DrySource$Directory
   instance,
 ) => <String, dynamic>{
+  'disableExtensionFilter': instance.disableExtensionFilter,
   'exclude': instance.exclude,
   'include': instance.include,
   'jsonnet': instance.jsonnet?.toJson(),
@@ -27902,6 +29404,7 @@ IoArgoprojV1alpha1Application$Status$History$Item$Source$Directory
 _$IoArgoprojV1alpha1Application$Status$History$Item$Source$DirectoryFromJson(
   Map<String, dynamic> json,
 ) => IoArgoprojV1alpha1Application$Status$History$Item$Source$Directory(
+  disableExtensionFilter: json['disableExtensionFilter'] as bool?,
   exclude: json['exclude'] as String?,
   include: json['include'] as String?,
   jsonnet: json['jsonnet'] == null
@@ -27916,6 +29419,7 @@ Map<String, dynamic>
 _$IoArgoprojV1alpha1Application$Status$History$Item$Source$DirectoryToJson(
   IoArgoprojV1alpha1Application$Status$History$Item$Source$Directory instance,
 ) => <String, dynamic>{
+  'disableExtensionFilter': instance.disableExtensionFilter,
   'exclude': instance.exclude,
   'include': instance.include,
   'jsonnet': instance.jsonnet?.toJson(),
@@ -28094,6 +29598,7 @@ IoArgoprojV1alpha1Application$Status$History$Item$Sources$Item$Directory
 _$IoArgoprojV1alpha1Application$Status$History$Item$Sources$Item$DirectoryFromJson(
   Map<String, dynamic> json,
 ) => IoArgoprojV1alpha1Application$Status$History$Item$Sources$Item$Directory(
+  disableExtensionFilter: json['disableExtensionFilter'] as bool?,
   exclude: json['exclude'] as String?,
   include: json['include'] as String?,
   jsonnet: json['jsonnet'] == null
@@ -28109,6 +29614,7 @@ _$IoArgoprojV1alpha1Application$Status$History$Item$Sources$Item$DirectoryToJson
   IoArgoprojV1alpha1Application$Status$History$Item$Sources$Item$Directory
   instance,
 ) => <String, dynamic>{
+  'disableExtensionFilter': instance.disableExtensionFilter,
   'exclude': instance.exclude,
   'include': instance.include,
   'jsonnet': instance.jsonnet?.toJson(),
@@ -28973,6 +30479,11 @@ _$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$ItemFr
         ),
   matrix: json['matrix'],
   merge: json['merge'],
+  oci: json['oci'] == null
+      ? null
+      : IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci.fromJson(
+          json['oci'] as Map<String, dynamic>,
+        ),
   plugin: json['plugin'] == null
       ? null
       : IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Plugin.fromJson(
@@ -29006,6 +30517,7 @@ _$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$ItemTo
   'list': instance.list?.toJson(),
   'matrix': instance.matrix,
   'merge': instance.merge,
+  'oci': instance.oci?.toJson(),
   'plugin': instance.plugin?.toJson(),
   'pullRequest': instance.pullRequest?.toJson(),
   'scmProvider': instance.scmProvider?.toJson(),
@@ -29061,6 +30573,11 @@ _$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$ItemFro
         ),
   matrix: json['matrix'],
   merge: json['merge'],
+  oci: json['oci'] == null
+      ? null
+      : IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci.fromJson(
+          json['oci'] as Map<String, dynamic>,
+        ),
   plugin: json['plugin'] == null
       ? null
       : IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Plugin.fromJson(
@@ -29094,6 +30611,7 @@ _$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$ItemToJ
   'list': instance.list?.toJson(),
   'matrix': instance.matrix,
   'merge': instance.merge,
+  'oci': instance.oci?.toJson(),
   'plugin': instance.plugin?.toJson(),
   'pullRequest': instance.pullRequest?.toJson(),
   'scmProvider': instance.scmProvider?.toJson(),
@@ -29117,6 +30635,55 @@ _$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$TemplateFromJson(
 Map<String, dynamic>
 _$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$TemplateToJson(
   IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Template instance,
+) => <String, dynamic>{
+  'metadata': instance.metadata.toJson(),
+  'spec': instance.spec.toJson(),
+};
+
+IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Directories$Item
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Directories$ItemFromJson(
+  Map<String, dynamic> json,
+) => IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Directories$Item(
+  exclude: json['exclude'] as bool?,
+  path: json['path'] as String,
+);
+
+Map<String, dynamic>
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Directories$ItemToJson(
+  IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Directories$Item
+  instance,
+) => <String, dynamic>{'exclude': instance.exclude, 'path': instance.path};
+
+IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Files$Item
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Files$ItemFromJson(
+  Map<String, dynamic> json,
+) => IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Files$Item(
+  exclude: json['exclude'] as bool?,
+  path: json['path'] as String,
+);
+
+Map<String, dynamic>
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Files$ItemToJson(
+  IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Files$Item instance,
+) => <String, dynamic>{'exclude': instance.exclude, 'path': instance.path};
+
+IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$TemplateFromJson(
+  Map<String, dynamic> json,
+) => IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template(
+  metadata:
+      IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Metadata.fromJson(
+        json['metadata'] as Map<String, dynamic>,
+      ),
+  spec:
+      IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec.fromJson(
+        json['spec'] as Map<String, dynamic>,
+      ),
+);
+
+Map<String, dynamic>
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$TemplateToJson(
+  IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template instance,
 ) => <String, dynamic>{
   'metadata': instance.metadata.toJson(),
   'spec': instance.spec.toJson(),
@@ -30899,6 +32466,131 @@ _$IoCertManagerV1Issuer$Spec$Venafi$Tpp$CredentialsRefToJson(
   IoCertManagerV1Issuer$Spec$Venafi$Tpp$CredentialsRef instance,
 ) => <String, dynamic>{'name': instance.name};
 
+IoFluxcdExtensionsSourceV1beta1ArtifactGenerator$Spec$ManagedNamespaces$Metadata$From$Item
+_$IoFluxcdExtensionsSourceV1beta1ArtifactGenerator$Spec$ManagedNamespaces$Metadata$From$ItemFromJson(
+  Map<String, dynamic> json,
+) => IoFluxcdExtensionsSourceV1beta1ArtifactGenerator$Spec$ManagedNamespaces$Metadata$From$Item(
+  annotations: json['annotations'] as Map<String, dynamic>?,
+  labels: json['labels'] as Map<String, dynamic>?,
+  namespace: json['namespace'] as String,
+  strategy:
+      ioFluxcdExtensionsSourceV1beta1ArtifactGenerator$Spec$ManagedNamespaces$Metadata$From$ItemStrategyFromJson(
+        json['strategy'],
+      ),
+);
+
+Map<String, dynamic>
+_$IoFluxcdExtensionsSourceV1beta1ArtifactGenerator$Spec$ManagedNamespaces$Metadata$From$ItemToJson(
+  IoFluxcdExtensionsSourceV1beta1ArtifactGenerator$Spec$ManagedNamespaces$Metadata$From$Item
+  instance,
+) => <String, dynamic>{
+  'annotations': instance.annotations,
+  'labels': instance.labels,
+  'namespace': instance.namespace,
+  'strategy':
+      ioFluxcdExtensionsSourceV1beta1ArtifactGenerator$Spec$ManagedNamespaces$Metadata$From$ItemStrategyToJson(
+        instance.strategy,
+      ),
+};
+
+IoFluxcdExtensionsSourceV1beta1ArtifactGenerator$Spec$ManagedNamespaces$Metadata$FromSource
+_$IoFluxcdExtensionsSourceV1beta1ArtifactGenerator$Spec$ManagedNamespaces$Metadata$FromSourceFromJson(
+  Map<String, dynamic> json,
+) =>
+    IoFluxcdExtensionsSourceV1beta1ArtifactGenerator$Spec$ManagedNamespaces$Metadata$FromSource(
+      allowedAnnotations: json['allowedAnnotations'] as Map<String, dynamic>?,
+      allowedLabels: json['allowedLabels'] as Map<String, dynamic>?,
+      path: json['path'] as String,
+    );
+
+Map<String, dynamic>
+_$IoFluxcdExtensionsSourceV1beta1ArtifactGenerator$Spec$ManagedNamespaces$Metadata$FromSourceToJson(
+  IoFluxcdExtensionsSourceV1beta1ArtifactGenerator$Spec$ManagedNamespaces$Metadata$FromSource
+  instance,
+) => <String, dynamic>{
+  'allowedAnnotations': instance.allowedAnnotations,
+  'allowedLabels': instance.allowedLabels,
+  'path': instance.path,
+};
+
+IoFluxcdToolkitHelmV2HelmRelease$Spec$Chart$Spec$CertSecretRef
+_$IoFluxcdToolkitHelmV2HelmRelease$Spec$Chart$Spec$CertSecretRefFromJson(
+  Map<String, dynamic> json,
+) => IoFluxcdToolkitHelmV2HelmRelease$Spec$Chart$Spec$CertSecretRef(
+  name: json['name'] as String,
+);
+
+Map<String, dynamic>
+_$IoFluxcdToolkitHelmV2HelmRelease$Spec$Chart$Spec$CertSecretRefToJson(
+  IoFluxcdToolkitHelmV2HelmRelease$Spec$Chart$Spec$CertSecretRef instance,
+) => <String, dynamic>{'name': instance.name};
+
+IoFluxcdToolkitHelmV2HelmRelease$Spec$Chart$Spec$LayerSelector
+_$IoFluxcdToolkitHelmV2HelmRelease$Spec$Chart$Spec$LayerSelectorFromJson(
+  Map<String, dynamic> json,
+) => IoFluxcdToolkitHelmV2HelmRelease$Spec$Chart$Spec$LayerSelector(
+  mediaType: json['mediaType'] as String?,
+  operation:
+      ioFluxcdToolkitHelmV2HelmRelease$Spec$Chart$Spec$LayerSelectorOperationNullableFromJson(
+        json['operation'],
+      ),
+);
+
+Map<String, dynamic>
+_$IoFluxcdToolkitHelmV2HelmRelease$Spec$Chart$Spec$LayerSelectorToJson(
+  IoFluxcdToolkitHelmV2HelmRelease$Spec$Chart$Spec$LayerSelector instance,
+) => <String, dynamic>{
+  'mediaType': instance.mediaType,
+  'operation':
+      ioFluxcdToolkitHelmV2HelmRelease$Spec$Chart$Spec$LayerSelectorOperationNullableToJson(
+        instance.operation,
+      ),
+};
+
+IoFluxcdToolkitHelmV2HelmRelease$Spec$Chart$Spec$ProxySecretRef
+_$IoFluxcdToolkitHelmV2HelmRelease$Spec$Chart$Spec$ProxySecretRefFromJson(
+  Map<String, dynamic> json,
+) => IoFluxcdToolkitHelmV2HelmRelease$Spec$Chart$Spec$ProxySecretRef(
+  name: json['name'] as String,
+);
+
+Map<String, dynamic>
+_$IoFluxcdToolkitHelmV2HelmRelease$Spec$Chart$Spec$ProxySecretRefToJson(
+  IoFluxcdToolkitHelmV2HelmRelease$Spec$Chart$Spec$ProxySecretRef instance,
+) => <String, dynamic>{'name': instance.name};
+
+IoFluxcdToolkitHelmV2HelmRelease$Spec$Chart$Spec$Ref
+_$IoFluxcdToolkitHelmV2HelmRelease$Spec$Chart$Spec$RefFromJson(
+  Map<String, dynamic> json,
+) => IoFluxcdToolkitHelmV2HelmRelease$Spec$Chart$Spec$Ref(
+  digest: json['digest'] as String?,
+  semver: json['semver'] as String?,
+  semverFilter: json['semverFilter'] as String?,
+  tag: json['tag'] as String?,
+);
+
+Map<String, dynamic>
+_$IoFluxcdToolkitHelmV2HelmRelease$Spec$Chart$Spec$RefToJson(
+  IoFluxcdToolkitHelmV2HelmRelease$Spec$Chart$Spec$Ref instance,
+) => <String, dynamic>{
+  'digest': instance.digest,
+  'semver': instance.semver,
+  'semverFilter': instance.semverFilter,
+  'tag': instance.tag,
+};
+
+IoFluxcdToolkitHelmV2HelmRelease$Spec$Chart$Spec$SecretRef
+_$IoFluxcdToolkitHelmV2HelmRelease$Spec$Chart$Spec$SecretRefFromJson(
+  Map<String, dynamic> json,
+) => IoFluxcdToolkitHelmV2HelmRelease$Spec$Chart$Spec$SecretRef(
+  name: json['name'] as String,
+);
+
+Map<String, dynamic>
+_$IoFluxcdToolkitHelmV2HelmRelease$Spec$Chart$Spec$SecretRefToJson(
+  IoFluxcdToolkitHelmV2HelmRelease$Spec$Chart$Spec$SecretRef instance,
+) => <String, dynamic>{'name': instance.name};
+
 IoFluxcdToolkitHelmV2HelmRelease$Spec$Chart$Spec$SourceRef
 _$IoFluxcdToolkitHelmV2HelmRelease$Spec$Chart$Spec$SourceRefFromJson(
   Map<String, dynamic> json,
@@ -30927,6 +32619,14 @@ IoFluxcdToolkitHelmV2HelmRelease$Spec$Chart$Spec$Verify
 _$IoFluxcdToolkitHelmV2HelmRelease$Spec$Chart$Spec$VerifyFromJson(
   Map<String, dynamic> json,
 ) => IoFluxcdToolkitHelmV2HelmRelease$Spec$Chart$Spec$Verify(
+  matchOIDCIdentity: (json['matchOIDCIdentity'] as List<dynamic>?)
+      ?.map(
+        (e) =>
+            IoFluxcdToolkitHelmV2HelmRelease$Spec$Chart$Spec$Verify$MatchOIDCIdentity$Item.fromJson(
+              e as Map<String, dynamic>,
+            ),
+      )
+      .toList(),
   provider:
       ioFluxcdToolkitHelmV2HelmRelease$Spec$Chart$Spec$VerifyProviderFromJson(
         json['provider'],
@@ -30936,17 +32636,26 @@ _$IoFluxcdToolkitHelmV2HelmRelease$Spec$Chart$Spec$VerifyFromJson(
       : IoFluxcdToolkitHelmV2HelmRelease$Spec$Chart$Spec$Verify$SecretRef.fromJson(
           json['secretRef'] as Map<String, dynamic>,
         ),
+  trustedRootSecretRef: json['trustedRootSecretRef'] == null
+      ? null
+      : IoFluxcdToolkitHelmV2HelmRelease$Spec$Chart$Spec$Verify$TrustedRootSecretRef.fromJson(
+          json['trustedRootSecretRef'] as Map<String, dynamic>,
+        ),
 );
 
 Map<String, dynamic>
 _$IoFluxcdToolkitHelmV2HelmRelease$Spec$Chart$Spec$VerifyToJson(
   IoFluxcdToolkitHelmV2HelmRelease$Spec$Chart$Spec$Verify instance,
 ) => <String, dynamic>{
+  'matchOIDCIdentity': instance.matchOIDCIdentity
+      ?.map((e) => e.toJson())
+      .toList(),
   'provider':
       ioFluxcdToolkitHelmV2HelmRelease$Spec$Chart$Spec$VerifyProviderToJson(
         instance.provider,
       ),
   'secretRef': instance.secretRef?.toJson(),
+  'trustedRootSecretRef': instance.trustedRootSecretRef?.toJson(),
 };
 
 IoFluxcdToolkitHelmV2HelmRelease$Spec$DriftDetection$Ignore$Item$Target
@@ -32148,6 +33857,7 @@ IoArgoprojV1alpha1Application$Status$OperationState$SyncResult$Source$Directory
 _$IoArgoprojV1alpha1Application$Status$OperationState$SyncResult$Source$DirectoryFromJson(
   Map<String, dynamic> json,
 ) => IoArgoprojV1alpha1Application$Status$OperationState$SyncResult$Source$Directory(
+  disableExtensionFilter: json['disableExtensionFilter'] as bool?,
   exclude: json['exclude'] as String?,
   include: json['include'] as String?,
   jsonnet: json['jsonnet'] == null
@@ -32163,6 +33873,7 @@ _$IoArgoprojV1alpha1Application$Status$OperationState$SyncResult$Source$Director
   IoArgoprojV1alpha1Application$Status$OperationState$SyncResult$Source$Directory
   instance,
 ) => <String, dynamic>{
+  'disableExtensionFilter': instance.disableExtensionFilter,
   'exclude': instance.exclude,
   'include': instance.include,
   'jsonnet': instance.jsonnet?.toJson(),
@@ -32344,6 +34055,7 @@ IoArgoprojV1alpha1Application$Status$OperationState$SyncResult$Sources$Item$Dire
 _$IoArgoprojV1alpha1Application$Status$OperationState$SyncResult$Sources$Item$DirectoryFromJson(
   Map<String, dynamic> json,
 ) => IoArgoprojV1alpha1Application$Status$OperationState$SyncResult$Sources$Item$Directory(
+  disableExtensionFilter: json['disableExtensionFilter'] as bool?,
   exclude: json['exclude'] as String?,
   include: json['include'] as String?,
   jsonnet: json['jsonnet'] == null
@@ -32359,6 +34071,7 @@ _$IoArgoprojV1alpha1Application$Status$OperationState$SyncResult$Sources$Item$Di
   IoArgoprojV1alpha1Application$Status$OperationState$SyncResult$Sources$Item$Directory
   instance,
 ) => <String, dynamic>{
+  'disableExtensionFilter': instance.disableExtensionFilter,
   'exclude': instance.exclude,
   'include': instance.include,
   'jsonnet': instance.jsonnet?.toJson(),
@@ -32694,6 +34407,7 @@ IoArgoprojV1alpha1Application$Status$Sync$ComparedTo$Source$Directory
 _$IoArgoprojV1alpha1Application$Status$Sync$ComparedTo$Source$DirectoryFromJson(
   Map<String, dynamic> json,
 ) => IoArgoprojV1alpha1Application$Status$Sync$ComparedTo$Source$Directory(
+  disableExtensionFilter: json['disableExtensionFilter'] as bool?,
   exclude: json['exclude'] as String?,
   include: json['include'] as String?,
   jsonnet: json['jsonnet'] == null
@@ -32709,6 +34423,7 @@ _$IoArgoprojV1alpha1Application$Status$Sync$ComparedTo$Source$DirectoryToJson(
   IoArgoprojV1alpha1Application$Status$Sync$ComparedTo$Source$Directory
   instance,
 ) => <String, dynamic>{
+  'disableExtensionFilter': instance.disableExtensionFilter,
   'exclude': instance.exclude,
   'include': instance.include,
   'jsonnet': instance.jsonnet?.toJson(),
@@ -32888,6 +34603,7 @@ IoArgoprojV1alpha1Application$Status$Sync$ComparedTo$Sources$Item$Directory
 _$IoArgoprojV1alpha1Application$Status$Sync$ComparedTo$Sources$Item$DirectoryFromJson(
   Map<String, dynamic> json,
 ) => IoArgoprojV1alpha1Application$Status$Sync$ComparedTo$Sources$Item$Directory(
+  disableExtensionFilter: json['disableExtensionFilter'] as bool?,
   exclude: json['exclude'] as String?,
   include: json['include'] as String?,
   jsonnet: json['jsonnet'] == null
@@ -32903,6 +34619,7 @@ _$IoArgoprojV1alpha1Application$Status$Sync$ComparedTo$Sources$Item$DirectoryToJ
   IoArgoprojV1alpha1Application$Status$Sync$ComparedTo$Sources$Item$Directory
   instance,
 ) => <String, dynamic>{
+  'disableExtensionFilter': instance.disableExtensionFilter,
   'exclude': instance.exclude,
   'include': instance.include,
   'jsonnet': instance.jsonnet?.toJson(),
@@ -33650,6 +35367,53 @@ _$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$L
   'template': instance.template?.toJson(),
 };
 
+IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$OciFromJson(
+  Map<String, dynamic> json,
+) => IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci(
+  directories: (json['directories'] as List<dynamic>?)
+      ?.map(
+        (e) =>
+            IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Directories$Item.fromJson(
+              e as Map<String, dynamic>,
+            ),
+      )
+      .toList(),
+  files: (json['files'] as List<dynamic>?)
+      ?.map(
+        (e) =>
+            IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Files$Item.fromJson(
+              e as Map<String, dynamic>,
+            ),
+      )
+      .toList(),
+  pathParamPrefix: json['pathParamPrefix'] as String?,
+  repoURL: json['repoURL'] as String,
+  requeueAfterSeconds: (json['requeueAfterSeconds'] as num?)?.toInt(),
+  revision: json['revision'] as String,
+  template: json['template'] == null
+      ? null
+      : IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template.fromJson(
+          json['template'] as Map<String, dynamic>,
+        ),
+  values: json['values'] as Map<String, dynamic>?,
+);
+
+Map<String, dynamic>
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$OciToJson(
+  IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci
+  instance,
+) => <String, dynamic>{
+  'directories': instance.directories?.map((e) => e.toJson()).toList(),
+  'files': instance.files?.map((e) => e.toJson()).toList(),
+  'pathParamPrefix': instance.pathParamPrefix,
+  'repoURL': instance.repoURL,
+  'requeueAfterSeconds': instance.requeueAfterSeconds,
+  'revision': instance.revision,
+  'template': instance.template?.toJson(),
+  'values': instance.values,
+};
+
 IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Plugin
 _$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$PluginFromJson(
   Map<String, dynamic> json,
@@ -34087,6 +35851,53 @@ _$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Li
   'template': instance.template?.toJson(),
 };
 
+IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$OciFromJson(
+  Map<String, dynamic> json,
+) => IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci(
+  directories: (json['directories'] as List<dynamic>?)
+      ?.map(
+        (e) =>
+            IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Directories$Item.fromJson(
+              e as Map<String, dynamic>,
+            ),
+      )
+      .toList(),
+  files: (json['files'] as List<dynamic>?)
+      ?.map(
+        (e) =>
+            IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Files$Item.fromJson(
+              e as Map<String, dynamic>,
+            ),
+      )
+      .toList(),
+  pathParamPrefix: json['pathParamPrefix'] as String?,
+  repoURL: json['repoURL'] as String,
+  requeueAfterSeconds: (json['requeueAfterSeconds'] as num?)?.toInt(),
+  revision: json['revision'] as String,
+  template: json['template'] == null
+      ? null
+      : IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template.fromJson(
+          json['template'] as Map<String, dynamic>,
+        ),
+  values: json['values'] as Map<String, dynamic>?,
+);
+
+Map<String, dynamic>
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$OciToJson(
+  IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci
+  instance,
+) => <String, dynamic>{
+  'directories': instance.directories?.map((e) => e.toJson()).toList(),
+  'files': instance.files?.map((e) => e.toJson()).toList(),
+  'pathParamPrefix': instance.pathParamPrefix,
+  'repoURL': instance.repoURL,
+  'requeueAfterSeconds': instance.requeueAfterSeconds,
+  'revision': instance.revision,
+  'template': instance.template?.toJson(),
+  'values': instance.values,
+};
+
 IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Plugin
 _$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$PluginFromJson(
   Map<String, dynamic> json,
@@ -34375,6 +36186,103 @@ _$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Template$SpecFromJ
 Map<String, dynamic>
 _$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Template$SpecToJson(
   IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Template$Spec
+  instance,
+) => <String, dynamic>{
+  'destination': instance.destination.toJson(),
+  'ignoreDifferences': instance.ignoreDifferences
+      ?.map((e) => e.toJson())
+      .toList(),
+  'info': instance.info?.map((e) => e.toJson()).toList(),
+  'project': instance.project,
+  'revisionHistoryLimit': instance.revisionHistoryLimit,
+  'source': instance.source?.toJson(),
+  'sourceHydrator': instance.sourceHydrator?.toJson(),
+  'sources': instance.sources?.map((e) => e.toJson()).toList(),
+  'syncPolicy': instance.syncPolicy?.toJson(),
+};
+
+IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Metadata
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$MetadataFromJson(
+  Map<String, dynamic> json,
+) =>
+    IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Metadata(
+      annotations: json['annotations'] as Map<String, dynamic>?,
+      finalizers:
+          (json['finalizers'] as List<dynamic>?)
+              ?.map((e) => e as String)
+              .toList() ??
+          [],
+      labels: json['labels'] as Map<String, dynamic>?,
+      name: json['name'] as String?,
+      namespace: json['namespace'] as String?,
+    );
+
+Map<String, dynamic>
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$MetadataToJson(
+  IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Metadata
+  instance,
+) => <String, dynamic>{
+  'annotations': instance.annotations,
+  'finalizers': instance.finalizers,
+  'labels': instance.labels,
+  'name': instance.name,
+  'namespace': instance.namespace,
+};
+
+IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$SpecFromJson(
+  Map<String, dynamic> json,
+) => IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec(
+  destination:
+      IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$Destination.fromJson(
+        json['destination'] as Map<String, dynamic>,
+      ),
+  ignoreDifferences: (json['ignoreDifferences'] as List<dynamic>?)
+      ?.map(
+        (e) =>
+            IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$IgnoreDifferences$Item.fromJson(
+              e as Map<String, dynamic>,
+            ),
+      )
+      .toList(),
+  info: (json['info'] as List<dynamic>?)
+      ?.map(
+        (e) =>
+            IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$Info$Item.fromJson(
+              e as Map<String, dynamic>,
+            ),
+      )
+      .toList(),
+  project: json['project'] as String,
+  revisionHistoryLimit: (json['revisionHistoryLimit'] as num?)?.toInt(),
+  source: json['source'] == null
+      ? null
+      : IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$Source.fromJson(
+          json['source'] as Map<String, dynamic>,
+        ),
+  sourceHydrator: json['sourceHydrator'] == null
+      ? null
+      : IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$SourceHydrator.fromJson(
+          json['sourceHydrator'] as Map<String, dynamic>,
+        ),
+  sources: (json['sources'] as List<dynamic>?)
+      ?.map(
+        (e) =>
+            IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$Sources$Item.fromJson(
+              e as Map<String, dynamic>,
+            ),
+      )
+      .toList(),
+  syncPolicy: json['syncPolicy'] == null
+      ? null
+      : IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$SyncPolicy.fromJson(
+          json['syncPolicy'] as Map<String, dynamic>,
+        ),
+);
+
+Map<String, dynamic>
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$SpecToJson(
+  IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec
   instance,
 ) => <String, dynamic>{
   'destination': instance.destination.toJson(),
@@ -35039,6 +36947,7 @@ IoArgoprojV1alpha1ApplicationSet$Spec$Template$Spec$Source$Directory
 _$IoArgoprojV1alpha1ApplicationSet$Spec$Template$Spec$Source$DirectoryFromJson(
   Map<String, dynamic> json,
 ) => IoArgoprojV1alpha1ApplicationSet$Spec$Template$Spec$Source$Directory(
+  disableExtensionFilter: json['disableExtensionFilter'] as bool?,
   exclude: json['exclude'] as String?,
   include: json['include'] as String?,
   jsonnet: json['jsonnet'] == null
@@ -35053,6 +36962,7 @@ Map<String, dynamic>
 _$IoArgoprojV1alpha1ApplicationSet$Spec$Template$Spec$Source$DirectoryToJson(
   IoArgoprojV1alpha1ApplicationSet$Spec$Template$Spec$Source$Directory instance,
 ) => <String, dynamic>{
+  'disableExtensionFilter': instance.disableExtensionFilter,
   'exclude': instance.exclude,
   'include': instance.include,
   'jsonnet': instance.jsonnet?.toJson(),
@@ -35308,6 +37218,7 @@ IoArgoprojV1alpha1ApplicationSet$Spec$Template$Spec$Sources$Item$Directory
 _$IoArgoprojV1alpha1ApplicationSet$Spec$Template$Spec$Sources$Item$DirectoryFromJson(
   Map<String, dynamic> json,
 ) => IoArgoprojV1alpha1ApplicationSet$Spec$Template$Spec$Sources$Item$Directory(
+  disableExtensionFilter: json['disableExtensionFilter'] as bool?,
   exclude: json['exclude'] as String?,
   include: json['include'] as String?,
   jsonnet: json['jsonnet'] == null
@@ -35323,6 +37234,7 @@ _$IoArgoprojV1alpha1ApplicationSet$Spec$Template$Spec$Sources$Item$DirectoryToJs
   IoArgoprojV1alpha1ApplicationSet$Spec$Template$Spec$Sources$Item$Directory
   instance,
 ) => <String, dynamic>{
+  'disableExtensionFilter': instance.disableExtensionFilter,
   'exclude': instance.exclude,
   'include': instance.include,
   'jsonnet': instance.jsonnet?.toJson(),
@@ -36600,6 +38512,21 @@ _$IoCertManagerV1Issuer$Spec$Vault$Auth$Kubernetes$ServiceAccountRefToJson(
   IoCertManagerV1Issuer$Spec$Vault$Auth$Kubernetes$ServiceAccountRef instance,
 ) => <String, dynamic>{'audiences': instance.audiences, 'name': instance.name};
 
+IoFluxcdToolkitHelmV2HelmRelease$Spec$Chart$Spec$Verify$MatchOIDCIdentity$Item
+_$IoFluxcdToolkitHelmV2HelmRelease$Spec$Chart$Spec$Verify$MatchOIDCIdentity$ItemFromJson(
+  Map<String, dynamic> json,
+) =>
+    IoFluxcdToolkitHelmV2HelmRelease$Spec$Chart$Spec$Verify$MatchOIDCIdentity$Item(
+      issuer: json['issuer'] as String,
+      subject: json['subject'] as String,
+    );
+
+Map<String, dynamic>
+_$IoFluxcdToolkitHelmV2HelmRelease$Spec$Chart$Spec$Verify$MatchOIDCIdentity$ItemToJson(
+  IoFluxcdToolkitHelmV2HelmRelease$Spec$Chart$Spec$Verify$MatchOIDCIdentity$Item
+  instance,
+) => <String, dynamic>{'issuer': instance.issuer, 'subject': instance.subject};
+
 IoFluxcdToolkitHelmV2HelmRelease$Spec$Chart$Spec$Verify$SecretRef
 _$IoFluxcdToolkitHelmV2HelmRelease$Spec$Chart$Spec$Verify$SecretRefFromJson(
   Map<String, dynamic> json,
@@ -36610,6 +38537,20 @@ _$IoFluxcdToolkitHelmV2HelmRelease$Spec$Chart$Spec$Verify$SecretRefFromJson(
 Map<String, dynamic>
 _$IoFluxcdToolkitHelmV2HelmRelease$Spec$Chart$Spec$Verify$SecretRefToJson(
   IoFluxcdToolkitHelmV2HelmRelease$Spec$Chart$Spec$Verify$SecretRef instance,
+) => <String, dynamic>{'name': instance.name};
+
+IoFluxcdToolkitHelmV2HelmRelease$Spec$Chart$Spec$Verify$TrustedRootSecretRef
+_$IoFluxcdToolkitHelmV2HelmRelease$Spec$Chart$Spec$Verify$TrustedRootSecretRefFromJson(
+  Map<String, dynamic> json,
+) =>
+    IoFluxcdToolkitHelmV2HelmRelease$Spec$Chart$Spec$Verify$TrustedRootSecretRef(
+      name: json['name'] as String,
+    );
+
+Map<String, dynamic>
+_$IoFluxcdToolkitHelmV2HelmRelease$Spec$Chart$Spec$Verify$TrustedRootSecretRefToJson(
+  IoFluxcdToolkitHelmV2HelmRelease$Spec$Chart$Spec$Verify$TrustedRootSecretRef
+  instance,
 ) => <String, dynamic>{'name': instance.name};
 
 IoFluxcdToolkitHelmV2HelmRelease$Spec$PostRenderers$Item$Kustomize$Patches$Item$Target
@@ -36998,6 +38939,7 @@ IoArgoprojV1alpha1Application$Status$OperationState$Operation$Sync$Source$Direct
 _$IoArgoprojV1alpha1Application$Status$OperationState$Operation$Sync$Source$DirectoryFromJson(
   Map<String, dynamic> json,
 ) => IoArgoprojV1alpha1Application$Status$OperationState$Operation$Sync$Source$Directory(
+  disableExtensionFilter: json['disableExtensionFilter'] as bool?,
   exclude: json['exclude'] as String?,
   include: json['include'] as String?,
   jsonnet: json['jsonnet'] == null
@@ -37013,6 +38955,7 @@ _$IoArgoprojV1alpha1Application$Status$OperationState$Operation$Sync$Source$Dire
   IoArgoprojV1alpha1Application$Status$OperationState$Operation$Sync$Source$Directory
   instance,
 ) => <String, dynamic>{
+  'disableExtensionFilter': instance.disableExtensionFilter,
   'exclude': instance.exclude,
   'include': instance.include,
   'jsonnet': instance.jsonnet?.toJson(),
@@ -37194,6 +39137,7 @@ IoArgoprojV1alpha1Application$Status$OperationState$Operation$Sync$Sources$Item$
 _$IoArgoprojV1alpha1Application$Status$OperationState$Operation$Sync$Sources$Item$DirectoryFromJson(
   Map<String, dynamic> json,
 ) => IoArgoprojV1alpha1Application$Status$OperationState$Operation$Sync$Sources$Item$Directory(
+  disableExtensionFilter: json['disableExtensionFilter'] as bool?,
   exclude: json['exclude'] as String?,
   include: json['include'] as String?,
   jsonnet: json['jsonnet'] == null
@@ -37209,6 +39153,7 @@ _$IoArgoprojV1alpha1Application$Status$OperationState$Operation$Sync$Sources$Ite
   IoArgoprojV1alpha1Application$Status$OperationState$Operation$Sync$Sources$Item$Directory
   instance,
 ) => <String, dynamic>{
+  'disableExtensionFilter': instance.disableExtensionFilter,
   'exclude': instance.exclude,
   'include': instance.include,
   'jsonnet': instance.jsonnet?.toJson(),
@@ -37714,6 +39659,7 @@ IoArgoprojV1alpha1Application$Status$SourceHydrator$CurrentOperation$SourceHydra
 _$IoArgoprojV1alpha1Application$Status$SourceHydrator$CurrentOperation$SourceHydrator$DrySource$DirectoryFromJson(
   Map<String, dynamic> json,
 ) => IoArgoprojV1alpha1Application$Status$SourceHydrator$CurrentOperation$SourceHydrator$DrySource$Directory(
+  disableExtensionFilter: json['disableExtensionFilter'] as bool?,
   exclude: json['exclude'] as String?,
   include: json['include'] as String?,
   jsonnet: json['jsonnet'] == null
@@ -37729,6 +39675,7 @@ _$IoArgoprojV1alpha1Application$Status$SourceHydrator$CurrentOperation$SourceHyd
   IoArgoprojV1alpha1Application$Status$SourceHydrator$CurrentOperation$SourceHydrator$DrySource$Directory
   instance,
 ) => <String, dynamic>{
+  'disableExtensionFilter': instance.disableExtensionFilter,
   'exclude': instance.exclude,
   'include': instance.include,
   'jsonnet': instance.jsonnet?.toJson(),
@@ -37910,6 +39857,7 @@ IoArgoprojV1alpha1Application$Status$SourceHydrator$LastSuccessfulOperation$Sour
 _$IoArgoprojV1alpha1Application$Status$SourceHydrator$LastSuccessfulOperation$SourceHydrator$DrySource$DirectoryFromJson(
   Map<String, dynamic> json,
 ) => IoArgoprojV1alpha1Application$Status$SourceHydrator$LastSuccessfulOperation$SourceHydrator$DrySource$Directory(
+  disableExtensionFilter: json['disableExtensionFilter'] as bool?,
   exclude: json['exclude'] as String?,
   include: json['include'] as String?,
   jsonnet: json['jsonnet'] == null
@@ -37925,6 +39873,7 @@ _$IoArgoprojV1alpha1Application$Status$SourceHydrator$LastSuccessfulOperation$So
   IoArgoprojV1alpha1Application$Status$SourceHydrator$LastSuccessfulOperation$SourceHydrator$DrySource$Directory
   instance,
 ) => <String, dynamic>{
+  'disableExtensionFilter': instance.disableExtensionFilter,
   'exclude': instance.exclude,
   'include': instance.include,
   'jsonnet': instance.jsonnet?.toJson(),
@@ -39544,6 +41493,59 @@ _$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$L
   'spec': instance.spec.toJson(),
 };
 
+IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Directories$Item
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Directories$ItemFromJson(
+  Map<String, dynamic> json,
+) =>
+    IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Directories$Item(
+      exclude: json['exclude'] as bool?,
+      path: json['path'] as String,
+    );
+
+Map<String, dynamic>
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Directories$ItemToJson(
+  IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Directories$Item
+  instance,
+) => <String, dynamic>{'exclude': instance.exclude, 'path': instance.path};
+
+IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Files$Item
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Files$ItemFromJson(
+  Map<String, dynamic> json,
+) =>
+    IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Files$Item(
+      exclude: json['exclude'] as bool?,
+      path: json['path'] as String,
+    );
+
+Map<String, dynamic>
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Files$ItemToJson(
+  IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Files$Item
+  instance,
+) => <String, dynamic>{'exclude': instance.exclude, 'path': instance.path};
+
+IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$TemplateFromJson(
+  Map<String, dynamic> json,
+) => IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template(
+  metadata:
+      IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Metadata.fromJson(
+        json['metadata'] as Map<String, dynamic>,
+      ),
+  spec:
+      IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec.fromJson(
+        json['spec'] as Map<String, dynamic>,
+      ),
+);
+
+Map<String, dynamic>
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$TemplateToJson(
+  IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template
+  instance,
+) => <String, dynamic>{
+  'metadata': instance.metadata.toJson(),
+  'spec': instance.spec.toJson(),
+};
+
 IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Plugin$ConfigMapRef
 _$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Plugin$ConfigMapRefFromJson(
   Map<String, dynamic> json,
@@ -40550,6 +42552,59 @@ _$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Li
   'spec': instance.spec.toJson(),
 };
 
+IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Directories$Item
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Directories$ItemFromJson(
+  Map<String, dynamic> json,
+) =>
+    IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Directories$Item(
+      exclude: json['exclude'] as bool?,
+      path: json['path'] as String,
+    );
+
+Map<String, dynamic>
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Directories$ItemToJson(
+  IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Directories$Item
+  instance,
+) => <String, dynamic>{'exclude': instance.exclude, 'path': instance.path};
+
+IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Files$Item
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Files$ItemFromJson(
+  Map<String, dynamic> json,
+) =>
+    IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Files$Item(
+      exclude: json['exclude'] as bool?,
+      path: json['path'] as String,
+    );
+
+Map<String, dynamic>
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Files$ItemToJson(
+  IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Files$Item
+  instance,
+) => <String, dynamic>{'exclude': instance.exclude, 'path': instance.path};
+
+IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$TemplateFromJson(
+  Map<String, dynamic> json,
+) => IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template(
+  metadata:
+      IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Metadata.fromJson(
+        json['metadata'] as Map<String, dynamic>,
+      ),
+  spec:
+      IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec.fromJson(
+        json['spec'] as Map<String, dynamic>,
+      ),
+);
+
+Map<String, dynamic>
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$TemplateToJson(
+  IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template
+  instance,
+) => <String, dynamic>{
+  'metadata': instance.metadata.toJson(),
+  'spec': instance.spec.toJson(),
+};
+
 IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Plugin$ConfigMapRef
 _$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Plugin$ConfigMapRefFromJson(
   Map<String, dynamic> json,
@@ -41374,6 +43429,249 @@ _$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Template$Spec$Sync
 Map<String, dynamic>
 _$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Template$Spec$SyncPolicyToJson(
   IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Template$Spec$SyncPolicy
+  instance,
+) => <String, dynamic>{
+  'automated': instance.automated?.toJson(),
+  'managedNamespaceMetadata': instance.managedNamespaceMetadata?.toJson(),
+  'retry': instance.retry?.toJson(),
+  'syncOptions': instance.syncOptions,
+};
+
+IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$Destination
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$DestinationFromJson(
+  Map<String, dynamic> json,
+) =>
+    IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$Destination(
+      name: json['name'] as String?,
+      namespace: json['namespace'] as String?,
+      server: json['server'] as String?,
+    );
+
+Map<String, dynamic>
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$DestinationToJson(
+  IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$Destination
+  instance,
+) => <String, dynamic>{
+  'name': instance.name,
+  'namespace': instance.namespace,
+  'server': instance.server,
+};
+
+IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$IgnoreDifferences$Item
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$IgnoreDifferences$ItemFromJson(
+  Map<String, dynamic> json,
+) =>
+    IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$IgnoreDifferences$Item(
+      group: json['group'] as String?,
+      jqPathExpressions:
+          (json['jqPathExpressions'] as List<dynamic>?)
+              ?.map((e) => e as Object)
+              .toList() ??
+          [],
+      jsonPointers:
+          (json['jsonPointers'] as List<dynamic>?)
+              ?.map((e) => e as Object)
+              .toList() ??
+          [],
+      kind: json['kind'] as String,
+      managedFieldsManagers:
+          (json['managedFieldsManagers'] as List<dynamic>?)
+              ?.map((e) => e as Object)
+              .toList() ??
+          [],
+      name: json['name'] as String?,
+      namespace: json['namespace'] as String?,
+    );
+
+Map<String, dynamic>
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$IgnoreDifferences$ItemToJson(
+  IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$IgnoreDifferences$Item
+  instance,
+) => <String, dynamic>{
+  'group': instance.group,
+  'jqPathExpressions': instance.jqPathExpressions,
+  'jsonPointers': instance.jsonPointers,
+  'kind': instance.kind,
+  'managedFieldsManagers': instance.managedFieldsManagers,
+  'name': instance.name,
+  'namespace': instance.namespace,
+};
+
+IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$Info$Item
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$Info$ItemFromJson(
+  Map<String, dynamic> json,
+) =>
+    IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$Info$Item(
+      name: json['name'] as String,
+      value: json['value'] as String,
+    );
+
+Map<String, dynamic>
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$Info$ItemToJson(
+  IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$Info$Item
+  instance,
+) => <String, dynamic>{'name': instance.name, 'value': instance.value};
+
+IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$Source
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$SourceFromJson(
+  Map<String, dynamic> json,
+) => IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$Source(
+  chart: json['chart'] as String?,
+  directory: json['directory'] == null
+      ? null
+      : IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$Source$Directory.fromJson(
+          json['directory'] as Map<String, dynamic>,
+        ),
+  helm: json['helm'] == null
+      ? null
+      : IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$Source$Helm.fromJson(
+          json['helm'] as Map<String, dynamic>,
+        ),
+  kustomize: json['kustomize'] == null
+      ? null
+      : IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$Source$Kustomize.fromJson(
+          json['kustomize'] as Map<String, dynamic>,
+        ),
+  name: json['name'] as String?,
+  path: json['path'] as String?,
+  plugin: json['plugin'] == null
+      ? null
+      : IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$Source$Plugin.fromJson(
+          json['plugin'] as Map<String, dynamic>,
+        ),
+  ref: json['ref'] as String?,
+  repoURL: json['repoURL'] as String,
+  tagPrefix: json['tagPrefix'] as String?,
+  targetRevision: json['targetRevision'] as String?,
+);
+
+Map<String, dynamic>
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$SourceToJson(
+  IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$Source
+  instance,
+) => <String, dynamic>{
+  'chart': instance.chart,
+  'directory': instance.directory?.toJson(),
+  'helm': instance.helm?.toJson(),
+  'kustomize': instance.kustomize?.toJson(),
+  'name': instance.name,
+  'path': instance.path,
+  'plugin': instance.plugin?.toJson(),
+  'ref': instance.ref,
+  'repoURL': instance.repoURL,
+  'tagPrefix': instance.tagPrefix,
+  'targetRevision': instance.targetRevision,
+};
+
+IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$SourceHydrator
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$SourceHydratorFromJson(
+  Map<String, dynamic> json,
+) => IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$SourceHydrator(
+  drySource:
+      IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$SourceHydrator$DrySource.fromJson(
+        json['drySource'] as Map<String, dynamic>,
+      ),
+  hydrateTo: json['hydrateTo'] == null
+      ? null
+      : IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$SourceHydrator$HydrateTo.fromJson(
+          json['hydrateTo'] as Map<String, dynamic>,
+        ),
+  syncSource:
+      IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$SourceHydrator$SyncSource.fromJson(
+        json['syncSource'] as Map<String, dynamic>,
+      ),
+);
+
+Map<String, dynamic>
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$SourceHydratorToJson(
+  IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$SourceHydrator
+  instance,
+) => <String, dynamic>{
+  'drySource': instance.drySource.toJson(),
+  'hydrateTo': instance.hydrateTo?.toJson(),
+  'syncSource': instance.syncSource.toJson(),
+};
+
+IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$Sources$Item
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$Sources$ItemFromJson(
+  Map<String, dynamic> json,
+) => IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$Sources$Item(
+  chart: json['chart'] as String?,
+  directory: json['directory'] == null
+      ? null
+      : IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$Sources$Item$Directory.fromJson(
+          json['directory'] as Map<String, dynamic>,
+        ),
+  helm: json['helm'] == null
+      ? null
+      : IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$Sources$Item$Helm.fromJson(
+          json['helm'] as Map<String, dynamic>,
+        ),
+  kustomize: json['kustomize'] == null
+      ? null
+      : IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$Sources$Item$Kustomize.fromJson(
+          json['kustomize'] as Map<String, dynamic>,
+        ),
+  name: json['name'] as String?,
+  path: json['path'] as String?,
+  plugin: json['plugin'] == null
+      ? null
+      : IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$Sources$Item$Plugin.fromJson(
+          json['plugin'] as Map<String, dynamic>,
+        ),
+  ref: json['ref'] as String?,
+  repoURL: json['repoURL'] as String,
+  tagPrefix: json['tagPrefix'] as String?,
+  targetRevision: json['targetRevision'] as String?,
+);
+
+Map<String, dynamic>
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$Sources$ItemToJson(
+  IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$Sources$Item
+  instance,
+) => <String, dynamic>{
+  'chart': instance.chart,
+  'directory': instance.directory?.toJson(),
+  'helm': instance.helm?.toJson(),
+  'kustomize': instance.kustomize?.toJson(),
+  'name': instance.name,
+  'path': instance.path,
+  'plugin': instance.plugin?.toJson(),
+  'ref': instance.ref,
+  'repoURL': instance.repoURL,
+  'tagPrefix': instance.tagPrefix,
+  'targetRevision': instance.targetRevision,
+};
+
+IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$SyncPolicy
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$SyncPolicyFromJson(
+  Map<String, dynamic> json,
+) => IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$SyncPolicy(
+  automated: json['automated'] == null
+      ? null
+      : IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$SyncPolicy$Automated.fromJson(
+          json['automated'] as Map<String, dynamic>,
+        ),
+  managedNamespaceMetadata: json['managedNamespaceMetadata'] == null
+      ? null
+      : IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$SyncPolicy$ManagedNamespaceMetadata.fromJson(
+          json['managedNamespaceMetadata'] as Map<String, dynamic>,
+        ),
+  retry: json['retry'] == null
+      ? null
+      : IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$SyncPolicy$Retry.fromJson(
+          json['retry'] as Map<String, dynamic>,
+        ),
+  syncOptions:
+      (json['syncOptions'] as List<dynamic>?)
+          ?.map((e) => e as String)
+          .toList() ??
+      [],
+);
+
+Map<String, dynamic>
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$SyncPolicyToJson(
+  IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$SyncPolicy
   instance,
 ) => <String, dynamic>{
   'automated': instance.automated?.toJson(),
@@ -42352,6 +44650,7 @@ IoArgoprojV1alpha1ApplicationSet$Spec$Template$Spec$SourceHydrator$DrySource$Dir
 _$IoArgoprojV1alpha1ApplicationSet$Spec$Template$Spec$SourceHydrator$DrySource$DirectoryFromJson(
   Map<String, dynamic> json,
 ) => IoArgoprojV1alpha1ApplicationSet$Spec$Template$Spec$SourceHydrator$DrySource$Directory(
+  disableExtensionFilter: json['disableExtensionFilter'] as bool?,
   exclude: json['exclude'] as String?,
   include: json['include'] as String?,
   jsonnet: json['jsonnet'] == null
@@ -42367,6 +44666,7 @@ _$IoArgoprojV1alpha1ApplicationSet$Spec$Template$Spec$SourceHydrator$DrySource$D
   IoArgoprojV1alpha1ApplicationSet$Spec$Template$Spec$SourceHydrator$DrySource$Directory
   instance,
 ) => <String, dynamic>{
+  'disableExtensionFilter': instance.disableExtensionFilter,
   'exclude': instance.exclude,
   'include': instance.include,
   'jsonnet': instance.jsonnet?.toJson(),
@@ -44383,6 +46683,7 @@ IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$ClusterDecisionResource$Te
 _$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$ClusterDecisionResource$Template$Spec$Source$DirectoryFromJson(
   Map<String, dynamic> json,
 ) => IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$ClusterDecisionResource$Template$Spec$Source$Directory(
+  disableExtensionFilter: json['disableExtensionFilter'] as bool?,
   exclude: json['exclude'] as String?,
   include: json['include'] as String?,
   jsonnet: json['jsonnet'] == null
@@ -44398,6 +46699,7 @@ _$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$ClusterDecisionResource$
   IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$ClusterDecisionResource$Template$Spec$Source$Directory
   instance,
 ) => <String, dynamic>{
+  'disableExtensionFilter': instance.disableExtensionFilter,
   'exclude': instance.exclude,
   'include': instance.include,
   'jsonnet': instance.jsonnet?.toJson(),
@@ -44656,6 +46958,7 @@ IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$ClusterDecisionResource$Te
 _$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$ClusterDecisionResource$Template$Spec$Sources$Item$DirectoryFromJson(
   Map<String, dynamic> json,
 ) => IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$ClusterDecisionResource$Template$Spec$Sources$Item$Directory(
+  disableExtensionFilter: json['disableExtensionFilter'] as bool?,
   exclude: json['exclude'] as String?,
   include: json['include'] as String?,
   jsonnet: json['jsonnet'] == null
@@ -44671,6 +46974,7 @@ _$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$ClusterDecisionResource$
   IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$ClusterDecisionResource$Template$Spec$Sources$Item$Directory
   instance,
 ) => <String, dynamic>{
+  'disableExtensionFilter': instance.disableExtensionFilter,
   'exclude': instance.exclude,
   'include': instance.include,
   'jsonnet': instance.jsonnet?.toJson(),
@@ -44915,6 +47219,7 @@ IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Clusters$Template$Spec$Sou
 _$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Clusters$Template$Spec$Source$DirectoryFromJson(
   Map<String, dynamic> json,
 ) => IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Clusters$Template$Spec$Source$Directory(
+  disableExtensionFilter: json['disableExtensionFilter'] as bool?,
   exclude: json['exclude'] as String?,
   include: json['include'] as String?,
   jsonnet: json['jsonnet'] == null
@@ -44930,6 +47235,7 @@ _$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Clusters$Template$Spec$S
   IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Clusters$Template$Spec$Source$Directory
   instance,
 ) => <String, dynamic>{
+  'disableExtensionFilter': instance.disableExtensionFilter,
   'exclude': instance.exclude,
   'include': instance.include,
   'jsonnet': instance.jsonnet?.toJson(),
@@ -45188,6 +47494,7 @@ IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Clusters$Template$Spec$Sou
 _$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Clusters$Template$Spec$Sources$Item$DirectoryFromJson(
   Map<String, dynamic> json,
 ) => IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Clusters$Template$Spec$Sources$Item$Directory(
+  disableExtensionFilter: json['disableExtensionFilter'] as bool?,
   exclude: json['exclude'] as String?,
   include: json['include'] as String?,
   jsonnet: json['jsonnet'] == null
@@ -45203,6 +47510,7 @@ _$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Clusters$Template$Spec$S
   IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Clusters$Template$Spec$Sources$Item$Directory
   instance,
 ) => <String, dynamic>{
+  'disableExtensionFilter': instance.disableExtensionFilter,
   'exclude': instance.exclude,
   'include': instance.include,
   'jsonnet': instance.jsonnet?.toJson(),
@@ -45447,6 +47755,7 @@ IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Git$Template$Spec$Source$D
 _$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Git$Template$Spec$Source$DirectoryFromJson(
   Map<String, dynamic> json,
 ) => IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Git$Template$Spec$Source$Directory(
+  disableExtensionFilter: json['disableExtensionFilter'] as bool?,
   exclude: json['exclude'] as String?,
   include: json['include'] as String?,
   jsonnet: json['jsonnet'] == null
@@ -45462,6 +47771,7 @@ _$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Git$Template$Spec$Source
   IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Git$Template$Spec$Source$Directory
   instance,
 ) => <String, dynamic>{
+  'disableExtensionFilter': instance.disableExtensionFilter,
   'exclude': instance.exclude,
   'include': instance.include,
   'jsonnet': instance.jsonnet?.toJson(),
@@ -45720,6 +48030,7 @@ IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Git$Template$Spec$Sources$
 _$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Git$Template$Spec$Sources$Item$DirectoryFromJson(
   Map<String, dynamic> json,
 ) => IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Git$Template$Spec$Sources$Item$Directory(
+  disableExtensionFilter: json['disableExtensionFilter'] as bool?,
   exclude: json['exclude'] as String?,
   include: json['include'] as String?,
   jsonnet: json['jsonnet'] == null
@@ -45735,6 +48046,7 @@ _$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Git$Template$Spec$Source
   IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Git$Template$Spec$Sources$Item$Directory
   instance,
 ) => <String, dynamic>{
+  'disableExtensionFilter': instance.disableExtensionFilter,
   'exclude': instance.exclude,
   'include': instance.include,
   'jsonnet': instance.jsonnet?.toJson(),
@@ -45979,6 +48291,7 @@ IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$List$Template$Spec$Source$
 _$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$List$Template$Spec$Source$DirectoryFromJson(
   Map<String, dynamic> json,
 ) => IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$List$Template$Spec$Source$Directory(
+  disableExtensionFilter: json['disableExtensionFilter'] as bool?,
   exclude: json['exclude'] as String?,
   include: json['include'] as String?,
   jsonnet: json['jsonnet'] == null
@@ -45994,6 +48307,7 @@ _$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$List$Template$Spec$Sourc
   IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$List$Template$Spec$Source$Directory
   instance,
 ) => <String, dynamic>{
+  'disableExtensionFilter': instance.disableExtensionFilter,
   'exclude': instance.exclude,
   'include': instance.include,
   'jsonnet': instance.jsonnet?.toJson(),
@@ -46252,6 +48566,7 @@ IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$List$Template$Spec$Sources
 _$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$List$Template$Spec$Sources$Item$DirectoryFromJson(
   Map<String, dynamic> json,
 ) => IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$List$Template$Spec$Sources$Item$Directory(
+  disableExtensionFilter: json['disableExtensionFilter'] as bool?,
   exclude: json['exclude'] as String?,
   include: json['include'] as String?,
   jsonnet: json['jsonnet'] == null
@@ -46267,6 +48582,7 @@ _$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$List$Template$Spec$Sourc
   IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$List$Template$Spec$Sources$Item$Directory
   instance,
 ) => <String, dynamic>{
+  'disableExtensionFilter': instance.disableExtensionFilter,
   'exclude': instance.exclude,
   'include': instance.include,
   'jsonnet': instance.jsonnet?.toJson(),
@@ -46943,6 +49259,103 @@ _$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$L
   'syncPolicy': instance.syncPolicy?.toJson(),
 };
 
+IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Metadata
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$MetadataFromJson(
+  Map<String, dynamic> json,
+) =>
+    IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Metadata(
+      annotations: json['annotations'] as Map<String, dynamic>?,
+      finalizers:
+          (json['finalizers'] as List<dynamic>?)
+              ?.map((e) => e as String)
+              .toList() ??
+          [],
+      labels: json['labels'] as Map<String, dynamic>?,
+      name: json['name'] as String?,
+      namespace: json['namespace'] as String?,
+    );
+
+Map<String, dynamic>
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$MetadataToJson(
+  IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Metadata
+  instance,
+) => <String, dynamic>{
+  'annotations': instance.annotations,
+  'finalizers': instance.finalizers,
+  'labels': instance.labels,
+  'name': instance.name,
+  'namespace': instance.namespace,
+};
+
+IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$SpecFromJson(
+  Map<String, dynamic> json,
+) => IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec(
+  destination:
+      IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$Destination.fromJson(
+        json['destination'] as Map<String, dynamic>,
+      ),
+  ignoreDifferences: (json['ignoreDifferences'] as List<dynamic>?)
+      ?.map(
+        (e) =>
+            IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$IgnoreDifferences$Item.fromJson(
+              e as Map<String, dynamic>,
+            ),
+      )
+      .toList(),
+  info: (json['info'] as List<dynamic>?)
+      ?.map(
+        (e) =>
+            IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$Info$Item.fromJson(
+              e as Map<String, dynamic>,
+            ),
+      )
+      .toList(),
+  project: json['project'] as String,
+  revisionHistoryLimit: (json['revisionHistoryLimit'] as num?)?.toInt(),
+  source: json['source'] == null
+      ? null
+      : IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$Source.fromJson(
+          json['source'] as Map<String, dynamic>,
+        ),
+  sourceHydrator: json['sourceHydrator'] == null
+      ? null
+      : IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$SourceHydrator.fromJson(
+          json['sourceHydrator'] as Map<String, dynamic>,
+        ),
+  sources: (json['sources'] as List<dynamic>?)
+      ?.map(
+        (e) =>
+            IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$Sources$Item.fromJson(
+              e as Map<String, dynamic>,
+            ),
+      )
+      .toList(),
+  syncPolicy: json['syncPolicy'] == null
+      ? null
+      : IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$SyncPolicy.fromJson(
+          json['syncPolicy'] as Map<String, dynamic>,
+        ),
+);
+
+Map<String, dynamic>
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$SpecToJson(
+  IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec
+  instance,
+) => <String, dynamic>{
+  'destination': instance.destination.toJson(),
+  'ignoreDifferences': instance.ignoreDifferences
+      ?.map((e) => e.toJson())
+      .toList(),
+  'info': instance.info?.map((e) => e.toJson()).toList(),
+  'project': instance.project,
+  'revisionHistoryLimit': instance.revisionHistoryLimit,
+  'source': instance.source?.toJson(),
+  'sourceHydrator': instance.sourceHydrator?.toJson(),
+  'sources': instance.sources?.map((e) => e.toJson()).toList(),
+  'syncPolicy': instance.syncPolicy?.toJson(),
+};
+
 IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Plugin$Template$Metadata
 _$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Plugin$Template$MetadataFromJson(
   Map<String, dynamic> json,
@@ -47568,6 +49981,7 @@ IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Template$Spec$Sourc
 _$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Template$Spec$Source$DirectoryFromJson(
   Map<String, dynamic> json,
 ) => IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Template$Spec$Source$Directory(
+  disableExtensionFilter: json['disableExtensionFilter'] as bool?,
   exclude: json['exclude'] as String?,
   include: json['include'] as String?,
   jsonnet: json['jsonnet'] == null
@@ -47583,6 +49997,7 @@ _$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Template$Spec$Sou
   IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Template$Spec$Source$Directory
   instance,
 ) => <String, dynamic>{
+  'disableExtensionFilter': instance.disableExtensionFilter,
   'exclude': instance.exclude,
   'include': instance.include,
   'jsonnet': instance.jsonnet?.toJson(),
@@ -47841,6 +50256,7 @@ IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Template$Spec$Sourc
 _$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Template$Spec$Sources$Item$DirectoryFromJson(
   Map<String, dynamic> json,
 ) => IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Template$Spec$Sources$Item$Directory(
+  disableExtensionFilter: json['disableExtensionFilter'] as bool?,
   exclude: json['exclude'] as String?,
   include: json['include'] as String?,
   jsonnet: json['jsonnet'] == null
@@ -47856,6 +50272,7 @@ _$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Template$Spec$Sou
   IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Template$Spec$Sources$Item$Directory
   instance,
 ) => <String, dynamic>{
+  'disableExtensionFilter': instance.disableExtensionFilter,
   'exclude': instance.exclude,
   'include': instance.include,
   'jsonnet': instance.jsonnet?.toJson(),
@@ -48532,6 +50949,103 @@ _$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Li
   'syncPolicy': instance.syncPolicy?.toJson(),
 };
 
+IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Metadata
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$MetadataFromJson(
+  Map<String, dynamic> json,
+) =>
+    IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Metadata(
+      annotations: json['annotations'] as Map<String, dynamic>?,
+      finalizers:
+          (json['finalizers'] as List<dynamic>?)
+              ?.map((e) => e as String)
+              .toList() ??
+          [],
+      labels: json['labels'] as Map<String, dynamic>?,
+      name: json['name'] as String?,
+      namespace: json['namespace'] as String?,
+    );
+
+Map<String, dynamic>
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$MetadataToJson(
+  IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Metadata
+  instance,
+) => <String, dynamic>{
+  'annotations': instance.annotations,
+  'finalizers': instance.finalizers,
+  'labels': instance.labels,
+  'name': instance.name,
+  'namespace': instance.namespace,
+};
+
+IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$SpecFromJson(
+  Map<String, dynamic> json,
+) => IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec(
+  destination:
+      IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$Destination.fromJson(
+        json['destination'] as Map<String, dynamic>,
+      ),
+  ignoreDifferences: (json['ignoreDifferences'] as List<dynamic>?)
+      ?.map(
+        (e) =>
+            IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$IgnoreDifferences$Item.fromJson(
+              e as Map<String, dynamic>,
+            ),
+      )
+      .toList(),
+  info: (json['info'] as List<dynamic>?)
+      ?.map(
+        (e) =>
+            IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$Info$Item.fromJson(
+              e as Map<String, dynamic>,
+            ),
+      )
+      .toList(),
+  project: json['project'] as String,
+  revisionHistoryLimit: (json['revisionHistoryLimit'] as num?)?.toInt(),
+  source: json['source'] == null
+      ? null
+      : IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$Source.fromJson(
+          json['source'] as Map<String, dynamic>,
+        ),
+  sourceHydrator: json['sourceHydrator'] == null
+      ? null
+      : IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$SourceHydrator.fromJson(
+          json['sourceHydrator'] as Map<String, dynamic>,
+        ),
+  sources: (json['sources'] as List<dynamic>?)
+      ?.map(
+        (e) =>
+            IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$Sources$Item.fromJson(
+              e as Map<String, dynamic>,
+            ),
+      )
+      .toList(),
+  syncPolicy: json['syncPolicy'] == null
+      ? null
+      : IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$SyncPolicy.fromJson(
+          json['syncPolicy'] as Map<String, dynamic>,
+        ),
+);
+
+Map<String, dynamic>
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$SpecToJson(
+  IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec
+  instance,
+) => <String, dynamic>{
+  'destination': instance.destination.toJson(),
+  'ignoreDifferences': instance.ignoreDifferences
+      ?.map((e) => e.toJson())
+      .toList(),
+  'info': instance.info?.map((e) => e.toJson()).toList(),
+  'project': instance.project,
+  'revisionHistoryLimit': instance.revisionHistoryLimit,
+  'source': instance.source?.toJson(),
+  'sourceHydrator': instance.sourceHydrator?.toJson(),
+  'sources': instance.sources?.map((e) => e.toJson()).toList(),
+  'syncPolicy': instance.syncPolicy?.toJson(),
+};
+
 IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Plugin$Template$Metadata
 _$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Plugin$Template$MetadataFromJson(
   Map<String, dynamic> json,
@@ -49157,6 +51671,7 @@ IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Template$Spec$Source
 _$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Template$Spec$Source$DirectoryFromJson(
   Map<String, dynamic> json,
 ) => IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Template$Spec$Source$Directory(
+  disableExtensionFilter: json['disableExtensionFilter'] as bool?,
   exclude: json['exclude'] as String?,
   include: json['include'] as String?,
   jsonnet: json['jsonnet'] == null
@@ -49172,6 +51687,7 @@ _$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Template$Spec$Sour
   IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Template$Spec$Source$Directory
   instance,
 ) => <String, dynamic>{
+  'disableExtensionFilter': instance.disableExtensionFilter,
   'exclude': instance.exclude,
   'include': instance.include,
   'jsonnet': instance.jsonnet?.toJson(),
@@ -49430,6 +51946,7 @@ IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Template$Spec$Source
 _$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Template$Spec$Sources$Item$DirectoryFromJson(
   Map<String, dynamic> json,
 ) => IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Template$Spec$Sources$Item$Directory(
+  disableExtensionFilter: json['disableExtensionFilter'] as bool?,
   exclude: json['exclude'] as String?,
   include: json['include'] as String?,
   jsonnet: json['jsonnet'] == null
@@ -49445,6 +51962,7 @@ _$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Template$Spec$Sour
   IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Template$Spec$Sources$Item$Directory
   instance,
 ) => <String, dynamic>{
+  'disableExtensionFilter': instance.disableExtensionFilter,
   'exclude': instance.exclude,
   'include': instance.include,
   'jsonnet': instance.jsonnet?.toJson(),
@@ -49685,10 +52203,547 @@ _$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Template$Spec$Sync
   'refresh': instance.refresh,
 };
 
+IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$Source$Directory
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$Source$DirectoryFromJson(
+  Map<String, dynamic> json,
+) => IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$Source$Directory(
+  disableExtensionFilter: json['disableExtensionFilter'] as bool?,
+  exclude: json['exclude'] as String?,
+  include: json['include'] as String?,
+  jsonnet: json['jsonnet'] == null
+      ? null
+      : IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$Source$Directory$Jsonnet.fromJson(
+          json['jsonnet'] as Map<String, dynamic>,
+        ),
+  recurse: json['recurse'] as bool?,
+);
+
+Map<String, dynamic>
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$Source$DirectoryToJson(
+  IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$Source$Directory
+  instance,
+) => <String, dynamic>{
+  'disableExtensionFilter': instance.disableExtensionFilter,
+  'exclude': instance.exclude,
+  'include': instance.include,
+  'jsonnet': instance.jsonnet?.toJson(),
+  'recurse': instance.recurse,
+};
+
+IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$Source$Helm
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$Source$HelmFromJson(
+  Map<String, dynamic> json,
+) => IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$Source$Helm(
+  apiVersions:
+      (json['apiVersions'] as List<dynamic>?)
+          ?.map((e) => e as String)
+          .toList() ??
+      [],
+  fileParameters: (json['fileParameters'] as List<dynamic>?)
+      ?.map(
+        (e) =>
+            IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$Source$Helm$FileParameters$Item.fromJson(
+              e as Map<String, dynamic>,
+            ),
+      )
+      .toList(),
+  ignoreMissingValueFiles: json['ignoreMissingValueFiles'] as bool?,
+  kubeVersion: json['kubeVersion'] as String?,
+  namespace: json['namespace'] as String?,
+  parameters: (json['parameters'] as List<dynamic>?)
+      ?.map(
+        (e) =>
+            IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$Source$Helm$Parameters$Item.fromJson(
+              e as Map<String, dynamic>,
+            ),
+      )
+      .toList(),
+  passCredentials: json['passCredentials'] as bool?,
+  releaseName: json['releaseName'] as String?,
+  skipCrds: json['skipCrds'] as bool?,
+  skipSchemaValidation: json['skipSchemaValidation'] as bool?,
+  skipTests: json['skipTests'] as bool?,
+  valueFiles:
+      (json['valueFiles'] as List<dynamic>?)
+          ?.map((e) => e as String)
+          .toList() ??
+      [],
+  values: json['values'] as String?,
+  valuesObject: json['valuesObject'],
+  version: json['version'] as String?,
+);
+
+Map<String, dynamic>
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$Source$HelmToJson(
+  IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$Source$Helm
+  instance,
+) => <String, dynamic>{
+  'apiVersions': instance.apiVersions,
+  'fileParameters': instance.fileParameters?.map((e) => e.toJson()).toList(),
+  'ignoreMissingValueFiles': instance.ignoreMissingValueFiles,
+  'kubeVersion': instance.kubeVersion,
+  'namespace': instance.namespace,
+  'parameters': instance.parameters?.map((e) => e.toJson()).toList(),
+  'passCredentials': instance.passCredentials,
+  'releaseName': instance.releaseName,
+  'skipCrds': instance.skipCrds,
+  'skipSchemaValidation': instance.skipSchemaValidation,
+  'skipTests': instance.skipTests,
+  'valueFiles': instance.valueFiles,
+  'values': instance.values,
+  'valuesObject': instance.valuesObject,
+  'version': instance.version,
+};
+
+IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$Source$Kustomize
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$Source$KustomizeFromJson(
+  Map<String, dynamic> json,
+) => IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$Source$Kustomize(
+  apiVersions:
+      (json['apiVersions'] as List<dynamic>?)
+          ?.map((e) => e as String)
+          .toList() ??
+      [],
+  commonAnnotations: json['commonAnnotations'] as Map<String, dynamic>?,
+  commonAnnotationsEnvsubst: json['commonAnnotationsEnvsubst'] as bool?,
+  commonLabels: json['commonLabels'] as Map<String, dynamic>?,
+  components:
+      (json['components'] as List<dynamic>?)
+          ?.map((e) => e as String)
+          .toList() ??
+      [],
+  forceCommonAnnotations: json['forceCommonAnnotations'] as bool?,
+  forceCommonLabels: json['forceCommonLabels'] as bool?,
+  ignoreMissingComponents: json['ignoreMissingComponents'] as bool?,
+  images:
+      (json['images'] as List<dynamic>?)?.map((e) => e as String).toList() ??
+      [],
+  kubeVersion: json['kubeVersion'] as String?,
+  labelIncludeTemplates: json['labelIncludeTemplates'] as bool?,
+  labelWithoutSelector: json['labelWithoutSelector'] as bool?,
+  namePrefix: json['namePrefix'] as String?,
+  nameSuffix: json['nameSuffix'] as String?,
+  namespace: json['namespace'] as String?,
+  patches: (json['patches'] as List<dynamic>?)
+      ?.map(
+        (e) =>
+            IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$Source$Kustomize$Patches$Item.fromJson(
+              e as Map<String, dynamic>,
+            ),
+      )
+      .toList(),
+  replicas: (json['replicas'] as List<dynamic>?)
+      ?.map(
+        (e) =>
+            IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$Source$Kustomize$Replicas$Item.fromJson(
+              e as Map<String, dynamic>,
+            ),
+      )
+      .toList(),
+  version: json['version'] as String?,
+);
+
+Map<String, dynamic>
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$Source$KustomizeToJson(
+  IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$Source$Kustomize
+  instance,
+) => <String, dynamic>{
+  'apiVersions': instance.apiVersions,
+  'commonAnnotations': instance.commonAnnotations,
+  'commonAnnotationsEnvsubst': instance.commonAnnotationsEnvsubst,
+  'commonLabels': instance.commonLabels,
+  'components': instance.components,
+  'forceCommonAnnotations': instance.forceCommonAnnotations,
+  'forceCommonLabels': instance.forceCommonLabels,
+  'ignoreMissingComponents': instance.ignoreMissingComponents,
+  'images': instance.images,
+  'kubeVersion': instance.kubeVersion,
+  'labelIncludeTemplates': instance.labelIncludeTemplates,
+  'labelWithoutSelector': instance.labelWithoutSelector,
+  'namePrefix': instance.namePrefix,
+  'nameSuffix': instance.nameSuffix,
+  'namespace': instance.namespace,
+  'patches': instance.patches?.map((e) => e.toJson()).toList(),
+  'replicas': instance.replicas?.map((e) => e.toJson()).toList(),
+  'version': instance.version,
+};
+
+IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$Source$Plugin
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$Source$PluginFromJson(
+  Map<String, dynamic> json,
+) => IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$Source$Plugin(
+  env: (json['env'] as List<dynamic>?)
+      ?.map(
+        (e) =>
+            IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$Source$Plugin$Env$Item.fromJson(
+              e as Map<String, dynamic>,
+            ),
+      )
+      .toList(),
+  name: json['name'] as String?,
+  parameters: (json['parameters'] as List<dynamic>?)
+      ?.map(
+        (e) =>
+            IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$Source$Plugin$Parameters$Item.fromJson(
+              e as Map<String, dynamic>,
+            ),
+      )
+      .toList(),
+);
+
+Map<String, dynamic>
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$Source$PluginToJson(
+  IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$Source$Plugin
+  instance,
+) => <String, dynamic>{
+  'env': instance.env?.map((e) => e.toJson()).toList(),
+  'name': instance.name,
+  'parameters': instance.parameters?.map((e) => e.toJson()).toList(),
+};
+
+IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$SourceHydrator$DrySource
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$SourceHydrator$DrySourceFromJson(
+  Map<String, dynamic> json,
+) => IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$SourceHydrator$DrySource(
+  directory: json['directory'] == null
+      ? null
+      : IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$SourceHydrator$DrySource$Directory.fromJson(
+          json['directory'] as Map<String, dynamic>,
+        ),
+  helm: json['helm'] == null
+      ? null
+      : IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$SourceHydrator$DrySource$Helm.fromJson(
+          json['helm'] as Map<String, dynamic>,
+        ),
+  kustomize: json['kustomize'] == null
+      ? null
+      : IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$SourceHydrator$DrySource$Kustomize.fromJson(
+          json['kustomize'] as Map<String, dynamic>,
+        ),
+  path: json['path'] as String,
+  plugin: json['plugin'] == null
+      ? null
+      : IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$SourceHydrator$DrySource$Plugin.fromJson(
+          json['plugin'] as Map<String, dynamic>,
+        ),
+  repoURL: json['repoURL'] as String,
+  targetRevision: json['targetRevision'] as String,
+);
+
+Map<String, dynamic>
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$SourceHydrator$DrySourceToJson(
+  IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$SourceHydrator$DrySource
+  instance,
+) => <String, dynamic>{
+  'directory': instance.directory?.toJson(),
+  'helm': instance.helm?.toJson(),
+  'kustomize': instance.kustomize?.toJson(),
+  'path': instance.path,
+  'plugin': instance.plugin?.toJson(),
+  'repoURL': instance.repoURL,
+  'targetRevision': instance.targetRevision,
+};
+
+IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$SourceHydrator$HydrateTo
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$SourceHydrator$HydrateToFromJson(
+  Map<String, dynamic> json,
+) =>
+    IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$SourceHydrator$HydrateTo(
+      targetBranch: json['targetBranch'] as String,
+    );
+
+Map<String, dynamic>
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$SourceHydrator$HydrateToToJson(
+  IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$SourceHydrator$HydrateTo
+  instance,
+) => <String, dynamic>{'targetBranch': instance.targetBranch};
+
+IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$SourceHydrator$SyncSource
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$SourceHydrator$SyncSourceFromJson(
+  Map<String, dynamic> json,
+) =>
+    IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$SourceHydrator$SyncSource(
+      path: json['path'] as String,
+      repoURL: json['repoURL'] as String?,
+      targetBranch: json['targetBranch'] as String,
+    );
+
+Map<String, dynamic>
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$SourceHydrator$SyncSourceToJson(
+  IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$SourceHydrator$SyncSource
+  instance,
+) => <String, dynamic>{
+  'path': instance.path,
+  'repoURL': instance.repoURL,
+  'targetBranch': instance.targetBranch,
+};
+
+IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$Sources$Item$Directory
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$Sources$Item$DirectoryFromJson(
+  Map<String, dynamic> json,
+) => IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$Sources$Item$Directory(
+  disableExtensionFilter: json['disableExtensionFilter'] as bool?,
+  exclude: json['exclude'] as String?,
+  include: json['include'] as String?,
+  jsonnet: json['jsonnet'] == null
+      ? null
+      : IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$Sources$Item$Directory$Jsonnet.fromJson(
+          json['jsonnet'] as Map<String, dynamic>,
+        ),
+  recurse: json['recurse'] as bool?,
+);
+
+Map<String, dynamic>
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$Sources$Item$DirectoryToJson(
+  IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$Sources$Item$Directory
+  instance,
+) => <String, dynamic>{
+  'disableExtensionFilter': instance.disableExtensionFilter,
+  'exclude': instance.exclude,
+  'include': instance.include,
+  'jsonnet': instance.jsonnet?.toJson(),
+  'recurse': instance.recurse,
+};
+
+IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$Sources$Item$Helm
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$Sources$Item$HelmFromJson(
+  Map<String, dynamic> json,
+) => IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$Sources$Item$Helm(
+  apiVersions:
+      (json['apiVersions'] as List<dynamic>?)
+          ?.map((e) => e as String)
+          .toList() ??
+      [],
+  fileParameters: (json['fileParameters'] as List<dynamic>?)
+      ?.map(
+        (e) =>
+            IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$Sources$Item$Helm$FileParameters$Item.fromJson(
+              e as Map<String, dynamic>,
+            ),
+      )
+      .toList(),
+  ignoreMissingValueFiles: json['ignoreMissingValueFiles'] as bool?,
+  kubeVersion: json['kubeVersion'] as String?,
+  namespace: json['namespace'] as String?,
+  parameters: (json['parameters'] as List<dynamic>?)
+      ?.map(
+        (e) =>
+            IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$Sources$Item$Helm$Parameters$Item.fromJson(
+              e as Map<String, dynamic>,
+            ),
+      )
+      .toList(),
+  passCredentials: json['passCredentials'] as bool?,
+  releaseName: json['releaseName'] as String?,
+  skipCrds: json['skipCrds'] as bool?,
+  skipSchemaValidation: json['skipSchemaValidation'] as bool?,
+  skipTests: json['skipTests'] as bool?,
+  valueFiles:
+      (json['valueFiles'] as List<dynamic>?)
+          ?.map((e) => e as String)
+          .toList() ??
+      [],
+  values: json['values'] as String?,
+  valuesObject: json['valuesObject'],
+  version: json['version'] as String?,
+);
+
+Map<String, dynamic>
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$Sources$Item$HelmToJson(
+  IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$Sources$Item$Helm
+  instance,
+) => <String, dynamic>{
+  'apiVersions': instance.apiVersions,
+  'fileParameters': instance.fileParameters?.map((e) => e.toJson()).toList(),
+  'ignoreMissingValueFiles': instance.ignoreMissingValueFiles,
+  'kubeVersion': instance.kubeVersion,
+  'namespace': instance.namespace,
+  'parameters': instance.parameters?.map((e) => e.toJson()).toList(),
+  'passCredentials': instance.passCredentials,
+  'releaseName': instance.releaseName,
+  'skipCrds': instance.skipCrds,
+  'skipSchemaValidation': instance.skipSchemaValidation,
+  'skipTests': instance.skipTests,
+  'valueFiles': instance.valueFiles,
+  'values': instance.values,
+  'valuesObject': instance.valuesObject,
+  'version': instance.version,
+};
+
+IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$Sources$Item$Kustomize
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$Sources$Item$KustomizeFromJson(
+  Map<String, dynamic> json,
+) => IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$Sources$Item$Kustomize(
+  apiVersions:
+      (json['apiVersions'] as List<dynamic>?)
+          ?.map((e) => e as String)
+          .toList() ??
+      [],
+  commonAnnotations: json['commonAnnotations'] as Map<String, dynamic>?,
+  commonAnnotationsEnvsubst: json['commonAnnotationsEnvsubst'] as bool?,
+  commonLabels: json['commonLabels'] as Map<String, dynamic>?,
+  components:
+      (json['components'] as List<dynamic>?)
+          ?.map((e) => e as String)
+          .toList() ??
+      [],
+  forceCommonAnnotations: json['forceCommonAnnotations'] as bool?,
+  forceCommonLabels: json['forceCommonLabels'] as bool?,
+  ignoreMissingComponents: json['ignoreMissingComponents'] as bool?,
+  images:
+      (json['images'] as List<dynamic>?)?.map((e) => e as String).toList() ??
+      [],
+  kubeVersion: json['kubeVersion'] as String?,
+  labelIncludeTemplates: json['labelIncludeTemplates'] as bool?,
+  labelWithoutSelector: json['labelWithoutSelector'] as bool?,
+  namePrefix: json['namePrefix'] as String?,
+  nameSuffix: json['nameSuffix'] as String?,
+  namespace: json['namespace'] as String?,
+  patches: (json['patches'] as List<dynamic>?)
+      ?.map(
+        (e) =>
+            IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$Sources$Item$Kustomize$Patches$Item.fromJson(
+              e as Map<String, dynamic>,
+            ),
+      )
+      .toList(),
+  replicas: (json['replicas'] as List<dynamic>?)
+      ?.map(
+        (e) =>
+            IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$Sources$Item$Kustomize$Replicas$Item.fromJson(
+              e as Map<String, dynamic>,
+            ),
+      )
+      .toList(),
+  version: json['version'] as String?,
+);
+
+Map<String, dynamic>
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$Sources$Item$KustomizeToJson(
+  IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$Sources$Item$Kustomize
+  instance,
+) => <String, dynamic>{
+  'apiVersions': instance.apiVersions,
+  'commonAnnotations': instance.commonAnnotations,
+  'commonAnnotationsEnvsubst': instance.commonAnnotationsEnvsubst,
+  'commonLabels': instance.commonLabels,
+  'components': instance.components,
+  'forceCommonAnnotations': instance.forceCommonAnnotations,
+  'forceCommonLabels': instance.forceCommonLabels,
+  'ignoreMissingComponents': instance.ignoreMissingComponents,
+  'images': instance.images,
+  'kubeVersion': instance.kubeVersion,
+  'labelIncludeTemplates': instance.labelIncludeTemplates,
+  'labelWithoutSelector': instance.labelWithoutSelector,
+  'namePrefix': instance.namePrefix,
+  'nameSuffix': instance.nameSuffix,
+  'namespace': instance.namespace,
+  'patches': instance.patches?.map((e) => e.toJson()).toList(),
+  'replicas': instance.replicas?.map((e) => e.toJson()).toList(),
+  'version': instance.version,
+};
+
+IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$Sources$Item$Plugin
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$Sources$Item$PluginFromJson(
+  Map<String, dynamic> json,
+) => IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$Sources$Item$Plugin(
+  env: (json['env'] as List<dynamic>?)
+      ?.map(
+        (e) =>
+            IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$Sources$Item$Plugin$Env$Item.fromJson(
+              e as Map<String, dynamic>,
+            ),
+      )
+      .toList(),
+  name: json['name'] as String?,
+  parameters: (json['parameters'] as List<dynamic>?)
+      ?.map(
+        (e) =>
+            IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$Sources$Item$Plugin$Parameters$Item.fromJson(
+              e as Map<String, dynamic>,
+            ),
+      )
+      .toList(),
+);
+
+Map<String, dynamic>
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$Sources$Item$PluginToJson(
+  IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$Sources$Item$Plugin
+  instance,
+) => <String, dynamic>{
+  'env': instance.env?.map((e) => e.toJson()).toList(),
+  'name': instance.name,
+  'parameters': instance.parameters?.map((e) => e.toJson()).toList(),
+};
+
+IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$SyncPolicy$Automated
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$SyncPolicy$AutomatedFromJson(
+  Map<String, dynamic> json,
+) =>
+    IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$SyncPolicy$Automated(
+      allowEmpty: json['allowEmpty'] as bool?,
+      enabled: json['enabled'] as bool?,
+      prune: json['prune'] as bool?,
+      selfHeal: json['selfHeal'] as bool?,
+    );
+
+Map<String, dynamic>
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$SyncPolicy$AutomatedToJson(
+  IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$SyncPolicy$Automated
+  instance,
+) => <String, dynamic>{
+  'allowEmpty': instance.allowEmpty,
+  'enabled': instance.enabled,
+  'prune': instance.prune,
+  'selfHeal': instance.selfHeal,
+};
+
+IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$SyncPolicy$ManagedNamespaceMetadata
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$SyncPolicy$ManagedNamespaceMetadataFromJson(
+  Map<String, dynamic> json,
+) =>
+    IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$SyncPolicy$ManagedNamespaceMetadata(
+      annotations: json['annotations'] as Map<String, dynamic>?,
+      labels: json['labels'] as Map<String, dynamic>?,
+    );
+
+Map<String, dynamic>
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$SyncPolicy$ManagedNamespaceMetadataToJson(
+  IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$SyncPolicy$ManagedNamespaceMetadata
+  instance,
+) => <String, dynamic>{
+  'annotations': instance.annotations,
+  'labels': instance.labels,
+};
+
+IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$SyncPolicy$Retry
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$SyncPolicy$RetryFromJson(
+  Map<String, dynamic> json,
+) => IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$SyncPolicy$Retry(
+  backoff: json['backoff'] == null
+      ? null
+      : IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$SyncPolicy$Retry$Backoff.fromJson(
+          json['backoff'] as Map<String, dynamic>,
+        ),
+  limit: (json['limit'] as num?)?.toInt(),
+  refresh: json['refresh'] as bool?,
+);
+
+Map<String, dynamic>
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$SyncPolicy$RetryToJson(
+  IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$SyncPolicy$Retry
+  instance,
+) => <String, dynamic>{
+  'backoff': instance.backoff?.toJson(),
+  'limit': instance.limit,
+  'refresh': instance.refresh,
+};
+
 IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Plugin$Template$Spec$Source$Directory
 _$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Plugin$Template$Spec$Source$DirectoryFromJson(
   Map<String, dynamic> json,
 ) => IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Plugin$Template$Spec$Source$Directory(
+  disableExtensionFilter: json['disableExtensionFilter'] as bool?,
   exclude: json['exclude'] as String?,
   include: json['include'] as String?,
   jsonnet: json['jsonnet'] == null
@@ -49704,6 +52759,7 @@ _$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Plugin$Template$Spec$Sou
   IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Plugin$Template$Spec$Source$Directory
   instance,
 ) => <String, dynamic>{
+  'disableExtensionFilter': instance.disableExtensionFilter,
   'exclude': instance.exclude,
   'include': instance.include,
   'jsonnet': instance.jsonnet?.toJson(),
@@ -49962,6 +53018,7 @@ IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Plugin$Template$Spec$Sourc
 _$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Plugin$Template$Spec$Sources$Item$DirectoryFromJson(
   Map<String, dynamic> json,
 ) => IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Plugin$Template$Spec$Sources$Item$Directory(
+  disableExtensionFilter: json['disableExtensionFilter'] as bool?,
   exclude: json['exclude'] as String?,
   include: json['include'] as String?,
   jsonnet: json['jsonnet'] == null
@@ -49977,6 +53034,7 @@ _$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Plugin$Template$Spec$Sou
   IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Plugin$Template$Spec$Sources$Item$Directory
   instance,
 ) => <String, dynamic>{
+  'disableExtensionFilter': instance.disableExtensionFilter,
   'exclude': instance.exclude,
   'include': instance.include,
   'jsonnet': instance.jsonnet?.toJson(),
@@ -50221,6 +53279,7 @@ IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$PullRequest$Template$Spec$
 _$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$PullRequest$Template$Spec$Source$DirectoryFromJson(
   Map<String, dynamic> json,
 ) => IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$PullRequest$Template$Spec$Source$Directory(
+  disableExtensionFilter: json['disableExtensionFilter'] as bool?,
   exclude: json['exclude'] as String?,
   include: json['include'] as String?,
   jsonnet: json['jsonnet'] == null
@@ -50236,6 +53295,7 @@ _$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$PullRequest$Template$Spe
   IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$PullRequest$Template$Spec$Source$Directory
   instance,
 ) => <String, dynamic>{
+  'disableExtensionFilter': instance.disableExtensionFilter,
   'exclude': instance.exclude,
   'include': instance.include,
   'jsonnet': instance.jsonnet?.toJson(),
@@ -50494,6 +53554,7 @@ IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$PullRequest$Template$Spec$
 _$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$PullRequest$Template$Spec$Sources$Item$DirectoryFromJson(
   Map<String, dynamic> json,
 ) => IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$PullRequest$Template$Spec$Sources$Item$Directory(
+  disableExtensionFilter: json['disableExtensionFilter'] as bool?,
   exclude: json['exclude'] as String?,
   include: json['include'] as String?,
   jsonnet: json['jsonnet'] == null
@@ -50509,6 +53570,7 @@ _$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$PullRequest$Template$Spe
   IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$PullRequest$Template$Spec$Sources$Item$Directory
   instance,
 ) => <String, dynamic>{
+  'disableExtensionFilter': instance.disableExtensionFilter,
   'exclude': instance.exclude,
   'include': instance.include,
   'jsonnet': instance.jsonnet?.toJson(),
@@ -50753,6 +53815,7 @@ IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$ScmProvider$Template$Spec$
 _$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$ScmProvider$Template$Spec$Source$DirectoryFromJson(
   Map<String, dynamic> json,
 ) => IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$ScmProvider$Template$Spec$Source$Directory(
+  disableExtensionFilter: json['disableExtensionFilter'] as bool?,
   exclude: json['exclude'] as String?,
   include: json['include'] as String?,
   jsonnet: json['jsonnet'] == null
@@ -50768,6 +53831,7 @@ _$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$ScmProvider$Template$Spe
   IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$ScmProvider$Template$Spec$Source$Directory
   instance,
 ) => <String, dynamic>{
+  'disableExtensionFilter': instance.disableExtensionFilter,
   'exclude': instance.exclude,
   'include': instance.include,
   'jsonnet': instance.jsonnet?.toJson(),
@@ -51026,6 +54090,7 @@ IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$ScmProvider$Template$Spec$
 _$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$ScmProvider$Template$Spec$Sources$Item$DirectoryFromJson(
   Map<String, dynamic> json,
 ) => IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$ScmProvider$Template$Spec$Sources$Item$Directory(
+  disableExtensionFilter: json['disableExtensionFilter'] as bool?,
   exclude: json['exclude'] as String?,
   include: json['include'] as String?,
   jsonnet: json['jsonnet'] == null
@@ -51041,6 +54106,7 @@ _$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$ScmProvider$Template$Spe
   IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$ScmProvider$Template$Spec$Sources$Item$Directory
   instance,
 ) => <String, dynamic>{
+  'disableExtensionFilter': instance.disableExtensionFilter,
   'exclude': instance.exclude,
   'include': instance.include,
   'jsonnet': instance.jsonnet?.toJson(),
@@ -52654,6 +55720,7 @@ IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$ClusterDecisionResource$Te
 _$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$ClusterDecisionResource$Template$Spec$SourceHydrator$DrySource$DirectoryFromJson(
   Map<String, dynamic> json,
 ) => IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$ClusterDecisionResource$Template$Spec$SourceHydrator$DrySource$Directory(
+  disableExtensionFilter: json['disableExtensionFilter'] as bool?,
   exclude: json['exclude'] as String?,
   include: json['include'] as String?,
   jsonnet: json['jsonnet'] == null
@@ -52669,6 +55736,7 @@ _$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$ClusterDecisionResource$
   IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$ClusterDecisionResource$Template$Spec$SourceHydrator$DrySource$Directory
   instance,
 ) => <String, dynamic>{
+  'disableExtensionFilter': instance.disableExtensionFilter,
   'exclude': instance.exclude,
   'include': instance.include,
   'jsonnet': instance.jsonnet?.toJson(),
@@ -53166,6 +56234,7 @@ IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Clusters$Template$Spec$Sou
 _$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Clusters$Template$Spec$SourceHydrator$DrySource$DirectoryFromJson(
   Map<String, dynamic> json,
 ) => IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Clusters$Template$Spec$SourceHydrator$DrySource$Directory(
+  disableExtensionFilter: json['disableExtensionFilter'] as bool?,
   exclude: json['exclude'] as String?,
   include: json['include'] as String?,
   jsonnet: json['jsonnet'] == null
@@ -53181,6 +56250,7 @@ _$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Clusters$Template$Spec$S
   IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Clusters$Template$Spec$SourceHydrator$DrySource$Directory
   instance,
 ) => <String, dynamic>{
+  'disableExtensionFilter': instance.disableExtensionFilter,
   'exclude': instance.exclude,
   'include': instance.include,
   'jsonnet': instance.jsonnet?.toJson(),
@@ -53678,6 +56748,7 @@ IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Git$Template$Spec$SourceHy
 _$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Git$Template$Spec$SourceHydrator$DrySource$DirectoryFromJson(
   Map<String, dynamic> json,
 ) => IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Git$Template$Spec$SourceHydrator$DrySource$Directory(
+  disableExtensionFilter: json['disableExtensionFilter'] as bool?,
   exclude: json['exclude'] as String?,
   include: json['include'] as String?,
   jsonnet: json['jsonnet'] == null
@@ -53693,6 +56764,7 @@ _$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Git$Template$Spec$Source
   IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Git$Template$Spec$SourceHydrator$DrySource$Directory
   instance,
 ) => <String, dynamic>{
+  'disableExtensionFilter': instance.disableExtensionFilter,
   'exclude': instance.exclude,
   'include': instance.include,
   'jsonnet': instance.jsonnet?.toJson(),
@@ -54190,6 +57262,7 @@ IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$List$Template$Spec$SourceH
 _$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$List$Template$Spec$SourceHydrator$DrySource$DirectoryFromJson(
   Map<String, dynamic> json,
 ) => IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$List$Template$Spec$SourceHydrator$DrySource$Directory(
+  disableExtensionFilter: json['disableExtensionFilter'] as bool?,
   exclude: json['exclude'] as String?,
   include: json['include'] as String?,
   jsonnet: json['jsonnet'] == null
@@ -54205,6 +57278,7 @@ _$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$List$Template$Spec$Sourc
   IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$List$Template$Spec$SourceHydrator$DrySource$Directory
   instance,
 ) => <String, dynamic>{
+  'disableExtensionFilter': instance.disableExtensionFilter,
   'exclude': instance.exclude,
   'include': instance.include,
   'jsonnet': instance.jsonnet?.toJson(),
@@ -55522,6 +58596,249 @@ _$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$L
   'syncOptions': instance.syncOptions,
 };
 
+IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$Destination
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$DestinationFromJson(
+  Map<String, dynamic> json,
+) =>
+    IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$Destination(
+      name: json['name'] as String?,
+      namespace: json['namespace'] as String?,
+      server: json['server'] as String?,
+    );
+
+Map<String, dynamic>
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$DestinationToJson(
+  IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$Destination
+  instance,
+) => <String, dynamic>{
+  'name': instance.name,
+  'namespace': instance.namespace,
+  'server': instance.server,
+};
+
+IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$IgnoreDifferences$Item
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$IgnoreDifferences$ItemFromJson(
+  Map<String, dynamic> json,
+) =>
+    IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$IgnoreDifferences$Item(
+      group: json['group'] as String?,
+      jqPathExpressions:
+          (json['jqPathExpressions'] as List<dynamic>?)
+              ?.map((e) => e as Object)
+              .toList() ??
+          [],
+      jsonPointers:
+          (json['jsonPointers'] as List<dynamic>?)
+              ?.map((e) => e as Object)
+              .toList() ??
+          [],
+      kind: json['kind'] as String,
+      managedFieldsManagers:
+          (json['managedFieldsManagers'] as List<dynamic>?)
+              ?.map((e) => e as Object)
+              .toList() ??
+          [],
+      name: json['name'] as String?,
+      namespace: json['namespace'] as String?,
+    );
+
+Map<String, dynamic>
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$IgnoreDifferences$ItemToJson(
+  IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$IgnoreDifferences$Item
+  instance,
+) => <String, dynamic>{
+  'group': instance.group,
+  'jqPathExpressions': instance.jqPathExpressions,
+  'jsonPointers': instance.jsonPointers,
+  'kind': instance.kind,
+  'managedFieldsManagers': instance.managedFieldsManagers,
+  'name': instance.name,
+  'namespace': instance.namespace,
+};
+
+IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$Info$Item
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$Info$ItemFromJson(
+  Map<String, dynamic> json,
+) =>
+    IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$Info$Item(
+      name: json['name'] as String,
+      value: json['value'] as String,
+    );
+
+Map<String, dynamic>
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$Info$ItemToJson(
+  IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$Info$Item
+  instance,
+) => <String, dynamic>{'name': instance.name, 'value': instance.value};
+
+IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$Source
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$SourceFromJson(
+  Map<String, dynamic> json,
+) => IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$Source(
+  chart: json['chart'] as String?,
+  directory: json['directory'] == null
+      ? null
+      : IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$Source$Directory.fromJson(
+          json['directory'] as Map<String, dynamic>,
+        ),
+  helm: json['helm'] == null
+      ? null
+      : IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$Source$Helm.fromJson(
+          json['helm'] as Map<String, dynamic>,
+        ),
+  kustomize: json['kustomize'] == null
+      ? null
+      : IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$Source$Kustomize.fromJson(
+          json['kustomize'] as Map<String, dynamic>,
+        ),
+  name: json['name'] as String?,
+  path: json['path'] as String?,
+  plugin: json['plugin'] == null
+      ? null
+      : IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$Source$Plugin.fromJson(
+          json['plugin'] as Map<String, dynamic>,
+        ),
+  ref: json['ref'] as String?,
+  repoURL: json['repoURL'] as String,
+  tagPrefix: json['tagPrefix'] as String?,
+  targetRevision: json['targetRevision'] as String?,
+);
+
+Map<String, dynamic>
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$SourceToJson(
+  IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$Source
+  instance,
+) => <String, dynamic>{
+  'chart': instance.chart,
+  'directory': instance.directory?.toJson(),
+  'helm': instance.helm?.toJson(),
+  'kustomize': instance.kustomize?.toJson(),
+  'name': instance.name,
+  'path': instance.path,
+  'plugin': instance.plugin?.toJson(),
+  'ref': instance.ref,
+  'repoURL': instance.repoURL,
+  'tagPrefix': instance.tagPrefix,
+  'targetRevision': instance.targetRevision,
+};
+
+IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$SourceHydrator
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$SourceHydratorFromJson(
+  Map<String, dynamic> json,
+) => IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$SourceHydrator(
+  drySource:
+      IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$SourceHydrator$DrySource.fromJson(
+        json['drySource'] as Map<String, dynamic>,
+      ),
+  hydrateTo: json['hydrateTo'] == null
+      ? null
+      : IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$SourceHydrator$HydrateTo.fromJson(
+          json['hydrateTo'] as Map<String, dynamic>,
+        ),
+  syncSource:
+      IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$SourceHydrator$SyncSource.fromJson(
+        json['syncSource'] as Map<String, dynamic>,
+      ),
+);
+
+Map<String, dynamic>
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$SourceHydratorToJson(
+  IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$SourceHydrator
+  instance,
+) => <String, dynamic>{
+  'drySource': instance.drySource.toJson(),
+  'hydrateTo': instance.hydrateTo?.toJson(),
+  'syncSource': instance.syncSource.toJson(),
+};
+
+IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$Sources$Item
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$Sources$ItemFromJson(
+  Map<String, dynamic> json,
+) => IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$Sources$Item(
+  chart: json['chart'] as String?,
+  directory: json['directory'] == null
+      ? null
+      : IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$Sources$Item$Directory.fromJson(
+          json['directory'] as Map<String, dynamic>,
+        ),
+  helm: json['helm'] == null
+      ? null
+      : IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$Sources$Item$Helm.fromJson(
+          json['helm'] as Map<String, dynamic>,
+        ),
+  kustomize: json['kustomize'] == null
+      ? null
+      : IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$Sources$Item$Kustomize.fromJson(
+          json['kustomize'] as Map<String, dynamic>,
+        ),
+  name: json['name'] as String?,
+  path: json['path'] as String?,
+  plugin: json['plugin'] == null
+      ? null
+      : IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$Sources$Item$Plugin.fromJson(
+          json['plugin'] as Map<String, dynamic>,
+        ),
+  ref: json['ref'] as String?,
+  repoURL: json['repoURL'] as String,
+  tagPrefix: json['tagPrefix'] as String?,
+  targetRevision: json['targetRevision'] as String?,
+);
+
+Map<String, dynamic>
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$Sources$ItemToJson(
+  IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$Sources$Item
+  instance,
+) => <String, dynamic>{
+  'chart': instance.chart,
+  'directory': instance.directory?.toJson(),
+  'helm': instance.helm?.toJson(),
+  'kustomize': instance.kustomize?.toJson(),
+  'name': instance.name,
+  'path': instance.path,
+  'plugin': instance.plugin?.toJson(),
+  'ref': instance.ref,
+  'repoURL': instance.repoURL,
+  'tagPrefix': instance.tagPrefix,
+  'targetRevision': instance.targetRevision,
+};
+
+IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$SyncPolicy
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$SyncPolicyFromJson(
+  Map<String, dynamic> json,
+) => IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$SyncPolicy(
+  automated: json['automated'] == null
+      ? null
+      : IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$SyncPolicy$Automated.fromJson(
+          json['automated'] as Map<String, dynamic>,
+        ),
+  managedNamespaceMetadata: json['managedNamespaceMetadata'] == null
+      ? null
+      : IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$SyncPolicy$ManagedNamespaceMetadata.fromJson(
+          json['managedNamespaceMetadata'] as Map<String, dynamic>,
+        ),
+  retry: json['retry'] == null
+      ? null
+      : IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$SyncPolicy$Retry.fromJson(
+          json['retry'] as Map<String, dynamic>,
+        ),
+  syncOptions:
+      (json['syncOptions'] as List<dynamic>?)
+          ?.map((e) => e as String)
+          .toList() ??
+      [],
+);
+
+Map<String, dynamic>
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$SyncPolicyToJson(
+  IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$SyncPolicy
+  instance,
+) => <String, dynamic>{
+  'automated': instance.automated?.toJson(),
+  'managedNamespaceMetadata': instance.managedNamespaceMetadata?.toJson(),
+  'retry': instance.retry?.toJson(),
+  'syncOptions': instance.syncOptions,
+};
+
 IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Plugin$Template$Spec$Destination
 _$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Plugin$Template$Spec$DestinationFromJson(
   Map<String, dynamic> json,
@@ -56493,6 +59810,7 @@ IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Template$Spec$Sourc
 _$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Template$Spec$SourceHydrator$DrySource$DirectoryFromJson(
   Map<String, dynamic> json,
 ) => IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Template$Spec$SourceHydrator$DrySource$Directory(
+  disableExtensionFilter: json['disableExtensionFilter'] as bool?,
   exclude: json['exclude'] as String?,
   include: json['include'] as String?,
   jsonnet: json['jsonnet'] == null
@@ -56508,6 +59826,7 @@ _$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Template$Spec$Sou
   IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Template$Spec$SourceHydrator$DrySource$Directory
   instance,
 ) => <String, dynamic>{
+  'disableExtensionFilter': instance.disableExtensionFilter,
   'exclude': instance.exclude,
   'include': instance.include,
   'jsonnet': instance.jsonnet?.toJson(),
@@ -57825,6 +61144,249 @@ _$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Li
   'syncOptions': instance.syncOptions,
 };
 
+IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$Destination
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$DestinationFromJson(
+  Map<String, dynamic> json,
+) =>
+    IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$Destination(
+      name: json['name'] as String?,
+      namespace: json['namespace'] as String?,
+      server: json['server'] as String?,
+    );
+
+Map<String, dynamic>
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$DestinationToJson(
+  IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$Destination
+  instance,
+) => <String, dynamic>{
+  'name': instance.name,
+  'namespace': instance.namespace,
+  'server': instance.server,
+};
+
+IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$IgnoreDifferences$Item
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$IgnoreDifferences$ItemFromJson(
+  Map<String, dynamic> json,
+) =>
+    IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$IgnoreDifferences$Item(
+      group: json['group'] as String?,
+      jqPathExpressions:
+          (json['jqPathExpressions'] as List<dynamic>?)
+              ?.map((e) => e as Object)
+              .toList() ??
+          [],
+      jsonPointers:
+          (json['jsonPointers'] as List<dynamic>?)
+              ?.map((e) => e as Object)
+              .toList() ??
+          [],
+      kind: json['kind'] as String,
+      managedFieldsManagers:
+          (json['managedFieldsManagers'] as List<dynamic>?)
+              ?.map((e) => e as Object)
+              .toList() ??
+          [],
+      name: json['name'] as String?,
+      namespace: json['namespace'] as String?,
+    );
+
+Map<String, dynamic>
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$IgnoreDifferences$ItemToJson(
+  IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$IgnoreDifferences$Item
+  instance,
+) => <String, dynamic>{
+  'group': instance.group,
+  'jqPathExpressions': instance.jqPathExpressions,
+  'jsonPointers': instance.jsonPointers,
+  'kind': instance.kind,
+  'managedFieldsManagers': instance.managedFieldsManagers,
+  'name': instance.name,
+  'namespace': instance.namespace,
+};
+
+IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$Info$Item
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$Info$ItemFromJson(
+  Map<String, dynamic> json,
+) =>
+    IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$Info$Item(
+      name: json['name'] as String,
+      value: json['value'] as String,
+    );
+
+Map<String, dynamic>
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$Info$ItemToJson(
+  IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$Info$Item
+  instance,
+) => <String, dynamic>{'name': instance.name, 'value': instance.value};
+
+IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$Source
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$SourceFromJson(
+  Map<String, dynamic> json,
+) => IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$Source(
+  chart: json['chart'] as String?,
+  directory: json['directory'] == null
+      ? null
+      : IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$Source$Directory.fromJson(
+          json['directory'] as Map<String, dynamic>,
+        ),
+  helm: json['helm'] == null
+      ? null
+      : IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$Source$Helm.fromJson(
+          json['helm'] as Map<String, dynamic>,
+        ),
+  kustomize: json['kustomize'] == null
+      ? null
+      : IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$Source$Kustomize.fromJson(
+          json['kustomize'] as Map<String, dynamic>,
+        ),
+  name: json['name'] as String?,
+  path: json['path'] as String?,
+  plugin: json['plugin'] == null
+      ? null
+      : IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$Source$Plugin.fromJson(
+          json['plugin'] as Map<String, dynamic>,
+        ),
+  ref: json['ref'] as String?,
+  repoURL: json['repoURL'] as String,
+  tagPrefix: json['tagPrefix'] as String?,
+  targetRevision: json['targetRevision'] as String?,
+);
+
+Map<String, dynamic>
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$SourceToJson(
+  IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$Source
+  instance,
+) => <String, dynamic>{
+  'chart': instance.chart,
+  'directory': instance.directory?.toJson(),
+  'helm': instance.helm?.toJson(),
+  'kustomize': instance.kustomize?.toJson(),
+  'name': instance.name,
+  'path': instance.path,
+  'plugin': instance.plugin?.toJson(),
+  'ref': instance.ref,
+  'repoURL': instance.repoURL,
+  'tagPrefix': instance.tagPrefix,
+  'targetRevision': instance.targetRevision,
+};
+
+IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$SourceHydrator
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$SourceHydratorFromJson(
+  Map<String, dynamic> json,
+) => IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$SourceHydrator(
+  drySource:
+      IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$SourceHydrator$DrySource.fromJson(
+        json['drySource'] as Map<String, dynamic>,
+      ),
+  hydrateTo: json['hydrateTo'] == null
+      ? null
+      : IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$SourceHydrator$HydrateTo.fromJson(
+          json['hydrateTo'] as Map<String, dynamic>,
+        ),
+  syncSource:
+      IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$SourceHydrator$SyncSource.fromJson(
+        json['syncSource'] as Map<String, dynamic>,
+      ),
+);
+
+Map<String, dynamic>
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$SourceHydratorToJson(
+  IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$SourceHydrator
+  instance,
+) => <String, dynamic>{
+  'drySource': instance.drySource.toJson(),
+  'hydrateTo': instance.hydrateTo?.toJson(),
+  'syncSource': instance.syncSource.toJson(),
+};
+
+IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$Sources$Item
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$Sources$ItemFromJson(
+  Map<String, dynamic> json,
+) => IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$Sources$Item(
+  chart: json['chart'] as String?,
+  directory: json['directory'] == null
+      ? null
+      : IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$Sources$Item$Directory.fromJson(
+          json['directory'] as Map<String, dynamic>,
+        ),
+  helm: json['helm'] == null
+      ? null
+      : IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$Sources$Item$Helm.fromJson(
+          json['helm'] as Map<String, dynamic>,
+        ),
+  kustomize: json['kustomize'] == null
+      ? null
+      : IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$Sources$Item$Kustomize.fromJson(
+          json['kustomize'] as Map<String, dynamic>,
+        ),
+  name: json['name'] as String?,
+  path: json['path'] as String?,
+  plugin: json['plugin'] == null
+      ? null
+      : IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$Sources$Item$Plugin.fromJson(
+          json['plugin'] as Map<String, dynamic>,
+        ),
+  ref: json['ref'] as String?,
+  repoURL: json['repoURL'] as String,
+  tagPrefix: json['tagPrefix'] as String?,
+  targetRevision: json['targetRevision'] as String?,
+);
+
+Map<String, dynamic>
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$Sources$ItemToJson(
+  IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$Sources$Item
+  instance,
+) => <String, dynamic>{
+  'chart': instance.chart,
+  'directory': instance.directory?.toJson(),
+  'helm': instance.helm?.toJson(),
+  'kustomize': instance.kustomize?.toJson(),
+  'name': instance.name,
+  'path': instance.path,
+  'plugin': instance.plugin?.toJson(),
+  'ref': instance.ref,
+  'repoURL': instance.repoURL,
+  'tagPrefix': instance.tagPrefix,
+  'targetRevision': instance.targetRevision,
+};
+
+IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$SyncPolicy
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$SyncPolicyFromJson(
+  Map<String, dynamic> json,
+) => IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$SyncPolicy(
+  automated: json['automated'] == null
+      ? null
+      : IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$SyncPolicy$Automated.fromJson(
+          json['automated'] as Map<String, dynamic>,
+        ),
+  managedNamespaceMetadata: json['managedNamespaceMetadata'] == null
+      ? null
+      : IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$SyncPolicy$ManagedNamespaceMetadata.fromJson(
+          json['managedNamespaceMetadata'] as Map<String, dynamic>,
+        ),
+  retry: json['retry'] == null
+      ? null
+      : IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$SyncPolicy$Retry.fromJson(
+          json['retry'] as Map<String, dynamic>,
+        ),
+  syncOptions:
+      (json['syncOptions'] as List<dynamic>?)
+          ?.map((e) => e as String)
+          .toList() ??
+      [],
+);
+
+Map<String, dynamic>
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$SyncPolicyToJson(
+  IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$SyncPolicy
+  instance,
+) => <String, dynamic>{
+  'automated': instance.automated?.toJson(),
+  'managedNamespaceMetadata': instance.managedNamespaceMetadata?.toJson(),
+  'retry': instance.retry?.toJson(),
+  'syncOptions': instance.syncOptions,
+};
+
 IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Plugin$Template$Spec$Destination
 _$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Plugin$Template$Spec$DestinationFromJson(
   Map<String, dynamic> json,
@@ -58796,6 +62358,7 @@ IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Template$Spec$Source
 _$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Template$Spec$SourceHydrator$DrySource$DirectoryFromJson(
   Map<String, dynamic> json,
 ) => IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Template$Spec$SourceHydrator$DrySource$Directory(
+  disableExtensionFilter: json['disableExtensionFilter'] as bool?,
   exclude: json['exclude'] as String?,
   include: json['include'] as String?,
   jsonnet: json['jsonnet'] == null
@@ -58811,6 +62374,7 @@ _$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Template$Spec$Sour
   IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Template$Spec$SourceHydrator$DrySource$Directory
   instance,
 ) => <String, dynamic>{
+  'disableExtensionFilter': instance.disableExtensionFilter,
   'exclude': instance.exclude,
   'include': instance.include,
   'jsonnet': instance.jsonnet?.toJson(),
@@ -59156,6 +62720,520 @@ _$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Template$Spec$Sync
   'maxDuration': instance.maxDuration,
 };
 
+IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$Source$Directory$Jsonnet
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$Source$Directory$JsonnetFromJson(
+  Map<String, dynamic> json,
+) => IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$Source$Directory$Jsonnet(
+  extVars: (json['extVars'] as List<dynamic>?)
+      ?.map(
+        (e) =>
+            IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$Source$Directory$Jsonnet$ExtVars$Item.fromJson(
+              e as Map<String, dynamic>,
+            ),
+      )
+      .toList(),
+  libs:
+      (json['libs'] as List<dynamic>?)?.map((e) => e as String).toList() ?? [],
+  tlas: (json['tlas'] as List<dynamic>?)
+      ?.map(
+        (e) =>
+            IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$Source$Directory$Jsonnet$Tlas$Item.fromJson(
+              e as Map<String, dynamic>,
+            ),
+      )
+      .toList(),
+);
+
+Map<String, dynamic>
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$Source$Directory$JsonnetToJson(
+  IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$Source$Directory$Jsonnet
+  instance,
+) => <String, dynamic>{
+  'extVars': instance.extVars?.map((e) => e.toJson()).toList(),
+  'libs': instance.libs,
+  'tlas': instance.tlas?.map((e) => e.toJson()).toList(),
+};
+
+IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$Source$Helm$FileParameters$Item
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$Source$Helm$FileParameters$ItemFromJson(
+  Map<String, dynamic> json,
+) =>
+    IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$Source$Helm$FileParameters$Item(
+      name: json['name'] as String?,
+      path: json['path'] as String?,
+    );
+
+Map<String, dynamic>
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$Source$Helm$FileParameters$ItemToJson(
+  IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$Source$Helm$FileParameters$Item
+  instance,
+) => <String, dynamic>{'name': instance.name, 'path': instance.path};
+
+IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$Source$Helm$Parameters$Item
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$Source$Helm$Parameters$ItemFromJson(
+  Map<String, dynamic> json,
+) =>
+    IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$Source$Helm$Parameters$Item(
+      forceString: json['forceString'] as bool?,
+      name: json['name'] as String?,
+      value: json['value'] as String?,
+    );
+
+Map<String, dynamic>
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$Source$Helm$Parameters$ItemToJson(
+  IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$Source$Helm$Parameters$Item
+  instance,
+) => <String, dynamic>{
+  'forceString': instance.forceString,
+  'name': instance.name,
+  'value': instance.value,
+};
+
+IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$Source$Kustomize$Patches$Item
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$Source$Kustomize$Patches$ItemFromJson(
+  Map<String, dynamic> json,
+) => IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$Source$Kustomize$Patches$Item(
+  options: json['options'] as Map<String, dynamic>?,
+  patch: json['patch'] as String?,
+  path: json['path'] as String?,
+  target: json['target'] == null
+      ? null
+      : IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$Source$Kustomize$Patches$Item$Target.fromJson(
+          json['target'] as Map<String, dynamic>,
+        ),
+);
+
+Map<String, dynamic>
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$Source$Kustomize$Patches$ItemToJson(
+  IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$Source$Kustomize$Patches$Item
+  instance,
+) => <String, dynamic>{
+  'options': instance.options,
+  'patch': instance.patch,
+  'path': instance.path,
+  'target': instance.target?.toJson(),
+};
+
+IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$Source$Kustomize$Replicas$Item
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$Source$Kustomize$Replicas$ItemFromJson(
+  Map<String, dynamic> json,
+) =>
+    IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$Source$Kustomize$Replicas$Item(
+      count: json['count'],
+      name: json['name'] as String,
+    );
+
+Map<String, dynamic>
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$Source$Kustomize$Replicas$ItemToJson(
+  IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$Source$Kustomize$Replicas$Item
+  instance,
+) => <String, dynamic>{'count': instance.count, 'name': instance.name};
+
+IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$Source$Plugin$Env$Item
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$Source$Plugin$Env$ItemFromJson(
+  Map<String, dynamic> json,
+) =>
+    IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$Source$Plugin$Env$Item(
+      name: json['name'] as String,
+      value: json['value'] as String,
+    );
+
+Map<String, dynamic>
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$Source$Plugin$Env$ItemToJson(
+  IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$Source$Plugin$Env$Item
+  instance,
+) => <String, dynamic>{'name': instance.name, 'value': instance.value};
+
+IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$Source$Plugin$Parameters$Item
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$Source$Plugin$Parameters$ItemFromJson(
+  Map<String, dynamic> json,
+) =>
+    IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$Source$Plugin$Parameters$Item(
+      array:
+          (json['array'] as List<dynamic>?)?.map((e) => e as Object).toList() ??
+          [],
+      map: json['map'] as Map<String, dynamic>?,
+      name: json['name'] as String?,
+      $string: json['string'] as String?,
+    );
+
+Map<String, dynamic>
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$Source$Plugin$Parameters$ItemToJson(
+  IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$Source$Plugin$Parameters$Item
+  instance,
+) => <String, dynamic>{
+  'array': instance.array,
+  'map': instance.map,
+  'name': instance.name,
+  'string': instance.$string,
+};
+
+IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$SourceHydrator$DrySource$Directory
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$SourceHydrator$DrySource$DirectoryFromJson(
+  Map<String, dynamic> json,
+) => IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$SourceHydrator$DrySource$Directory(
+  disableExtensionFilter: json['disableExtensionFilter'] as bool?,
+  exclude: json['exclude'] as String?,
+  include: json['include'] as String?,
+  jsonnet: json['jsonnet'] == null
+      ? null
+      : IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$SourceHydrator$DrySource$Directory$Jsonnet.fromJson(
+          json['jsonnet'] as Map<String, dynamic>,
+        ),
+  recurse: json['recurse'] as bool?,
+);
+
+Map<String, dynamic>
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$SourceHydrator$DrySource$DirectoryToJson(
+  IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$SourceHydrator$DrySource$Directory
+  instance,
+) => <String, dynamic>{
+  'disableExtensionFilter': instance.disableExtensionFilter,
+  'exclude': instance.exclude,
+  'include': instance.include,
+  'jsonnet': instance.jsonnet?.toJson(),
+  'recurse': instance.recurse,
+};
+
+IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$SourceHydrator$DrySource$Helm
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$SourceHydrator$DrySource$HelmFromJson(
+  Map<String, dynamic> json,
+) => IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$SourceHydrator$DrySource$Helm(
+  apiVersions:
+      (json['apiVersions'] as List<dynamic>?)
+          ?.map((e) => e as String)
+          .toList() ??
+      [],
+  fileParameters: (json['fileParameters'] as List<dynamic>?)
+      ?.map(
+        (e) =>
+            IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$SourceHydrator$DrySource$Helm$FileParameters$Item.fromJson(
+              e as Map<String, dynamic>,
+            ),
+      )
+      .toList(),
+  ignoreMissingValueFiles: json['ignoreMissingValueFiles'] as bool?,
+  kubeVersion: json['kubeVersion'] as String?,
+  namespace: json['namespace'] as String?,
+  parameters: (json['parameters'] as List<dynamic>?)
+      ?.map(
+        (e) =>
+            IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$SourceHydrator$DrySource$Helm$Parameters$Item.fromJson(
+              e as Map<String, dynamic>,
+            ),
+      )
+      .toList(),
+  passCredentials: json['passCredentials'] as bool?,
+  releaseName: json['releaseName'] as String?,
+  skipCrds: json['skipCrds'] as bool?,
+  skipSchemaValidation: json['skipSchemaValidation'] as bool?,
+  skipTests: json['skipTests'] as bool?,
+  valueFiles:
+      (json['valueFiles'] as List<dynamic>?)
+          ?.map((e) => e as String)
+          .toList() ??
+      [],
+  values: json['values'] as String?,
+  valuesObject: json['valuesObject'],
+  version: json['version'] as String?,
+);
+
+Map<String, dynamic>
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$SourceHydrator$DrySource$HelmToJson(
+  IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$SourceHydrator$DrySource$Helm
+  instance,
+) => <String, dynamic>{
+  'apiVersions': instance.apiVersions,
+  'fileParameters': instance.fileParameters?.map((e) => e.toJson()).toList(),
+  'ignoreMissingValueFiles': instance.ignoreMissingValueFiles,
+  'kubeVersion': instance.kubeVersion,
+  'namespace': instance.namespace,
+  'parameters': instance.parameters?.map((e) => e.toJson()).toList(),
+  'passCredentials': instance.passCredentials,
+  'releaseName': instance.releaseName,
+  'skipCrds': instance.skipCrds,
+  'skipSchemaValidation': instance.skipSchemaValidation,
+  'skipTests': instance.skipTests,
+  'valueFiles': instance.valueFiles,
+  'values': instance.values,
+  'valuesObject': instance.valuesObject,
+  'version': instance.version,
+};
+
+IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$SourceHydrator$DrySource$Kustomize
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$SourceHydrator$DrySource$KustomizeFromJson(
+  Map<String, dynamic> json,
+) => IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$SourceHydrator$DrySource$Kustomize(
+  apiVersions:
+      (json['apiVersions'] as List<dynamic>?)
+          ?.map((e) => e as String)
+          .toList() ??
+      [],
+  commonAnnotations: json['commonAnnotations'] as Map<String, dynamic>?,
+  commonAnnotationsEnvsubst: json['commonAnnotationsEnvsubst'] as bool?,
+  commonLabels: json['commonLabels'] as Map<String, dynamic>?,
+  components:
+      (json['components'] as List<dynamic>?)
+          ?.map((e) => e as String)
+          .toList() ??
+      [],
+  forceCommonAnnotations: json['forceCommonAnnotations'] as bool?,
+  forceCommonLabels: json['forceCommonLabels'] as bool?,
+  ignoreMissingComponents: json['ignoreMissingComponents'] as bool?,
+  images:
+      (json['images'] as List<dynamic>?)?.map((e) => e as String).toList() ??
+      [],
+  kubeVersion: json['kubeVersion'] as String?,
+  labelIncludeTemplates: json['labelIncludeTemplates'] as bool?,
+  labelWithoutSelector: json['labelWithoutSelector'] as bool?,
+  namePrefix: json['namePrefix'] as String?,
+  nameSuffix: json['nameSuffix'] as String?,
+  namespace: json['namespace'] as String?,
+  patches: (json['patches'] as List<dynamic>?)
+      ?.map(
+        (e) =>
+            IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$SourceHydrator$DrySource$Kustomize$Patches$Item.fromJson(
+              e as Map<String, dynamic>,
+            ),
+      )
+      .toList(),
+  replicas: (json['replicas'] as List<dynamic>?)
+      ?.map(
+        (e) =>
+            IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$SourceHydrator$DrySource$Kustomize$Replicas$Item.fromJson(
+              e as Map<String, dynamic>,
+            ),
+      )
+      .toList(),
+  version: json['version'] as String?,
+);
+
+Map<String, dynamic>
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$SourceHydrator$DrySource$KustomizeToJson(
+  IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$SourceHydrator$DrySource$Kustomize
+  instance,
+) => <String, dynamic>{
+  'apiVersions': instance.apiVersions,
+  'commonAnnotations': instance.commonAnnotations,
+  'commonAnnotationsEnvsubst': instance.commonAnnotationsEnvsubst,
+  'commonLabels': instance.commonLabels,
+  'components': instance.components,
+  'forceCommonAnnotations': instance.forceCommonAnnotations,
+  'forceCommonLabels': instance.forceCommonLabels,
+  'ignoreMissingComponents': instance.ignoreMissingComponents,
+  'images': instance.images,
+  'kubeVersion': instance.kubeVersion,
+  'labelIncludeTemplates': instance.labelIncludeTemplates,
+  'labelWithoutSelector': instance.labelWithoutSelector,
+  'namePrefix': instance.namePrefix,
+  'nameSuffix': instance.nameSuffix,
+  'namespace': instance.namespace,
+  'patches': instance.patches?.map((e) => e.toJson()).toList(),
+  'replicas': instance.replicas?.map((e) => e.toJson()).toList(),
+  'version': instance.version,
+};
+
+IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$SourceHydrator$DrySource$Plugin
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$SourceHydrator$DrySource$PluginFromJson(
+  Map<String, dynamic> json,
+) => IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$SourceHydrator$DrySource$Plugin(
+  env: (json['env'] as List<dynamic>?)
+      ?.map(
+        (e) =>
+            IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$SourceHydrator$DrySource$Plugin$Env$Item.fromJson(
+              e as Map<String, dynamic>,
+            ),
+      )
+      .toList(),
+  name: json['name'] as String?,
+  parameters: (json['parameters'] as List<dynamic>?)
+      ?.map(
+        (e) =>
+            IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$SourceHydrator$DrySource$Plugin$Parameters$Item.fromJson(
+              e as Map<String, dynamic>,
+            ),
+      )
+      .toList(),
+);
+
+Map<String, dynamic>
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$SourceHydrator$DrySource$PluginToJson(
+  IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$SourceHydrator$DrySource$Plugin
+  instance,
+) => <String, dynamic>{
+  'env': instance.env?.map((e) => e.toJson()).toList(),
+  'name': instance.name,
+  'parameters': instance.parameters?.map((e) => e.toJson()).toList(),
+};
+
+IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$Sources$Item$Directory$Jsonnet
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$Sources$Item$Directory$JsonnetFromJson(
+  Map<String, dynamic> json,
+) => IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$Sources$Item$Directory$Jsonnet(
+  extVars: (json['extVars'] as List<dynamic>?)
+      ?.map(
+        (e) =>
+            IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$Sources$Item$Directory$Jsonnet$ExtVars$Item.fromJson(
+              e as Map<String, dynamic>,
+            ),
+      )
+      .toList(),
+  libs:
+      (json['libs'] as List<dynamic>?)?.map((e) => e as String).toList() ?? [],
+  tlas: (json['tlas'] as List<dynamic>?)
+      ?.map(
+        (e) =>
+            IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$Sources$Item$Directory$Jsonnet$Tlas$Item.fromJson(
+              e as Map<String, dynamic>,
+            ),
+      )
+      .toList(),
+);
+
+Map<String, dynamic>
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$Sources$Item$Directory$JsonnetToJson(
+  IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$Sources$Item$Directory$Jsonnet
+  instance,
+) => <String, dynamic>{
+  'extVars': instance.extVars?.map((e) => e.toJson()).toList(),
+  'libs': instance.libs,
+  'tlas': instance.tlas?.map((e) => e.toJson()).toList(),
+};
+
+IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$Sources$Item$Helm$FileParameters$Item
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$Sources$Item$Helm$FileParameters$ItemFromJson(
+  Map<String, dynamic> json,
+) =>
+    IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$Sources$Item$Helm$FileParameters$Item(
+      name: json['name'] as String?,
+      path: json['path'] as String?,
+    );
+
+Map<String, dynamic>
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$Sources$Item$Helm$FileParameters$ItemToJson(
+  IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$Sources$Item$Helm$FileParameters$Item
+  instance,
+) => <String, dynamic>{'name': instance.name, 'path': instance.path};
+
+IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$Sources$Item$Helm$Parameters$Item
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$Sources$Item$Helm$Parameters$ItemFromJson(
+  Map<String, dynamic> json,
+) =>
+    IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$Sources$Item$Helm$Parameters$Item(
+      forceString: json['forceString'] as bool?,
+      name: json['name'] as String?,
+      value: json['value'] as String?,
+    );
+
+Map<String, dynamic>
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$Sources$Item$Helm$Parameters$ItemToJson(
+  IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$Sources$Item$Helm$Parameters$Item
+  instance,
+) => <String, dynamic>{
+  'forceString': instance.forceString,
+  'name': instance.name,
+  'value': instance.value,
+};
+
+IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$Sources$Item$Kustomize$Patches$Item
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$Sources$Item$Kustomize$Patches$ItemFromJson(
+  Map<String, dynamic> json,
+) => IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$Sources$Item$Kustomize$Patches$Item(
+  options: json['options'] as Map<String, dynamic>?,
+  patch: json['patch'] as String?,
+  path: json['path'] as String?,
+  target: json['target'] == null
+      ? null
+      : IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$Sources$Item$Kustomize$Patches$Item$Target.fromJson(
+          json['target'] as Map<String, dynamic>,
+        ),
+);
+
+Map<String, dynamic>
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$Sources$Item$Kustomize$Patches$ItemToJson(
+  IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$Sources$Item$Kustomize$Patches$Item
+  instance,
+) => <String, dynamic>{
+  'options': instance.options,
+  'patch': instance.patch,
+  'path': instance.path,
+  'target': instance.target?.toJson(),
+};
+
+IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$Sources$Item$Kustomize$Replicas$Item
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$Sources$Item$Kustomize$Replicas$ItemFromJson(
+  Map<String, dynamic> json,
+) =>
+    IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$Sources$Item$Kustomize$Replicas$Item(
+      count: json['count'],
+      name: json['name'] as String,
+    );
+
+Map<String, dynamic>
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$Sources$Item$Kustomize$Replicas$ItemToJson(
+  IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$Sources$Item$Kustomize$Replicas$Item
+  instance,
+) => <String, dynamic>{'count': instance.count, 'name': instance.name};
+
+IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$Sources$Item$Plugin$Env$Item
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$Sources$Item$Plugin$Env$ItemFromJson(
+  Map<String, dynamic> json,
+) =>
+    IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$Sources$Item$Plugin$Env$Item(
+      name: json['name'] as String,
+      value: json['value'] as String,
+    );
+
+Map<String, dynamic>
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$Sources$Item$Plugin$Env$ItemToJson(
+  IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$Sources$Item$Plugin$Env$Item
+  instance,
+) => <String, dynamic>{'name': instance.name, 'value': instance.value};
+
+IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$Sources$Item$Plugin$Parameters$Item
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$Sources$Item$Plugin$Parameters$ItemFromJson(
+  Map<String, dynamic> json,
+) =>
+    IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$Sources$Item$Plugin$Parameters$Item(
+      array:
+          (json['array'] as List<dynamic>?)?.map((e) => e as Object).toList() ??
+          [],
+      map: json['map'] as Map<String, dynamic>?,
+      name: json['name'] as String?,
+      $string: json['string'] as String?,
+    );
+
+Map<String, dynamic>
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$Sources$Item$Plugin$Parameters$ItemToJson(
+  IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$Sources$Item$Plugin$Parameters$Item
+  instance,
+) => <String, dynamic>{
+  'array': instance.array,
+  'map': instance.map,
+  'name': instance.name,
+  'string': instance.$string,
+};
+
+IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$SyncPolicy$Retry$Backoff
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$SyncPolicy$Retry$BackoffFromJson(
+  Map<String, dynamic> json,
+) =>
+    IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$SyncPolicy$Retry$Backoff(
+      duration: json['duration'] as String?,
+      factor: (json['factor'] as num?)?.toInt(),
+      maxDuration: json['maxDuration'] as String?,
+    );
+
+Map<String, dynamic>
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$SyncPolicy$Retry$BackoffToJson(
+  IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$SyncPolicy$Retry$Backoff
+  instance,
+) => <String, dynamic>{
+  'duration': instance.duration,
+  'factor': instance.factor,
+  'maxDuration': instance.maxDuration,
+};
+
 IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Plugin$Template$Spec$Source$Directory$Jsonnet
 _$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Plugin$Template$Spec$Source$Directory$JsonnetFromJson(
   Map<String, dynamic> json,
@@ -59308,6 +63386,7 @@ IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Plugin$Template$Spec$Sourc
 _$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Plugin$Template$Spec$SourceHydrator$DrySource$DirectoryFromJson(
   Map<String, dynamic> json,
 ) => IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Plugin$Template$Spec$SourceHydrator$DrySource$Directory(
+  disableExtensionFilter: json['disableExtensionFilter'] as bool?,
   exclude: json['exclude'] as String?,
   include: json['include'] as String?,
   jsonnet: json['jsonnet'] == null
@@ -59323,6 +63402,7 @@ _$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Plugin$Template$Spec$Sou
   IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Plugin$Template$Spec$SourceHydrator$DrySource$Directory
   instance,
 ) => <String, dynamic>{
+  'disableExtensionFilter': instance.disableExtensionFilter,
   'exclude': instance.exclude,
   'include': instance.include,
   'jsonnet': instance.jsonnet?.toJson(),
@@ -59820,6 +63900,7 @@ IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$PullRequest$Template$Spec$
 _$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$PullRequest$Template$Spec$SourceHydrator$DrySource$DirectoryFromJson(
   Map<String, dynamic> json,
 ) => IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$PullRequest$Template$Spec$SourceHydrator$DrySource$Directory(
+  disableExtensionFilter: json['disableExtensionFilter'] as bool?,
   exclude: json['exclude'] as String?,
   include: json['include'] as String?,
   jsonnet: json['jsonnet'] == null
@@ -59835,6 +63916,7 @@ _$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$PullRequest$Template$Spe
   IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$PullRequest$Template$Spec$SourceHydrator$DrySource$Directory
   instance,
 ) => <String, dynamic>{
+  'disableExtensionFilter': instance.disableExtensionFilter,
   'exclude': instance.exclude,
   'include': instance.include,
   'jsonnet': instance.jsonnet?.toJson(),
@@ -60332,6 +64414,7 @@ IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$ScmProvider$Template$Spec$
 _$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$ScmProvider$Template$Spec$SourceHydrator$DrySource$DirectoryFromJson(
   Map<String, dynamic> json,
 ) => IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$ScmProvider$Template$Spec$SourceHydrator$DrySource$Directory(
+  disableExtensionFilter: json['disableExtensionFilter'] as bool?,
   exclude: json['exclude'] as String?,
   include: json['include'] as String?,
   jsonnet: json['jsonnet'] == null
@@ -60347,6 +64430,7 @@ _$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$ScmProvider$Template$Spe
   IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$ScmProvider$Template$Spec$SourceHydrator$DrySource$Directory
   instance,
 ) => <String, dynamic>{
+  'disableExtensionFilter': instance.disableExtensionFilter,
   'exclude': instance.exclude,
   'include': instance.include,
   'jsonnet': instance.jsonnet?.toJson(),
@@ -62830,6 +66914,7 @@ IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Clu
 _$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$ClusterDecisionResource$Template$Spec$Source$DirectoryFromJson(
   Map<String, dynamic> json,
 ) => IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$ClusterDecisionResource$Template$Spec$Source$Directory(
+  disableExtensionFilter: json['disableExtensionFilter'] as bool?,
   exclude: json['exclude'] as String?,
   include: json['include'] as String?,
   jsonnet: json['jsonnet'] == null
@@ -62845,6 +66930,7 @@ _$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$C
   IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$ClusterDecisionResource$Template$Spec$Source$Directory
   instance,
 ) => <String, dynamic>{
+  'disableExtensionFilter': instance.disableExtensionFilter,
   'exclude': instance.exclude,
   'include': instance.include,
   'jsonnet': instance.jsonnet?.toJson(),
@@ -63103,6 +67189,7 @@ IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Clu
 _$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$ClusterDecisionResource$Template$Spec$Sources$Item$DirectoryFromJson(
   Map<String, dynamic> json,
 ) => IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$ClusterDecisionResource$Template$Spec$Sources$Item$Directory(
+  disableExtensionFilter: json['disableExtensionFilter'] as bool?,
   exclude: json['exclude'] as String?,
   include: json['include'] as String?,
   jsonnet: json['jsonnet'] == null
@@ -63118,6 +67205,7 @@ _$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$C
   IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$ClusterDecisionResource$Template$Spec$Sources$Item$Directory
   instance,
 ) => <String, dynamic>{
+  'disableExtensionFilter': instance.disableExtensionFilter,
   'exclude': instance.exclude,
   'include': instance.include,
   'jsonnet': instance.jsonnet?.toJson(),
@@ -63362,6 +67450,7 @@ IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Clu
 _$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Clusters$Template$Spec$Source$DirectoryFromJson(
   Map<String, dynamic> json,
 ) => IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Clusters$Template$Spec$Source$Directory(
+  disableExtensionFilter: json['disableExtensionFilter'] as bool?,
   exclude: json['exclude'] as String?,
   include: json['include'] as String?,
   jsonnet: json['jsonnet'] == null
@@ -63377,6 +67466,7 @@ _$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$C
   IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Clusters$Template$Spec$Source$Directory
   instance,
 ) => <String, dynamic>{
+  'disableExtensionFilter': instance.disableExtensionFilter,
   'exclude': instance.exclude,
   'include': instance.include,
   'jsonnet': instance.jsonnet?.toJson(),
@@ -63635,6 +67725,7 @@ IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Clu
 _$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Clusters$Template$Spec$Sources$Item$DirectoryFromJson(
   Map<String, dynamic> json,
 ) => IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Clusters$Template$Spec$Sources$Item$Directory(
+  disableExtensionFilter: json['disableExtensionFilter'] as bool?,
   exclude: json['exclude'] as String?,
   include: json['include'] as String?,
   jsonnet: json['jsonnet'] == null
@@ -63650,6 +67741,7 @@ _$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$C
   IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Clusters$Template$Spec$Sources$Item$Directory
   instance,
 ) => <String, dynamic>{
+  'disableExtensionFilter': instance.disableExtensionFilter,
   'exclude': instance.exclude,
   'include': instance.include,
   'jsonnet': instance.jsonnet?.toJson(),
@@ -63894,6 +67986,7 @@ IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Git
 _$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Git$Template$Spec$Source$DirectoryFromJson(
   Map<String, dynamic> json,
 ) => IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Git$Template$Spec$Source$Directory(
+  disableExtensionFilter: json['disableExtensionFilter'] as bool?,
   exclude: json['exclude'] as String?,
   include: json['include'] as String?,
   jsonnet: json['jsonnet'] == null
@@ -63909,6 +68002,7 @@ _$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$G
   IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Git$Template$Spec$Source$Directory
   instance,
 ) => <String, dynamic>{
+  'disableExtensionFilter': instance.disableExtensionFilter,
   'exclude': instance.exclude,
   'include': instance.include,
   'jsonnet': instance.jsonnet?.toJson(),
@@ -64167,6 +68261,7 @@ IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Git
 _$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Git$Template$Spec$Sources$Item$DirectoryFromJson(
   Map<String, dynamic> json,
 ) => IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Git$Template$Spec$Sources$Item$Directory(
+  disableExtensionFilter: json['disableExtensionFilter'] as bool?,
   exclude: json['exclude'] as String?,
   include: json['include'] as String?,
   jsonnet: json['jsonnet'] == null
@@ -64182,6 +68277,7 @@ _$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$G
   IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Git$Template$Spec$Sources$Item$Directory
   instance,
 ) => <String, dynamic>{
+  'disableExtensionFilter': instance.disableExtensionFilter,
   'exclude': instance.exclude,
   'include': instance.include,
   'jsonnet': instance.jsonnet?.toJson(),
@@ -64426,6 +68522,7 @@ IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Lis
 _$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$List$Template$Spec$Source$DirectoryFromJson(
   Map<String, dynamic> json,
 ) => IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$List$Template$Spec$Source$Directory(
+  disableExtensionFilter: json['disableExtensionFilter'] as bool?,
   exclude: json['exclude'] as String?,
   include: json['include'] as String?,
   jsonnet: json['jsonnet'] == null
@@ -64441,6 +68538,7 @@ _$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$L
   IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$List$Template$Spec$Source$Directory
   instance,
 ) => <String, dynamic>{
+  'disableExtensionFilter': instance.disableExtensionFilter,
   'exclude': instance.exclude,
   'include': instance.include,
   'jsonnet': instance.jsonnet?.toJson(),
@@ -64699,6 +68797,7 @@ IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Lis
 _$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$List$Template$Spec$Sources$Item$DirectoryFromJson(
   Map<String, dynamic> json,
 ) => IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$List$Template$Spec$Sources$Item$Directory(
+  disableExtensionFilter: json['disableExtensionFilter'] as bool?,
   exclude: json['exclude'] as String?,
   include: json['include'] as String?,
   jsonnet: json['jsonnet'] == null
@@ -64714,6 +68813,7 @@ _$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$L
   IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$List$Template$Spec$Sources$Item$Directory
   instance,
 ) => <String, dynamic>{
+  'disableExtensionFilter': instance.disableExtensionFilter,
   'exclude': instance.exclude,
   'include': instance.include,
   'jsonnet': instance.jsonnet?.toJson(),
@@ -64954,10 +69054,547 @@ _$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$L
   'refresh': instance.refresh,
 };
 
+IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$Source$Directory
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$Source$DirectoryFromJson(
+  Map<String, dynamic> json,
+) => IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$Source$Directory(
+  disableExtensionFilter: json['disableExtensionFilter'] as bool?,
+  exclude: json['exclude'] as String?,
+  include: json['include'] as String?,
+  jsonnet: json['jsonnet'] == null
+      ? null
+      : IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$Source$Directory$Jsonnet.fromJson(
+          json['jsonnet'] as Map<String, dynamic>,
+        ),
+  recurse: json['recurse'] as bool?,
+);
+
+Map<String, dynamic>
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$Source$DirectoryToJson(
+  IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$Source$Directory
+  instance,
+) => <String, dynamic>{
+  'disableExtensionFilter': instance.disableExtensionFilter,
+  'exclude': instance.exclude,
+  'include': instance.include,
+  'jsonnet': instance.jsonnet?.toJson(),
+  'recurse': instance.recurse,
+};
+
+IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$Source$Helm
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$Source$HelmFromJson(
+  Map<String, dynamic> json,
+) => IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$Source$Helm(
+  apiVersions:
+      (json['apiVersions'] as List<dynamic>?)
+          ?.map((e) => e as String)
+          .toList() ??
+      [],
+  fileParameters: (json['fileParameters'] as List<dynamic>?)
+      ?.map(
+        (e) =>
+            IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$Source$Helm$FileParameters$Item.fromJson(
+              e as Map<String, dynamic>,
+            ),
+      )
+      .toList(),
+  ignoreMissingValueFiles: json['ignoreMissingValueFiles'] as bool?,
+  kubeVersion: json['kubeVersion'] as String?,
+  namespace: json['namespace'] as String?,
+  parameters: (json['parameters'] as List<dynamic>?)
+      ?.map(
+        (e) =>
+            IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$Source$Helm$Parameters$Item.fromJson(
+              e as Map<String, dynamic>,
+            ),
+      )
+      .toList(),
+  passCredentials: json['passCredentials'] as bool?,
+  releaseName: json['releaseName'] as String?,
+  skipCrds: json['skipCrds'] as bool?,
+  skipSchemaValidation: json['skipSchemaValidation'] as bool?,
+  skipTests: json['skipTests'] as bool?,
+  valueFiles:
+      (json['valueFiles'] as List<dynamic>?)
+          ?.map((e) => e as String)
+          .toList() ??
+      [],
+  values: json['values'] as String?,
+  valuesObject: json['valuesObject'],
+  version: json['version'] as String?,
+);
+
+Map<String, dynamic>
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$Source$HelmToJson(
+  IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$Source$Helm
+  instance,
+) => <String, dynamic>{
+  'apiVersions': instance.apiVersions,
+  'fileParameters': instance.fileParameters?.map((e) => e.toJson()).toList(),
+  'ignoreMissingValueFiles': instance.ignoreMissingValueFiles,
+  'kubeVersion': instance.kubeVersion,
+  'namespace': instance.namespace,
+  'parameters': instance.parameters?.map((e) => e.toJson()).toList(),
+  'passCredentials': instance.passCredentials,
+  'releaseName': instance.releaseName,
+  'skipCrds': instance.skipCrds,
+  'skipSchemaValidation': instance.skipSchemaValidation,
+  'skipTests': instance.skipTests,
+  'valueFiles': instance.valueFiles,
+  'values': instance.values,
+  'valuesObject': instance.valuesObject,
+  'version': instance.version,
+};
+
+IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$Source$Kustomize
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$Source$KustomizeFromJson(
+  Map<String, dynamic> json,
+) => IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$Source$Kustomize(
+  apiVersions:
+      (json['apiVersions'] as List<dynamic>?)
+          ?.map((e) => e as String)
+          .toList() ??
+      [],
+  commonAnnotations: json['commonAnnotations'] as Map<String, dynamic>?,
+  commonAnnotationsEnvsubst: json['commonAnnotationsEnvsubst'] as bool?,
+  commonLabels: json['commonLabels'] as Map<String, dynamic>?,
+  components:
+      (json['components'] as List<dynamic>?)
+          ?.map((e) => e as String)
+          .toList() ??
+      [],
+  forceCommonAnnotations: json['forceCommonAnnotations'] as bool?,
+  forceCommonLabels: json['forceCommonLabels'] as bool?,
+  ignoreMissingComponents: json['ignoreMissingComponents'] as bool?,
+  images:
+      (json['images'] as List<dynamic>?)?.map((e) => e as String).toList() ??
+      [],
+  kubeVersion: json['kubeVersion'] as String?,
+  labelIncludeTemplates: json['labelIncludeTemplates'] as bool?,
+  labelWithoutSelector: json['labelWithoutSelector'] as bool?,
+  namePrefix: json['namePrefix'] as String?,
+  nameSuffix: json['nameSuffix'] as String?,
+  namespace: json['namespace'] as String?,
+  patches: (json['patches'] as List<dynamic>?)
+      ?.map(
+        (e) =>
+            IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$Source$Kustomize$Patches$Item.fromJson(
+              e as Map<String, dynamic>,
+            ),
+      )
+      .toList(),
+  replicas: (json['replicas'] as List<dynamic>?)
+      ?.map(
+        (e) =>
+            IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$Source$Kustomize$Replicas$Item.fromJson(
+              e as Map<String, dynamic>,
+            ),
+      )
+      .toList(),
+  version: json['version'] as String?,
+);
+
+Map<String, dynamic>
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$Source$KustomizeToJson(
+  IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$Source$Kustomize
+  instance,
+) => <String, dynamic>{
+  'apiVersions': instance.apiVersions,
+  'commonAnnotations': instance.commonAnnotations,
+  'commonAnnotationsEnvsubst': instance.commonAnnotationsEnvsubst,
+  'commonLabels': instance.commonLabels,
+  'components': instance.components,
+  'forceCommonAnnotations': instance.forceCommonAnnotations,
+  'forceCommonLabels': instance.forceCommonLabels,
+  'ignoreMissingComponents': instance.ignoreMissingComponents,
+  'images': instance.images,
+  'kubeVersion': instance.kubeVersion,
+  'labelIncludeTemplates': instance.labelIncludeTemplates,
+  'labelWithoutSelector': instance.labelWithoutSelector,
+  'namePrefix': instance.namePrefix,
+  'nameSuffix': instance.nameSuffix,
+  'namespace': instance.namespace,
+  'patches': instance.patches?.map((e) => e.toJson()).toList(),
+  'replicas': instance.replicas?.map((e) => e.toJson()).toList(),
+  'version': instance.version,
+};
+
+IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$Source$Plugin
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$Source$PluginFromJson(
+  Map<String, dynamic> json,
+) => IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$Source$Plugin(
+  env: (json['env'] as List<dynamic>?)
+      ?.map(
+        (e) =>
+            IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$Source$Plugin$Env$Item.fromJson(
+              e as Map<String, dynamic>,
+            ),
+      )
+      .toList(),
+  name: json['name'] as String?,
+  parameters: (json['parameters'] as List<dynamic>?)
+      ?.map(
+        (e) =>
+            IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$Source$Plugin$Parameters$Item.fromJson(
+              e as Map<String, dynamic>,
+            ),
+      )
+      .toList(),
+);
+
+Map<String, dynamic>
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$Source$PluginToJson(
+  IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$Source$Plugin
+  instance,
+) => <String, dynamic>{
+  'env': instance.env?.map((e) => e.toJson()).toList(),
+  'name': instance.name,
+  'parameters': instance.parameters?.map((e) => e.toJson()).toList(),
+};
+
+IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$SourceHydrator$DrySource
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$SourceHydrator$DrySourceFromJson(
+  Map<String, dynamic> json,
+) => IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$SourceHydrator$DrySource(
+  directory: json['directory'] == null
+      ? null
+      : IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$SourceHydrator$DrySource$Directory.fromJson(
+          json['directory'] as Map<String, dynamic>,
+        ),
+  helm: json['helm'] == null
+      ? null
+      : IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$SourceHydrator$DrySource$Helm.fromJson(
+          json['helm'] as Map<String, dynamic>,
+        ),
+  kustomize: json['kustomize'] == null
+      ? null
+      : IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$SourceHydrator$DrySource$Kustomize.fromJson(
+          json['kustomize'] as Map<String, dynamic>,
+        ),
+  path: json['path'] as String,
+  plugin: json['plugin'] == null
+      ? null
+      : IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$SourceHydrator$DrySource$Plugin.fromJson(
+          json['plugin'] as Map<String, dynamic>,
+        ),
+  repoURL: json['repoURL'] as String,
+  targetRevision: json['targetRevision'] as String,
+);
+
+Map<String, dynamic>
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$SourceHydrator$DrySourceToJson(
+  IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$SourceHydrator$DrySource
+  instance,
+) => <String, dynamic>{
+  'directory': instance.directory?.toJson(),
+  'helm': instance.helm?.toJson(),
+  'kustomize': instance.kustomize?.toJson(),
+  'path': instance.path,
+  'plugin': instance.plugin?.toJson(),
+  'repoURL': instance.repoURL,
+  'targetRevision': instance.targetRevision,
+};
+
+IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$SourceHydrator$HydrateTo
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$SourceHydrator$HydrateToFromJson(
+  Map<String, dynamic> json,
+) =>
+    IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$SourceHydrator$HydrateTo(
+      targetBranch: json['targetBranch'] as String,
+    );
+
+Map<String, dynamic>
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$SourceHydrator$HydrateToToJson(
+  IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$SourceHydrator$HydrateTo
+  instance,
+) => <String, dynamic>{'targetBranch': instance.targetBranch};
+
+IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$SourceHydrator$SyncSource
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$SourceHydrator$SyncSourceFromJson(
+  Map<String, dynamic> json,
+) =>
+    IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$SourceHydrator$SyncSource(
+      path: json['path'] as String,
+      repoURL: json['repoURL'] as String?,
+      targetBranch: json['targetBranch'] as String,
+    );
+
+Map<String, dynamic>
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$SourceHydrator$SyncSourceToJson(
+  IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$SourceHydrator$SyncSource
+  instance,
+) => <String, dynamic>{
+  'path': instance.path,
+  'repoURL': instance.repoURL,
+  'targetBranch': instance.targetBranch,
+};
+
+IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$Sources$Item$Directory
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$Sources$Item$DirectoryFromJson(
+  Map<String, dynamic> json,
+) => IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$Sources$Item$Directory(
+  disableExtensionFilter: json['disableExtensionFilter'] as bool?,
+  exclude: json['exclude'] as String?,
+  include: json['include'] as String?,
+  jsonnet: json['jsonnet'] == null
+      ? null
+      : IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$Sources$Item$Directory$Jsonnet.fromJson(
+          json['jsonnet'] as Map<String, dynamic>,
+        ),
+  recurse: json['recurse'] as bool?,
+);
+
+Map<String, dynamic>
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$Sources$Item$DirectoryToJson(
+  IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$Sources$Item$Directory
+  instance,
+) => <String, dynamic>{
+  'disableExtensionFilter': instance.disableExtensionFilter,
+  'exclude': instance.exclude,
+  'include': instance.include,
+  'jsonnet': instance.jsonnet?.toJson(),
+  'recurse': instance.recurse,
+};
+
+IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$Sources$Item$Helm
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$Sources$Item$HelmFromJson(
+  Map<String, dynamic> json,
+) => IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$Sources$Item$Helm(
+  apiVersions:
+      (json['apiVersions'] as List<dynamic>?)
+          ?.map((e) => e as String)
+          .toList() ??
+      [],
+  fileParameters: (json['fileParameters'] as List<dynamic>?)
+      ?.map(
+        (e) =>
+            IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$Sources$Item$Helm$FileParameters$Item.fromJson(
+              e as Map<String, dynamic>,
+            ),
+      )
+      .toList(),
+  ignoreMissingValueFiles: json['ignoreMissingValueFiles'] as bool?,
+  kubeVersion: json['kubeVersion'] as String?,
+  namespace: json['namespace'] as String?,
+  parameters: (json['parameters'] as List<dynamic>?)
+      ?.map(
+        (e) =>
+            IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$Sources$Item$Helm$Parameters$Item.fromJson(
+              e as Map<String, dynamic>,
+            ),
+      )
+      .toList(),
+  passCredentials: json['passCredentials'] as bool?,
+  releaseName: json['releaseName'] as String?,
+  skipCrds: json['skipCrds'] as bool?,
+  skipSchemaValidation: json['skipSchemaValidation'] as bool?,
+  skipTests: json['skipTests'] as bool?,
+  valueFiles:
+      (json['valueFiles'] as List<dynamic>?)
+          ?.map((e) => e as String)
+          .toList() ??
+      [],
+  values: json['values'] as String?,
+  valuesObject: json['valuesObject'],
+  version: json['version'] as String?,
+);
+
+Map<String, dynamic>
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$Sources$Item$HelmToJson(
+  IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$Sources$Item$Helm
+  instance,
+) => <String, dynamic>{
+  'apiVersions': instance.apiVersions,
+  'fileParameters': instance.fileParameters?.map((e) => e.toJson()).toList(),
+  'ignoreMissingValueFiles': instance.ignoreMissingValueFiles,
+  'kubeVersion': instance.kubeVersion,
+  'namespace': instance.namespace,
+  'parameters': instance.parameters?.map((e) => e.toJson()).toList(),
+  'passCredentials': instance.passCredentials,
+  'releaseName': instance.releaseName,
+  'skipCrds': instance.skipCrds,
+  'skipSchemaValidation': instance.skipSchemaValidation,
+  'skipTests': instance.skipTests,
+  'valueFiles': instance.valueFiles,
+  'values': instance.values,
+  'valuesObject': instance.valuesObject,
+  'version': instance.version,
+};
+
+IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$Sources$Item$Kustomize
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$Sources$Item$KustomizeFromJson(
+  Map<String, dynamic> json,
+) => IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$Sources$Item$Kustomize(
+  apiVersions:
+      (json['apiVersions'] as List<dynamic>?)
+          ?.map((e) => e as String)
+          .toList() ??
+      [],
+  commonAnnotations: json['commonAnnotations'] as Map<String, dynamic>?,
+  commonAnnotationsEnvsubst: json['commonAnnotationsEnvsubst'] as bool?,
+  commonLabels: json['commonLabels'] as Map<String, dynamic>?,
+  components:
+      (json['components'] as List<dynamic>?)
+          ?.map((e) => e as String)
+          .toList() ??
+      [],
+  forceCommonAnnotations: json['forceCommonAnnotations'] as bool?,
+  forceCommonLabels: json['forceCommonLabels'] as bool?,
+  ignoreMissingComponents: json['ignoreMissingComponents'] as bool?,
+  images:
+      (json['images'] as List<dynamic>?)?.map((e) => e as String).toList() ??
+      [],
+  kubeVersion: json['kubeVersion'] as String?,
+  labelIncludeTemplates: json['labelIncludeTemplates'] as bool?,
+  labelWithoutSelector: json['labelWithoutSelector'] as bool?,
+  namePrefix: json['namePrefix'] as String?,
+  nameSuffix: json['nameSuffix'] as String?,
+  namespace: json['namespace'] as String?,
+  patches: (json['patches'] as List<dynamic>?)
+      ?.map(
+        (e) =>
+            IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$Sources$Item$Kustomize$Patches$Item.fromJson(
+              e as Map<String, dynamic>,
+            ),
+      )
+      .toList(),
+  replicas: (json['replicas'] as List<dynamic>?)
+      ?.map(
+        (e) =>
+            IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$Sources$Item$Kustomize$Replicas$Item.fromJson(
+              e as Map<String, dynamic>,
+            ),
+      )
+      .toList(),
+  version: json['version'] as String?,
+);
+
+Map<String, dynamic>
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$Sources$Item$KustomizeToJson(
+  IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$Sources$Item$Kustomize
+  instance,
+) => <String, dynamic>{
+  'apiVersions': instance.apiVersions,
+  'commonAnnotations': instance.commonAnnotations,
+  'commonAnnotationsEnvsubst': instance.commonAnnotationsEnvsubst,
+  'commonLabels': instance.commonLabels,
+  'components': instance.components,
+  'forceCommonAnnotations': instance.forceCommonAnnotations,
+  'forceCommonLabels': instance.forceCommonLabels,
+  'ignoreMissingComponents': instance.ignoreMissingComponents,
+  'images': instance.images,
+  'kubeVersion': instance.kubeVersion,
+  'labelIncludeTemplates': instance.labelIncludeTemplates,
+  'labelWithoutSelector': instance.labelWithoutSelector,
+  'namePrefix': instance.namePrefix,
+  'nameSuffix': instance.nameSuffix,
+  'namespace': instance.namespace,
+  'patches': instance.patches?.map((e) => e.toJson()).toList(),
+  'replicas': instance.replicas?.map((e) => e.toJson()).toList(),
+  'version': instance.version,
+};
+
+IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$Sources$Item$Plugin
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$Sources$Item$PluginFromJson(
+  Map<String, dynamic> json,
+) => IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$Sources$Item$Plugin(
+  env: (json['env'] as List<dynamic>?)
+      ?.map(
+        (e) =>
+            IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$Sources$Item$Plugin$Env$Item.fromJson(
+              e as Map<String, dynamic>,
+            ),
+      )
+      .toList(),
+  name: json['name'] as String?,
+  parameters: (json['parameters'] as List<dynamic>?)
+      ?.map(
+        (e) =>
+            IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$Sources$Item$Plugin$Parameters$Item.fromJson(
+              e as Map<String, dynamic>,
+            ),
+      )
+      .toList(),
+);
+
+Map<String, dynamic>
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$Sources$Item$PluginToJson(
+  IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$Sources$Item$Plugin
+  instance,
+) => <String, dynamic>{
+  'env': instance.env?.map((e) => e.toJson()).toList(),
+  'name': instance.name,
+  'parameters': instance.parameters?.map((e) => e.toJson()).toList(),
+};
+
+IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$SyncPolicy$Automated
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$SyncPolicy$AutomatedFromJson(
+  Map<String, dynamic> json,
+) =>
+    IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$SyncPolicy$Automated(
+      allowEmpty: json['allowEmpty'] as bool?,
+      enabled: json['enabled'] as bool?,
+      prune: json['prune'] as bool?,
+      selfHeal: json['selfHeal'] as bool?,
+    );
+
+Map<String, dynamic>
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$SyncPolicy$AutomatedToJson(
+  IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$SyncPolicy$Automated
+  instance,
+) => <String, dynamic>{
+  'allowEmpty': instance.allowEmpty,
+  'enabled': instance.enabled,
+  'prune': instance.prune,
+  'selfHeal': instance.selfHeal,
+};
+
+IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$SyncPolicy$ManagedNamespaceMetadata
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$SyncPolicy$ManagedNamespaceMetadataFromJson(
+  Map<String, dynamic> json,
+) =>
+    IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$SyncPolicy$ManagedNamespaceMetadata(
+      annotations: json['annotations'] as Map<String, dynamic>?,
+      labels: json['labels'] as Map<String, dynamic>?,
+    );
+
+Map<String, dynamic>
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$SyncPolicy$ManagedNamespaceMetadataToJson(
+  IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$SyncPolicy$ManagedNamespaceMetadata
+  instance,
+) => <String, dynamic>{
+  'annotations': instance.annotations,
+  'labels': instance.labels,
+};
+
+IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$SyncPolicy$Retry
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$SyncPolicy$RetryFromJson(
+  Map<String, dynamic> json,
+) => IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$SyncPolicy$Retry(
+  backoff: json['backoff'] == null
+      ? null
+      : IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$SyncPolicy$Retry$Backoff.fromJson(
+          json['backoff'] as Map<String, dynamic>,
+        ),
+  limit: (json['limit'] as num?)?.toInt(),
+  refresh: json['refresh'] as bool?,
+);
+
+Map<String, dynamic>
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$SyncPolicy$RetryToJson(
+  IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$SyncPolicy$Retry
+  instance,
+) => <String, dynamic>{
+  'backoff': instance.backoff?.toJson(),
+  'limit': instance.limit,
+  'refresh': instance.refresh,
+};
+
 IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Plugin$Template$Spec$Source$Directory
 _$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Plugin$Template$Spec$Source$DirectoryFromJson(
   Map<String, dynamic> json,
 ) => IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Plugin$Template$Spec$Source$Directory(
+  disableExtensionFilter: json['disableExtensionFilter'] as bool?,
   exclude: json['exclude'] as String?,
   include: json['include'] as String?,
   jsonnet: json['jsonnet'] == null
@@ -64973,6 +69610,7 @@ _$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$P
   IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Plugin$Template$Spec$Source$Directory
   instance,
 ) => <String, dynamic>{
+  'disableExtensionFilter': instance.disableExtensionFilter,
   'exclude': instance.exclude,
   'include': instance.include,
   'jsonnet': instance.jsonnet?.toJson(),
@@ -65231,6 +69869,7 @@ IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Plu
 _$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Plugin$Template$Spec$Sources$Item$DirectoryFromJson(
   Map<String, dynamic> json,
 ) => IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Plugin$Template$Spec$Sources$Item$Directory(
+  disableExtensionFilter: json['disableExtensionFilter'] as bool?,
   exclude: json['exclude'] as String?,
   include: json['include'] as String?,
   jsonnet: json['jsonnet'] == null
@@ -65246,6 +69885,7 @@ _$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$P
   IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Plugin$Template$Spec$Sources$Item$Directory
   instance,
 ) => <String, dynamic>{
+  'disableExtensionFilter': instance.disableExtensionFilter,
   'exclude': instance.exclude,
   'include': instance.include,
   'jsonnet': instance.jsonnet?.toJson(),
@@ -65490,6 +70130,7 @@ IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Pul
 _$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$PullRequest$Template$Spec$Source$DirectoryFromJson(
   Map<String, dynamic> json,
 ) => IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$PullRequest$Template$Spec$Source$Directory(
+  disableExtensionFilter: json['disableExtensionFilter'] as bool?,
   exclude: json['exclude'] as String?,
   include: json['include'] as String?,
   jsonnet: json['jsonnet'] == null
@@ -65505,6 +70146,7 @@ _$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$P
   IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$PullRequest$Template$Spec$Source$Directory
   instance,
 ) => <String, dynamic>{
+  'disableExtensionFilter': instance.disableExtensionFilter,
   'exclude': instance.exclude,
   'include': instance.include,
   'jsonnet': instance.jsonnet?.toJson(),
@@ -65763,6 +70405,7 @@ IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Pul
 _$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$PullRequest$Template$Spec$Sources$Item$DirectoryFromJson(
   Map<String, dynamic> json,
 ) => IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$PullRequest$Template$Spec$Sources$Item$Directory(
+  disableExtensionFilter: json['disableExtensionFilter'] as bool?,
   exclude: json['exclude'] as String?,
   include: json['include'] as String?,
   jsonnet: json['jsonnet'] == null
@@ -65778,6 +70421,7 @@ _$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$P
   IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$PullRequest$Template$Spec$Sources$Item$Directory
   instance,
 ) => <String, dynamic>{
+  'disableExtensionFilter': instance.disableExtensionFilter,
   'exclude': instance.exclude,
   'include': instance.include,
   'jsonnet': instance.jsonnet?.toJson(),
@@ -66022,6 +70666,7 @@ IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Scm
 _$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$ScmProvider$Template$Spec$Source$DirectoryFromJson(
   Map<String, dynamic> json,
 ) => IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$ScmProvider$Template$Spec$Source$Directory(
+  disableExtensionFilter: json['disableExtensionFilter'] as bool?,
   exclude: json['exclude'] as String?,
   include: json['include'] as String?,
   jsonnet: json['jsonnet'] == null
@@ -66037,6 +70682,7 @@ _$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$S
   IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$ScmProvider$Template$Spec$Source$Directory
   instance,
 ) => <String, dynamic>{
+  'disableExtensionFilter': instance.disableExtensionFilter,
   'exclude': instance.exclude,
   'include': instance.include,
   'jsonnet': instance.jsonnet?.toJson(),
@@ -66295,6 +70941,7 @@ IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Scm
 _$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$ScmProvider$Template$Spec$Sources$Item$DirectoryFromJson(
   Map<String, dynamic> json,
 ) => IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$ScmProvider$Template$Spec$Sources$Item$Directory(
+  disableExtensionFilter: json['disableExtensionFilter'] as bool?,
   exclude: json['exclude'] as String?,
   include: json['include'] as String?,
   jsonnet: json['jsonnet'] == null
@@ -66310,6 +70957,7 @@ _$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$S
   IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$ScmProvider$Template$Spec$Sources$Item$Directory
   instance,
 ) => <String, dynamic>{
+  'disableExtensionFilter': instance.disableExtensionFilter,
   'exclude': instance.exclude,
   'include': instance.include,
   'jsonnet': instance.jsonnet?.toJson(),
@@ -66838,6 +71486,7 @@ IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Clus
 _$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$ClusterDecisionResource$Template$Spec$Source$DirectoryFromJson(
   Map<String, dynamic> json,
 ) => IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$ClusterDecisionResource$Template$Spec$Source$Directory(
+  disableExtensionFilter: json['disableExtensionFilter'] as bool?,
   exclude: json['exclude'] as String?,
   include: json['include'] as String?,
   jsonnet: json['jsonnet'] == null
@@ -66853,6 +71502,7 @@ _$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Cl
   IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$ClusterDecisionResource$Template$Spec$Source$Directory
   instance,
 ) => <String, dynamic>{
+  'disableExtensionFilter': instance.disableExtensionFilter,
   'exclude': instance.exclude,
   'include': instance.include,
   'jsonnet': instance.jsonnet?.toJson(),
@@ -67111,6 +71761,7 @@ IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Clus
 _$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$ClusterDecisionResource$Template$Spec$Sources$Item$DirectoryFromJson(
   Map<String, dynamic> json,
 ) => IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$ClusterDecisionResource$Template$Spec$Sources$Item$Directory(
+  disableExtensionFilter: json['disableExtensionFilter'] as bool?,
   exclude: json['exclude'] as String?,
   include: json['include'] as String?,
   jsonnet: json['jsonnet'] == null
@@ -67126,6 +71777,7 @@ _$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Cl
   IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$ClusterDecisionResource$Template$Spec$Sources$Item$Directory
   instance,
 ) => <String, dynamic>{
+  'disableExtensionFilter': instance.disableExtensionFilter,
   'exclude': instance.exclude,
   'include': instance.include,
   'jsonnet': instance.jsonnet?.toJson(),
@@ -67370,6 +72022,7 @@ IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Clus
 _$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Clusters$Template$Spec$Source$DirectoryFromJson(
   Map<String, dynamic> json,
 ) => IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Clusters$Template$Spec$Source$Directory(
+  disableExtensionFilter: json['disableExtensionFilter'] as bool?,
   exclude: json['exclude'] as String?,
   include: json['include'] as String?,
   jsonnet: json['jsonnet'] == null
@@ -67385,6 +72038,7 @@ _$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Cl
   IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Clusters$Template$Spec$Source$Directory
   instance,
 ) => <String, dynamic>{
+  'disableExtensionFilter': instance.disableExtensionFilter,
   'exclude': instance.exclude,
   'include': instance.include,
   'jsonnet': instance.jsonnet?.toJson(),
@@ -67643,6 +72297,7 @@ IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Clus
 _$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Clusters$Template$Spec$Sources$Item$DirectoryFromJson(
   Map<String, dynamic> json,
 ) => IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Clusters$Template$Spec$Sources$Item$Directory(
+  disableExtensionFilter: json['disableExtensionFilter'] as bool?,
   exclude: json['exclude'] as String?,
   include: json['include'] as String?,
   jsonnet: json['jsonnet'] == null
@@ -67658,6 +72313,7 @@ _$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Cl
   IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Clusters$Template$Spec$Sources$Item$Directory
   instance,
 ) => <String, dynamic>{
+  'disableExtensionFilter': instance.disableExtensionFilter,
   'exclude': instance.exclude,
   'include': instance.include,
   'jsonnet': instance.jsonnet?.toJson(),
@@ -67902,6 +72558,7 @@ IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Git$
 _$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Git$Template$Spec$Source$DirectoryFromJson(
   Map<String, dynamic> json,
 ) => IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Git$Template$Spec$Source$Directory(
+  disableExtensionFilter: json['disableExtensionFilter'] as bool?,
   exclude: json['exclude'] as String?,
   include: json['include'] as String?,
   jsonnet: json['jsonnet'] == null
@@ -67917,6 +72574,7 @@ _$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Gi
   IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Git$Template$Spec$Source$Directory
   instance,
 ) => <String, dynamic>{
+  'disableExtensionFilter': instance.disableExtensionFilter,
   'exclude': instance.exclude,
   'include': instance.include,
   'jsonnet': instance.jsonnet?.toJson(),
@@ -68175,6 +72833,7 @@ IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Git$
 _$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Git$Template$Spec$Sources$Item$DirectoryFromJson(
   Map<String, dynamic> json,
 ) => IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Git$Template$Spec$Sources$Item$Directory(
+  disableExtensionFilter: json['disableExtensionFilter'] as bool?,
   exclude: json['exclude'] as String?,
   include: json['include'] as String?,
   jsonnet: json['jsonnet'] == null
@@ -68190,6 +72849,7 @@ _$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Gi
   IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Git$Template$Spec$Sources$Item$Directory
   instance,
 ) => <String, dynamic>{
+  'disableExtensionFilter': instance.disableExtensionFilter,
   'exclude': instance.exclude,
   'include': instance.include,
   'jsonnet': instance.jsonnet?.toJson(),
@@ -68434,6 +73094,7 @@ IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$List
 _$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$List$Template$Spec$Source$DirectoryFromJson(
   Map<String, dynamic> json,
 ) => IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$List$Template$Spec$Source$Directory(
+  disableExtensionFilter: json['disableExtensionFilter'] as bool?,
   exclude: json['exclude'] as String?,
   include: json['include'] as String?,
   jsonnet: json['jsonnet'] == null
@@ -68449,6 +73110,7 @@ _$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Li
   IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$List$Template$Spec$Source$Directory
   instance,
 ) => <String, dynamic>{
+  'disableExtensionFilter': instance.disableExtensionFilter,
   'exclude': instance.exclude,
   'include': instance.include,
   'jsonnet': instance.jsonnet?.toJson(),
@@ -68707,6 +73369,7 @@ IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$List
 _$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$List$Template$Spec$Sources$Item$DirectoryFromJson(
   Map<String, dynamic> json,
 ) => IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$List$Template$Spec$Sources$Item$Directory(
+  disableExtensionFilter: json['disableExtensionFilter'] as bool?,
   exclude: json['exclude'] as String?,
   include: json['include'] as String?,
   jsonnet: json['jsonnet'] == null
@@ -68722,6 +73385,7 @@ _$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Li
   IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$List$Template$Spec$Sources$Item$Directory
   instance,
 ) => <String, dynamic>{
+  'disableExtensionFilter': instance.disableExtensionFilter,
   'exclude': instance.exclude,
   'include': instance.include,
   'jsonnet': instance.jsonnet?.toJson(),
@@ -68962,10 +73626,547 @@ _$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Li
   'refresh': instance.refresh,
 };
 
+IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$Source$Directory
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$Source$DirectoryFromJson(
+  Map<String, dynamic> json,
+) => IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$Source$Directory(
+  disableExtensionFilter: json['disableExtensionFilter'] as bool?,
+  exclude: json['exclude'] as String?,
+  include: json['include'] as String?,
+  jsonnet: json['jsonnet'] == null
+      ? null
+      : IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$Source$Directory$Jsonnet.fromJson(
+          json['jsonnet'] as Map<String, dynamic>,
+        ),
+  recurse: json['recurse'] as bool?,
+);
+
+Map<String, dynamic>
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$Source$DirectoryToJson(
+  IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$Source$Directory
+  instance,
+) => <String, dynamic>{
+  'disableExtensionFilter': instance.disableExtensionFilter,
+  'exclude': instance.exclude,
+  'include': instance.include,
+  'jsonnet': instance.jsonnet?.toJson(),
+  'recurse': instance.recurse,
+};
+
+IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$Source$Helm
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$Source$HelmFromJson(
+  Map<String, dynamic> json,
+) => IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$Source$Helm(
+  apiVersions:
+      (json['apiVersions'] as List<dynamic>?)
+          ?.map((e) => e as String)
+          .toList() ??
+      [],
+  fileParameters: (json['fileParameters'] as List<dynamic>?)
+      ?.map(
+        (e) =>
+            IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$Source$Helm$FileParameters$Item.fromJson(
+              e as Map<String, dynamic>,
+            ),
+      )
+      .toList(),
+  ignoreMissingValueFiles: json['ignoreMissingValueFiles'] as bool?,
+  kubeVersion: json['kubeVersion'] as String?,
+  namespace: json['namespace'] as String?,
+  parameters: (json['parameters'] as List<dynamic>?)
+      ?.map(
+        (e) =>
+            IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$Source$Helm$Parameters$Item.fromJson(
+              e as Map<String, dynamic>,
+            ),
+      )
+      .toList(),
+  passCredentials: json['passCredentials'] as bool?,
+  releaseName: json['releaseName'] as String?,
+  skipCrds: json['skipCrds'] as bool?,
+  skipSchemaValidation: json['skipSchemaValidation'] as bool?,
+  skipTests: json['skipTests'] as bool?,
+  valueFiles:
+      (json['valueFiles'] as List<dynamic>?)
+          ?.map((e) => e as String)
+          .toList() ??
+      [],
+  values: json['values'] as String?,
+  valuesObject: json['valuesObject'],
+  version: json['version'] as String?,
+);
+
+Map<String, dynamic>
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$Source$HelmToJson(
+  IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$Source$Helm
+  instance,
+) => <String, dynamic>{
+  'apiVersions': instance.apiVersions,
+  'fileParameters': instance.fileParameters?.map((e) => e.toJson()).toList(),
+  'ignoreMissingValueFiles': instance.ignoreMissingValueFiles,
+  'kubeVersion': instance.kubeVersion,
+  'namespace': instance.namespace,
+  'parameters': instance.parameters?.map((e) => e.toJson()).toList(),
+  'passCredentials': instance.passCredentials,
+  'releaseName': instance.releaseName,
+  'skipCrds': instance.skipCrds,
+  'skipSchemaValidation': instance.skipSchemaValidation,
+  'skipTests': instance.skipTests,
+  'valueFiles': instance.valueFiles,
+  'values': instance.values,
+  'valuesObject': instance.valuesObject,
+  'version': instance.version,
+};
+
+IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$Source$Kustomize
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$Source$KustomizeFromJson(
+  Map<String, dynamic> json,
+) => IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$Source$Kustomize(
+  apiVersions:
+      (json['apiVersions'] as List<dynamic>?)
+          ?.map((e) => e as String)
+          .toList() ??
+      [],
+  commonAnnotations: json['commonAnnotations'] as Map<String, dynamic>?,
+  commonAnnotationsEnvsubst: json['commonAnnotationsEnvsubst'] as bool?,
+  commonLabels: json['commonLabels'] as Map<String, dynamic>?,
+  components:
+      (json['components'] as List<dynamic>?)
+          ?.map((e) => e as String)
+          .toList() ??
+      [],
+  forceCommonAnnotations: json['forceCommonAnnotations'] as bool?,
+  forceCommonLabels: json['forceCommonLabels'] as bool?,
+  ignoreMissingComponents: json['ignoreMissingComponents'] as bool?,
+  images:
+      (json['images'] as List<dynamic>?)?.map((e) => e as String).toList() ??
+      [],
+  kubeVersion: json['kubeVersion'] as String?,
+  labelIncludeTemplates: json['labelIncludeTemplates'] as bool?,
+  labelWithoutSelector: json['labelWithoutSelector'] as bool?,
+  namePrefix: json['namePrefix'] as String?,
+  nameSuffix: json['nameSuffix'] as String?,
+  namespace: json['namespace'] as String?,
+  patches: (json['patches'] as List<dynamic>?)
+      ?.map(
+        (e) =>
+            IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$Source$Kustomize$Patches$Item.fromJson(
+              e as Map<String, dynamic>,
+            ),
+      )
+      .toList(),
+  replicas: (json['replicas'] as List<dynamic>?)
+      ?.map(
+        (e) =>
+            IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$Source$Kustomize$Replicas$Item.fromJson(
+              e as Map<String, dynamic>,
+            ),
+      )
+      .toList(),
+  version: json['version'] as String?,
+);
+
+Map<String, dynamic>
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$Source$KustomizeToJson(
+  IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$Source$Kustomize
+  instance,
+) => <String, dynamic>{
+  'apiVersions': instance.apiVersions,
+  'commonAnnotations': instance.commonAnnotations,
+  'commonAnnotationsEnvsubst': instance.commonAnnotationsEnvsubst,
+  'commonLabels': instance.commonLabels,
+  'components': instance.components,
+  'forceCommonAnnotations': instance.forceCommonAnnotations,
+  'forceCommonLabels': instance.forceCommonLabels,
+  'ignoreMissingComponents': instance.ignoreMissingComponents,
+  'images': instance.images,
+  'kubeVersion': instance.kubeVersion,
+  'labelIncludeTemplates': instance.labelIncludeTemplates,
+  'labelWithoutSelector': instance.labelWithoutSelector,
+  'namePrefix': instance.namePrefix,
+  'nameSuffix': instance.nameSuffix,
+  'namespace': instance.namespace,
+  'patches': instance.patches?.map((e) => e.toJson()).toList(),
+  'replicas': instance.replicas?.map((e) => e.toJson()).toList(),
+  'version': instance.version,
+};
+
+IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$Source$Plugin
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$Source$PluginFromJson(
+  Map<String, dynamic> json,
+) => IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$Source$Plugin(
+  env: (json['env'] as List<dynamic>?)
+      ?.map(
+        (e) =>
+            IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$Source$Plugin$Env$Item.fromJson(
+              e as Map<String, dynamic>,
+            ),
+      )
+      .toList(),
+  name: json['name'] as String?,
+  parameters: (json['parameters'] as List<dynamic>?)
+      ?.map(
+        (e) =>
+            IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$Source$Plugin$Parameters$Item.fromJson(
+              e as Map<String, dynamic>,
+            ),
+      )
+      .toList(),
+);
+
+Map<String, dynamic>
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$Source$PluginToJson(
+  IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$Source$Plugin
+  instance,
+) => <String, dynamic>{
+  'env': instance.env?.map((e) => e.toJson()).toList(),
+  'name': instance.name,
+  'parameters': instance.parameters?.map((e) => e.toJson()).toList(),
+};
+
+IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$SourceHydrator$DrySource
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$SourceHydrator$DrySourceFromJson(
+  Map<String, dynamic> json,
+) => IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$SourceHydrator$DrySource(
+  directory: json['directory'] == null
+      ? null
+      : IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$SourceHydrator$DrySource$Directory.fromJson(
+          json['directory'] as Map<String, dynamic>,
+        ),
+  helm: json['helm'] == null
+      ? null
+      : IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$SourceHydrator$DrySource$Helm.fromJson(
+          json['helm'] as Map<String, dynamic>,
+        ),
+  kustomize: json['kustomize'] == null
+      ? null
+      : IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$SourceHydrator$DrySource$Kustomize.fromJson(
+          json['kustomize'] as Map<String, dynamic>,
+        ),
+  path: json['path'] as String,
+  plugin: json['plugin'] == null
+      ? null
+      : IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$SourceHydrator$DrySource$Plugin.fromJson(
+          json['plugin'] as Map<String, dynamic>,
+        ),
+  repoURL: json['repoURL'] as String,
+  targetRevision: json['targetRevision'] as String,
+);
+
+Map<String, dynamic>
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$SourceHydrator$DrySourceToJson(
+  IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$SourceHydrator$DrySource
+  instance,
+) => <String, dynamic>{
+  'directory': instance.directory?.toJson(),
+  'helm': instance.helm?.toJson(),
+  'kustomize': instance.kustomize?.toJson(),
+  'path': instance.path,
+  'plugin': instance.plugin?.toJson(),
+  'repoURL': instance.repoURL,
+  'targetRevision': instance.targetRevision,
+};
+
+IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$SourceHydrator$HydrateTo
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$SourceHydrator$HydrateToFromJson(
+  Map<String, dynamic> json,
+) =>
+    IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$SourceHydrator$HydrateTo(
+      targetBranch: json['targetBranch'] as String,
+    );
+
+Map<String, dynamic>
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$SourceHydrator$HydrateToToJson(
+  IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$SourceHydrator$HydrateTo
+  instance,
+) => <String, dynamic>{'targetBranch': instance.targetBranch};
+
+IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$SourceHydrator$SyncSource
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$SourceHydrator$SyncSourceFromJson(
+  Map<String, dynamic> json,
+) =>
+    IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$SourceHydrator$SyncSource(
+      path: json['path'] as String,
+      repoURL: json['repoURL'] as String?,
+      targetBranch: json['targetBranch'] as String,
+    );
+
+Map<String, dynamic>
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$SourceHydrator$SyncSourceToJson(
+  IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$SourceHydrator$SyncSource
+  instance,
+) => <String, dynamic>{
+  'path': instance.path,
+  'repoURL': instance.repoURL,
+  'targetBranch': instance.targetBranch,
+};
+
+IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$Sources$Item$Directory
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$Sources$Item$DirectoryFromJson(
+  Map<String, dynamic> json,
+) => IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$Sources$Item$Directory(
+  disableExtensionFilter: json['disableExtensionFilter'] as bool?,
+  exclude: json['exclude'] as String?,
+  include: json['include'] as String?,
+  jsonnet: json['jsonnet'] == null
+      ? null
+      : IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$Sources$Item$Directory$Jsonnet.fromJson(
+          json['jsonnet'] as Map<String, dynamic>,
+        ),
+  recurse: json['recurse'] as bool?,
+);
+
+Map<String, dynamic>
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$Sources$Item$DirectoryToJson(
+  IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$Sources$Item$Directory
+  instance,
+) => <String, dynamic>{
+  'disableExtensionFilter': instance.disableExtensionFilter,
+  'exclude': instance.exclude,
+  'include': instance.include,
+  'jsonnet': instance.jsonnet?.toJson(),
+  'recurse': instance.recurse,
+};
+
+IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$Sources$Item$Helm
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$Sources$Item$HelmFromJson(
+  Map<String, dynamic> json,
+) => IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$Sources$Item$Helm(
+  apiVersions:
+      (json['apiVersions'] as List<dynamic>?)
+          ?.map((e) => e as String)
+          .toList() ??
+      [],
+  fileParameters: (json['fileParameters'] as List<dynamic>?)
+      ?.map(
+        (e) =>
+            IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$Sources$Item$Helm$FileParameters$Item.fromJson(
+              e as Map<String, dynamic>,
+            ),
+      )
+      .toList(),
+  ignoreMissingValueFiles: json['ignoreMissingValueFiles'] as bool?,
+  kubeVersion: json['kubeVersion'] as String?,
+  namespace: json['namespace'] as String?,
+  parameters: (json['parameters'] as List<dynamic>?)
+      ?.map(
+        (e) =>
+            IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$Sources$Item$Helm$Parameters$Item.fromJson(
+              e as Map<String, dynamic>,
+            ),
+      )
+      .toList(),
+  passCredentials: json['passCredentials'] as bool?,
+  releaseName: json['releaseName'] as String?,
+  skipCrds: json['skipCrds'] as bool?,
+  skipSchemaValidation: json['skipSchemaValidation'] as bool?,
+  skipTests: json['skipTests'] as bool?,
+  valueFiles:
+      (json['valueFiles'] as List<dynamic>?)
+          ?.map((e) => e as String)
+          .toList() ??
+      [],
+  values: json['values'] as String?,
+  valuesObject: json['valuesObject'],
+  version: json['version'] as String?,
+);
+
+Map<String, dynamic>
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$Sources$Item$HelmToJson(
+  IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$Sources$Item$Helm
+  instance,
+) => <String, dynamic>{
+  'apiVersions': instance.apiVersions,
+  'fileParameters': instance.fileParameters?.map((e) => e.toJson()).toList(),
+  'ignoreMissingValueFiles': instance.ignoreMissingValueFiles,
+  'kubeVersion': instance.kubeVersion,
+  'namespace': instance.namespace,
+  'parameters': instance.parameters?.map((e) => e.toJson()).toList(),
+  'passCredentials': instance.passCredentials,
+  'releaseName': instance.releaseName,
+  'skipCrds': instance.skipCrds,
+  'skipSchemaValidation': instance.skipSchemaValidation,
+  'skipTests': instance.skipTests,
+  'valueFiles': instance.valueFiles,
+  'values': instance.values,
+  'valuesObject': instance.valuesObject,
+  'version': instance.version,
+};
+
+IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$Sources$Item$Kustomize
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$Sources$Item$KustomizeFromJson(
+  Map<String, dynamic> json,
+) => IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$Sources$Item$Kustomize(
+  apiVersions:
+      (json['apiVersions'] as List<dynamic>?)
+          ?.map((e) => e as String)
+          .toList() ??
+      [],
+  commonAnnotations: json['commonAnnotations'] as Map<String, dynamic>?,
+  commonAnnotationsEnvsubst: json['commonAnnotationsEnvsubst'] as bool?,
+  commonLabels: json['commonLabels'] as Map<String, dynamic>?,
+  components:
+      (json['components'] as List<dynamic>?)
+          ?.map((e) => e as String)
+          .toList() ??
+      [],
+  forceCommonAnnotations: json['forceCommonAnnotations'] as bool?,
+  forceCommonLabels: json['forceCommonLabels'] as bool?,
+  ignoreMissingComponents: json['ignoreMissingComponents'] as bool?,
+  images:
+      (json['images'] as List<dynamic>?)?.map((e) => e as String).toList() ??
+      [],
+  kubeVersion: json['kubeVersion'] as String?,
+  labelIncludeTemplates: json['labelIncludeTemplates'] as bool?,
+  labelWithoutSelector: json['labelWithoutSelector'] as bool?,
+  namePrefix: json['namePrefix'] as String?,
+  nameSuffix: json['nameSuffix'] as String?,
+  namespace: json['namespace'] as String?,
+  patches: (json['patches'] as List<dynamic>?)
+      ?.map(
+        (e) =>
+            IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$Sources$Item$Kustomize$Patches$Item.fromJson(
+              e as Map<String, dynamic>,
+            ),
+      )
+      .toList(),
+  replicas: (json['replicas'] as List<dynamic>?)
+      ?.map(
+        (e) =>
+            IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$Sources$Item$Kustomize$Replicas$Item.fromJson(
+              e as Map<String, dynamic>,
+            ),
+      )
+      .toList(),
+  version: json['version'] as String?,
+);
+
+Map<String, dynamic>
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$Sources$Item$KustomizeToJson(
+  IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$Sources$Item$Kustomize
+  instance,
+) => <String, dynamic>{
+  'apiVersions': instance.apiVersions,
+  'commonAnnotations': instance.commonAnnotations,
+  'commonAnnotationsEnvsubst': instance.commonAnnotationsEnvsubst,
+  'commonLabels': instance.commonLabels,
+  'components': instance.components,
+  'forceCommonAnnotations': instance.forceCommonAnnotations,
+  'forceCommonLabels': instance.forceCommonLabels,
+  'ignoreMissingComponents': instance.ignoreMissingComponents,
+  'images': instance.images,
+  'kubeVersion': instance.kubeVersion,
+  'labelIncludeTemplates': instance.labelIncludeTemplates,
+  'labelWithoutSelector': instance.labelWithoutSelector,
+  'namePrefix': instance.namePrefix,
+  'nameSuffix': instance.nameSuffix,
+  'namespace': instance.namespace,
+  'patches': instance.patches?.map((e) => e.toJson()).toList(),
+  'replicas': instance.replicas?.map((e) => e.toJson()).toList(),
+  'version': instance.version,
+};
+
+IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$Sources$Item$Plugin
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$Sources$Item$PluginFromJson(
+  Map<String, dynamic> json,
+) => IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$Sources$Item$Plugin(
+  env: (json['env'] as List<dynamic>?)
+      ?.map(
+        (e) =>
+            IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$Sources$Item$Plugin$Env$Item.fromJson(
+              e as Map<String, dynamic>,
+            ),
+      )
+      .toList(),
+  name: json['name'] as String?,
+  parameters: (json['parameters'] as List<dynamic>?)
+      ?.map(
+        (e) =>
+            IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$Sources$Item$Plugin$Parameters$Item.fromJson(
+              e as Map<String, dynamic>,
+            ),
+      )
+      .toList(),
+);
+
+Map<String, dynamic>
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$Sources$Item$PluginToJson(
+  IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$Sources$Item$Plugin
+  instance,
+) => <String, dynamic>{
+  'env': instance.env?.map((e) => e.toJson()).toList(),
+  'name': instance.name,
+  'parameters': instance.parameters?.map((e) => e.toJson()).toList(),
+};
+
+IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$SyncPolicy$Automated
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$SyncPolicy$AutomatedFromJson(
+  Map<String, dynamic> json,
+) =>
+    IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$SyncPolicy$Automated(
+      allowEmpty: json['allowEmpty'] as bool?,
+      enabled: json['enabled'] as bool?,
+      prune: json['prune'] as bool?,
+      selfHeal: json['selfHeal'] as bool?,
+    );
+
+Map<String, dynamic>
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$SyncPolicy$AutomatedToJson(
+  IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$SyncPolicy$Automated
+  instance,
+) => <String, dynamic>{
+  'allowEmpty': instance.allowEmpty,
+  'enabled': instance.enabled,
+  'prune': instance.prune,
+  'selfHeal': instance.selfHeal,
+};
+
+IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$SyncPolicy$ManagedNamespaceMetadata
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$SyncPolicy$ManagedNamespaceMetadataFromJson(
+  Map<String, dynamic> json,
+) =>
+    IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$SyncPolicy$ManagedNamespaceMetadata(
+      annotations: json['annotations'] as Map<String, dynamic>?,
+      labels: json['labels'] as Map<String, dynamic>?,
+    );
+
+Map<String, dynamic>
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$SyncPolicy$ManagedNamespaceMetadataToJson(
+  IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$SyncPolicy$ManagedNamespaceMetadata
+  instance,
+) => <String, dynamic>{
+  'annotations': instance.annotations,
+  'labels': instance.labels,
+};
+
+IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$SyncPolicy$Retry
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$SyncPolicy$RetryFromJson(
+  Map<String, dynamic> json,
+) => IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$SyncPolicy$Retry(
+  backoff: json['backoff'] == null
+      ? null
+      : IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$SyncPolicy$Retry$Backoff.fromJson(
+          json['backoff'] as Map<String, dynamic>,
+        ),
+  limit: (json['limit'] as num?)?.toInt(),
+  refresh: json['refresh'] as bool?,
+);
+
+Map<String, dynamic>
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$SyncPolicy$RetryToJson(
+  IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$SyncPolicy$Retry
+  instance,
+) => <String, dynamic>{
+  'backoff': instance.backoff?.toJson(),
+  'limit': instance.limit,
+  'refresh': instance.refresh,
+};
+
 IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Plugin$Template$Spec$Source$Directory
 _$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Plugin$Template$Spec$Source$DirectoryFromJson(
   Map<String, dynamic> json,
 ) => IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Plugin$Template$Spec$Source$Directory(
+  disableExtensionFilter: json['disableExtensionFilter'] as bool?,
   exclude: json['exclude'] as String?,
   include: json['include'] as String?,
   jsonnet: json['jsonnet'] == null
@@ -68981,6 +74182,7 @@ _$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Pl
   IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Plugin$Template$Spec$Source$Directory
   instance,
 ) => <String, dynamic>{
+  'disableExtensionFilter': instance.disableExtensionFilter,
   'exclude': instance.exclude,
   'include': instance.include,
   'jsonnet': instance.jsonnet?.toJson(),
@@ -69239,6 +74441,7 @@ IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Plug
 _$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Plugin$Template$Spec$Sources$Item$DirectoryFromJson(
   Map<String, dynamic> json,
 ) => IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Plugin$Template$Spec$Sources$Item$Directory(
+  disableExtensionFilter: json['disableExtensionFilter'] as bool?,
   exclude: json['exclude'] as String?,
   include: json['include'] as String?,
   jsonnet: json['jsonnet'] == null
@@ -69254,6 +74457,7 @@ _$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Pl
   IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Plugin$Template$Spec$Sources$Item$Directory
   instance,
 ) => <String, dynamic>{
+  'disableExtensionFilter': instance.disableExtensionFilter,
   'exclude': instance.exclude,
   'include': instance.include,
   'jsonnet': instance.jsonnet?.toJson(),
@@ -69498,6 +74702,7 @@ IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Pull
 _$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$PullRequest$Template$Spec$Source$DirectoryFromJson(
   Map<String, dynamic> json,
 ) => IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$PullRequest$Template$Spec$Source$Directory(
+  disableExtensionFilter: json['disableExtensionFilter'] as bool?,
   exclude: json['exclude'] as String?,
   include: json['include'] as String?,
   jsonnet: json['jsonnet'] == null
@@ -69513,6 +74718,7 @@ _$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Pu
   IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$PullRequest$Template$Spec$Source$Directory
   instance,
 ) => <String, dynamic>{
+  'disableExtensionFilter': instance.disableExtensionFilter,
   'exclude': instance.exclude,
   'include': instance.include,
   'jsonnet': instance.jsonnet?.toJson(),
@@ -69771,6 +74977,7 @@ IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Pull
 _$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$PullRequest$Template$Spec$Sources$Item$DirectoryFromJson(
   Map<String, dynamic> json,
 ) => IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$PullRequest$Template$Spec$Sources$Item$Directory(
+  disableExtensionFilter: json['disableExtensionFilter'] as bool?,
   exclude: json['exclude'] as String?,
   include: json['include'] as String?,
   jsonnet: json['jsonnet'] == null
@@ -69786,6 +74993,7 @@ _$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Pu
   IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$PullRequest$Template$Spec$Sources$Item$Directory
   instance,
 ) => <String, dynamic>{
+  'disableExtensionFilter': instance.disableExtensionFilter,
   'exclude': instance.exclude,
   'include': instance.include,
   'jsonnet': instance.jsonnet?.toJson(),
@@ -70030,6 +75238,7 @@ IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$ScmP
 _$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$ScmProvider$Template$Spec$Source$DirectoryFromJson(
   Map<String, dynamic> json,
 ) => IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$ScmProvider$Template$Spec$Source$Directory(
+  disableExtensionFilter: json['disableExtensionFilter'] as bool?,
   exclude: json['exclude'] as String?,
   include: json['include'] as String?,
   jsonnet: json['jsonnet'] == null
@@ -70045,6 +75254,7 @@ _$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Sc
   IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$ScmProvider$Template$Spec$Source$Directory
   instance,
 ) => <String, dynamic>{
+  'disableExtensionFilter': instance.disableExtensionFilter,
   'exclude': instance.exclude,
   'include': instance.include,
   'jsonnet': instance.jsonnet?.toJson(),
@@ -70303,6 +75513,7 @@ IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$ScmP
 _$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$ScmProvider$Template$Spec$Sources$Item$DirectoryFromJson(
   Map<String, dynamic> json,
 ) => IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$ScmProvider$Template$Spec$Sources$Item$Directory(
+  disableExtensionFilter: json['disableExtensionFilter'] as bool?,
   exclude: json['exclude'] as String?,
   include: json['include'] as String?,
   jsonnet: json['jsonnet'] == null
@@ -70318,6 +75529,7 @@ _$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Sc
   IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$ScmProvider$Template$Spec$Sources$Item$Directory
   instance,
 ) => <String, dynamic>{
+  'disableExtensionFilter': instance.disableExtensionFilter,
   'exclude': instance.exclude,
   'include': instance.include,
   'jsonnet': instance.jsonnet?.toJson(),
@@ -70831,6 +76043,290 @@ _$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Template$Spec$Sour
 Map<String, dynamic>
 _$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Template$Spec$Sources$Item$Kustomize$Patches$Item$TargetToJson(
   IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Template$Spec$Sources$Item$Kustomize$Patches$Item$Target
+  instance,
+) => <String, dynamic>{
+  'annotationSelector': instance.annotationSelector,
+  'group': instance.group,
+  'kind': instance.kind,
+  'labelSelector': instance.labelSelector,
+  'name': instance.name,
+  'namespace': instance.namespace,
+  'version': instance.version,
+};
+
+IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$Source$Directory$Jsonnet$ExtVars$Item
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$Source$Directory$Jsonnet$ExtVars$ItemFromJson(
+  Map<String, dynamic> json,
+) =>
+    IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$Source$Directory$Jsonnet$ExtVars$Item(
+      code: json['code'] as bool?,
+      name: json['name'] as String,
+      value: json['value'] as String,
+    );
+
+Map<String, dynamic>
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$Source$Directory$Jsonnet$ExtVars$ItemToJson(
+  IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$Source$Directory$Jsonnet$ExtVars$Item
+  instance,
+) => <String, dynamic>{
+  'code': instance.code,
+  'name': instance.name,
+  'value': instance.value,
+};
+
+IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$Source$Directory$Jsonnet$Tlas$Item
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$Source$Directory$Jsonnet$Tlas$ItemFromJson(
+  Map<String, dynamic> json,
+) =>
+    IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$Source$Directory$Jsonnet$Tlas$Item(
+      code: json['code'] as bool?,
+      name: json['name'] as String,
+      value: json['value'] as String,
+    );
+
+Map<String, dynamic>
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$Source$Directory$Jsonnet$Tlas$ItemToJson(
+  IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$Source$Directory$Jsonnet$Tlas$Item
+  instance,
+) => <String, dynamic>{
+  'code': instance.code,
+  'name': instance.name,
+  'value': instance.value,
+};
+
+IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$Source$Kustomize$Patches$Item$Target
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$Source$Kustomize$Patches$Item$TargetFromJson(
+  Map<String, dynamic> json,
+) =>
+    IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$Source$Kustomize$Patches$Item$Target(
+      annotationSelector: json['annotationSelector'] as String?,
+      group: json['group'] as String?,
+      kind: json['kind'] as String?,
+      labelSelector: json['labelSelector'] as String?,
+      name: json['name'] as String?,
+      namespace: json['namespace'] as String?,
+      version: json['version'] as String?,
+    );
+
+Map<String, dynamic>
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$Source$Kustomize$Patches$Item$TargetToJson(
+  IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$Source$Kustomize$Patches$Item$Target
+  instance,
+) => <String, dynamic>{
+  'annotationSelector': instance.annotationSelector,
+  'group': instance.group,
+  'kind': instance.kind,
+  'labelSelector': instance.labelSelector,
+  'name': instance.name,
+  'namespace': instance.namespace,
+  'version': instance.version,
+};
+
+IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$SourceHydrator$DrySource$Directory$Jsonnet
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$SourceHydrator$DrySource$Directory$JsonnetFromJson(
+  Map<String, dynamic> json,
+) => IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$SourceHydrator$DrySource$Directory$Jsonnet(
+  extVars: (json['extVars'] as List<dynamic>?)
+      ?.map(
+        (e) =>
+            IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$SourceHydrator$DrySource$Directory$Jsonnet$ExtVars$Item.fromJson(
+              e as Map<String, dynamic>,
+            ),
+      )
+      .toList(),
+  libs:
+      (json['libs'] as List<dynamic>?)?.map((e) => e as String).toList() ?? [],
+  tlas: (json['tlas'] as List<dynamic>?)
+      ?.map(
+        (e) =>
+            IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$SourceHydrator$DrySource$Directory$Jsonnet$Tlas$Item.fromJson(
+              e as Map<String, dynamic>,
+            ),
+      )
+      .toList(),
+);
+
+Map<String, dynamic>
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$SourceHydrator$DrySource$Directory$JsonnetToJson(
+  IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$SourceHydrator$DrySource$Directory$Jsonnet
+  instance,
+) => <String, dynamic>{
+  'extVars': instance.extVars?.map((e) => e.toJson()).toList(),
+  'libs': instance.libs,
+  'tlas': instance.tlas?.map((e) => e.toJson()).toList(),
+};
+
+IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$SourceHydrator$DrySource$Helm$FileParameters$Item
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$SourceHydrator$DrySource$Helm$FileParameters$ItemFromJson(
+  Map<String, dynamic> json,
+) =>
+    IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$SourceHydrator$DrySource$Helm$FileParameters$Item(
+      name: json['name'] as String?,
+      path: json['path'] as String?,
+    );
+
+Map<String, dynamic>
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$SourceHydrator$DrySource$Helm$FileParameters$ItemToJson(
+  IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$SourceHydrator$DrySource$Helm$FileParameters$Item
+  instance,
+) => <String, dynamic>{'name': instance.name, 'path': instance.path};
+
+IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$SourceHydrator$DrySource$Helm$Parameters$Item
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$SourceHydrator$DrySource$Helm$Parameters$ItemFromJson(
+  Map<String, dynamic> json,
+) =>
+    IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$SourceHydrator$DrySource$Helm$Parameters$Item(
+      forceString: json['forceString'] as bool?,
+      name: json['name'] as String?,
+      value: json['value'] as String?,
+    );
+
+Map<String, dynamic>
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$SourceHydrator$DrySource$Helm$Parameters$ItemToJson(
+  IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$SourceHydrator$DrySource$Helm$Parameters$Item
+  instance,
+) => <String, dynamic>{
+  'forceString': instance.forceString,
+  'name': instance.name,
+  'value': instance.value,
+};
+
+IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$SourceHydrator$DrySource$Kustomize$Patches$Item
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$SourceHydrator$DrySource$Kustomize$Patches$ItemFromJson(
+  Map<String, dynamic> json,
+) => IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$SourceHydrator$DrySource$Kustomize$Patches$Item(
+  options: json['options'] as Map<String, dynamic>?,
+  patch: json['patch'] as String?,
+  path: json['path'] as String?,
+  target: json['target'] == null
+      ? null
+      : IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$SourceHydrator$DrySource$Kustomize$Patches$Item$Target.fromJson(
+          json['target'] as Map<String, dynamic>,
+        ),
+);
+
+Map<String, dynamic>
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$SourceHydrator$DrySource$Kustomize$Patches$ItemToJson(
+  IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$SourceHydrator$DrySource$Kustomize$Patches$Item
+  instance,
+) => <String, dynamic>{
+  'options': instance.options,
+  'patch': instance.patch,
+  'path': instance.path,
+  'target': instance.target?.toJson(),
+};
+
+IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$SourceHydrator$DrySource$Kustomize$Replicas$Item
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$SourceHydrator$DrySource$Kustomize$Replicas$ItemFromJson(
+  Map<String, dynamic> json,
+) =>
+    IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$SourceHydrator$DrySource$Kustomize$Replicas$Item(
+      count: json['count'],
+      name: json['name'] as String,
+    );
+
+Map<String, dynamic>
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$SourceHydrator$DrySource$Kustomize$Replicas$ItemToJson(
+  IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$SourceHydrator$DrySource$Kustomize$Replicas$Item
+  instance,
+) => <String, dynamic>{'count': instance.count, 'name': instance.name};
+
+IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$SourceHydrator$DrySource$Plugin$Env$Item
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$SourceHydrator$DrySource$Plugin$Env$ItemFromJson(
+  Map<String, dynamic> json,
+) =>
+    IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$SourceHydrator$DrySource$Plugin$Env$Item(
+      name: json['name'] as String,
+      value: json['value'] as String,
+    );
+
+Map<String, dynamic>
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$SourceHydrator$DrySource$Plugin$Env$ItemToJson(
+  IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$SourceHydrator$DrySource$Plugin$Env$Item
+  instance,
+) => <String, dynamic>{'name': instance.name, 'value': instance.value};
+
+IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$SourceHydrator$DrySource$Plugin$Parameters$Item
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$SourceHydrator$DrySource$Plugin$Parameters$ItemFromJson(
+  Map<String, dynamic> json,
+) =>
+    IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$SourceHydrator$DrySource$Plugin$Parameters$Item(
+      array:
+          (json['array'] as List<dynamic>?)?.map((e) => e as Object).toList() ??
+          [],
+      map: json['map'] as Map<String, dynamic>?,
+      name: json['name'] as String?,
+      $string: json['string'] as String?,
+    );
+
+Map<String, dynamic>
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$SourceHydrator$DrySource$Plugin$Parameters$ItemToJson(
+  IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$SourceHydrator$DrySource$Plugin$Parameters$Item
+  instance,
+) => <String, dynamic>{
+  'array': instance.array,
+  'map': instance.map,
+  'name': instance.name,
+  'string': instance.$string,
+};
+
+IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$Sources$Item$Directory$Jsonnet$ExtVars$Item
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$Sources$Item$Directory$Jsonnet$ExtVars$ItemFromJson(
+  Map<String, dynamic> json,
+) =>
+    IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$Sources$Item$Directory$Jsonnet$ExtVars$Item(
+      code: json['code'] as bool?,
+      name: json['name'] as String,
+      value: json['value'] as String,
+    );
+
+Map<String, dynamic>
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$Sources$Item$Directory$Jsonnet$ExtVars$ItemToJson(
+  IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$Sources$Item$Directory$Jsonnet$ExtVars$Item
+  instance,
+) => <String, dynamic>{
+  'code': instance.code,
+  'name': instance.name,
+  'value': instance.value,
+};
+
+IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$Sources$Item$Directory$Jsonnet$Tlas$Item
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$Sources$Item$Directory$Jsonnet$Tlas$ItemFromJson(
+  Map<String, dynamic> json,
+) =>
+    IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$Sources$Item$Directory$Jsonnet$Tlas$Item(
+      code: json['code'] as bool?,
+      name: json['name'] as String,
+      value: json['value'] as String,
+    );
+
+Map<String, dynamic>
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$Sources$Item$Directory$Jsonnet$Tlas$ItemToJson(
+  IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$Sources$Item$Directory$Jsonnet$Tlas$Item
+  instance,
+) => <String, dynamic>{
+  'code': instance.code,
+  'name': instance.name,
+  'value': instance.value,
+};
+
+IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$Sources$Item$Kustomize$Patches$Item$Target
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$Sources$Item$Kustomize$Patches$Item$TargetFromJson(
+  Map<String, dynamic> json,
+) =>
+    IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$Sources$Item$Kustomize$Patches$Item$Target(
+      annotationSelector: json['annotationSelector'] as String?,
+      group: json['group'] as String?,
+      kind: json['kind'] as String?,
+      labelSelector: json['labelSelector'] as String?,
+      name: json['name'] as String?,
+      namespace: json['namespace'] as String?,
+      version: json['version'] as String?,
+    );
+
+Map<String, dynamic>
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$Sources$Item$Kustomize$Patches$Item$TargetToJson(
+  IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$Sources$Item$Kustomize$Patches$Item$Target
   instance,
 ) => <String, dynamic>{
   'annotationSelector': instance.annotationSelector,
@@ -73154,6 +78650,7 @@ IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Clu
 _$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$ClusterDecisionResource$Template$Spec$SourceHydrator$DrySource$DirectoryFromJson(
   Map<String, dynamic> json,
 ) => IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$ClusterDecisionResource$Template$Spec$SourceHydrator$DrySource$Directory(
+  disableExtensionFilter: json['disableExtensionFilter'] as bool?,
   exclude: json['exclude'] as String?,
   include: json['include'] as String?,
   jsonnet: json['jsonnet'] == null
@@ -73169,6 +78666,7 @@ _$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$C
   IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$ClusterDecisionResource$Template$Spec$SourceHydrator$DrySource$Directory
   instance,
 ) => <String, dynamic>{
+  'disableExtensionFilter': instance.disableExtensionFilter,
   'exclude': instance.exclude,
   'include': instance.include,
   'jsonnet': instance.jsonnet?.toJson(),
@@ -73666,6 +79164,7 @@ IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Clu
 _$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Clusters$Template$Spec$SourceHydrator$DrySource$DirectoryFromJson(
   Map<String, dynamic> json,
 ) => IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Clusters$Template$Spec$SourceHydrator$DrySource$Directory(
+  disableExtensionFilter: json['disableExtensionFilter'] as bool?,
   exclude: json['exclude'] as String?,
   include: json['include'] as String?,
   jsonnet: json['jsonnet'] == null
@@ -73681,6 +79180,7 @@ _$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$C
   IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Clusters$Template$Spec$SourceHydrator$DrySource$Directory
   instance,
 ) => <String, dynamic>{
+  'disableExtensionFilter': instance.disableExtensionFilter,
   'exclude': instance.exclude,
   'include': instance.include,
   'jsonnet': instance.jsonnet?.toJson(),
@@ -74178,6 +79678,7 @@ IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Git
 _$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Git$Template$Spec$SourceHydrator$DrySource$DirectoryFromJson(
   Map<String, dynamic> json,
 ) => IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Git$Template$Spec$SourceHydrator$DrySource$Directory(
+  disableExtensionFilter: json['disableExtensionFilter'] as bool?,
   exclude: json['exclude'] as String?,
   include: json['include'] as String?,
   jsonnet: json['jsonnet'] == null
@@ -74193,6 +79694,7 @@ _$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$G
   IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Git$Template$Spec$SourceHydrator$DrySource$Directory
   instance,
 ) => <String, dynamic>{
+  'disableExtensionFilter': instance.disableExtensionFilter,
   'exclude': instance.exclude,
   'include': instance.include,
   'jsonnet': instance.jsonnet?.toJson(),
@@ -74690,6 +80192,7 @@ IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Lis
 _$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$List$Template$Spec$SourceHydrator$DrySource$DirectoryFromJson(
   Map<String, dynamic> json,
 ) => IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$List$Template$Spec$SourceHydrator$DrySource$Directory(
+  disableExtensionFilter: json['disableExtensionFilter'] as bool?,
   exclude: json['exclude'] as String?,
   include: json['include'] as String?,
   jsonnet: json['jsonnet'] == null
@@ -74705,6 +80208,7 @@ _$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$L
   IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$List$Template$Spec$SourceHydrator$DrySource$Directory
   instance,
 ) => <String, dynamic>{
+  'disableExtensionFilter': instance.disableExtensionFilter,
   'exclude': instance.exclude,
   'include': instance.include,
   'jsonnet': instance.jsonnet?.toJson(),
@@ -75050,6 +80554,520 @@ _$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$L
   'maxDuration': instance.maxDuration,
 };
 
+IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$Source$Directory$Jsonnet
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$Source$Directory$JsonnetFromJson(
+  Map<String, dynamic> json,
+) => IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$Source$Directory$Jsonnet(
+  extVars: (json['extVars'] as List<dynamic>?)
+      ?.map(
+        (e) =>
+            IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$Source$Directory$Jsonnet$ExtVars$Item.fromJson(
+              e as Map<String, dynamic>,
+            ),
+      )
+      .toList(),
+  libs:
+      (json['libs'] as List<dynamic>?)?.map((e) => e as String).toList() ?? [],
+  tlas: (json['tlas'] as List<dynamic>?)
+      ?.map(
+        (e) =>
+            IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$Source$Directory$Jsonnet$Tlas$Item.fromJson(
+              e as Map<String, dynamic>,
+            ),
+      )
+      .toList(),
+);
+
+Map<String, dynamic>
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$Source$Directory$JsonnetToJson(
+  IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$Source$Directory$Jsonnet
+  instance,
+) => <String, dynamic>{
+  'extVars': instance.extVars?.map((e) => e.toJson()).toList(),
+  'libs': instance.libs,
+  'tlas': instance.tlas?.map((e) => e.toJson()).toList(),
+};
+
+IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$Source$Helm$FileParameters$Item
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$Source$Helm$FileParameters$ItemFromJson(
+  Map<String, dynamic> json,
+) =>
+    IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$Source$Helm$FileParameters$Item(
+      name: json['name'] as String?,
+      path: json['path'] as String?,
+    );
+
+Map<String, dynamic>
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$Source$Helm$FileParameters$ItemToJson(
+  IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$Source$Helm$FileParameters$Item
+  instance,
+) => <String, dynamic>{'name': instance.name, 'path': instance.path};
+
+IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$Source$Helm$Parameters$Item
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$Source$Helm$Parameters$ItemFromJson(
+  Map<String, dynamic> json,
+) =>
+    IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$Source$Helm$Parameters$Item(
+      forceString: json['forceString'] as bool?,
+      name: json['name'] as String?,
+      value: json['value'] as String?,
+    );
+
+Map<String, dynamic>
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$Source$Helm$Parameters$ItemToJson(
+  IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$Source$Helm$Parameters$Item
+  instance,
+) => <String, dynamic>{
+  'forceString': instance.forceString,
+  'name': instance.name,
+  'value': instance.value,
+};
+
+IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$Source$Kustomize$Patches$Item
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$Source$Kustomize$Patches$ItemFromJson(
+  Map<String, dynamic> json,
+) => IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$Source$Kustomize$Patches$Item(
+  options: json['options'] as Map<String, dynamic>?,
+  patch: json['patch'] as String?,
+  path: json['path'] as String?,
+  target: json['target'] == null
+      ? null
+      : IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$Source$Kustomize$Patches$Item$Target.fromJson(
+          json['target'] as Map<String, dynamic>,
+        ),
+);
+
+Map<String, dynamic>
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$Source$Kustomize$Patches$ItemToJson(
+  IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$Source$Kustomize$Patches$Item
+  instance,
+) => <String, dynamic>{
+  'options': instance.options,
+  'patch': instance.patch,
+  'path': instance.path,
+  'target': instance.target?.toJson(),
+};
+
+IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$Source$Kustomize$Replicas$Item
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$Source$Kustomize$Replicas$ItemFromJson(
+  Map<String, dynamic> json,
+) =>
+    IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$Source$Kustomize$Replicas$Item(
+      count: json['count'],
+      name: json['name'] as String,
+    );
+
+Map<String, dynamic>
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$Source$Kustomize$Replicas$ItemToJson(
+  IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$Source$Kustomize$Replicas$Item
+  instance,
+) => <String, dynamic>{'count': instance.count, 'name': instance.name};
+
+IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$Source$Plugin$Env$Item
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$Source$Plugin$Env$ItemFromJson(
+  Map<String, dynamic> json,
+) =>
+    IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$Source$Plugin$Env$Item(
+      name: json['name'] as String,
+      value: json['value'] as String,
+    );
+
+Map<String, dynamic>
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$Source$Plugin$Env$ItemToJson(
+  IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$Source$Plugin$Env$Item
+  instance,
+) => <String, dynamic>{'name': instance.name, 'value': instance.value};
+
+IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$Source$Plugin$Parameters$Item
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$Source$Plugin$Parameters$ItemFromJson(
+  Map<String, dynamic> json,
+) =>
+    IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$Source$Plugin$Parameters$Item(
+      array:
+          (json['array'] as List<dynamic>?)?.map((e) => e as Object).toList() ??
+          [],
+      map: json['map'] as Map<String, dynamic>?,
+      name: json['name'] as String?,
+      $string: json['string'] as String?,
+    );
+
+Map<String, dynamic>
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$Source$Plugin$Parameters$ItemToJson(
+  IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$Source$Plugin$Parameters$Item
+  instance,
+) => <String, dynamic>{
+  'array': instance.array,
+  'map': instance.map,
+  'name': instance.name,
+  'string': instance.$string,
+};
+
+IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$SourceHydrator$DrySource$Directory
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$SourceHydrator$DrySource$DirectoryFromJson(
+  Map<String, dynamic> json,
+) => IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$SourceHydrator$DrySource$Directory(
+  disableExtensionFilter: json['disableExtensionFilter'] as bool?,
+  exclude: json['exclude'] as String?,
+  include: json['include'] as String?,
+  jsonnet: json['jsonnet'] == null
+      ? null
+      : IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$SourceHydrator$DrySource$Directory$Jsonnet.fromJson(
+          json['jsonnet'] as Map<String, dynamic>,
+        ),
+  recurse: json['recurse'] as bool?,
+);
+
+Map<String, dynamic>
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$SourceHydrator$DrySource$DirectoryToJson(
+  IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$SourceHydrator$DrySource$Directory
+  instance,
+) => <String, dynamic>{
+  'disableExtensionFilter': instance.disableExtensionFilter,
+  'exclude': instance.exclude,
+  'include': instance.include,
+  'jsonnet': instance.jsonnet?.toJson(),
+  'recurse': instance.recurse,
+};
+
+IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$SourceHydrator$DrySource$Helm
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$SourceHydrator$DrySource$HelmFromJson(
+  Map<String, dynamic> json,
+) => IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$SourceHydrator$DrySource$Helm(
+  apiVersions:
+      (json['apiVersions'] as List<dynamic>?)
+          ?.map((e) => e as String)
+          .toList() ??
+      [],
+  fileParameters: (json['fileParameters'] as List<dynamic>?)
+      ?.map(
+        (e) =>
+            IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$SourceHydrator$DrySource$Helm$FileParameters$Item.fromJson(
+              e as Map<String, dynamic>,
+            ),
+      )
+      .toList(),
+  ignoreMissingValueFiles: json['ignoreMissingValueFiles'] as bool?,
+  kubeVersion: json['kubeVersion'] as String?,
+  namespace: json['namespace'] as String?,
+  parameters: (json['parameters'] as List<dynamic>?)
+      ?.map(
+        (e) =>
+            IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$SourceHydrator$DrySource$Helm$Parameters$Item.fromJson(
+              e as Map<String, dynamic>,
+            ),
+      )
+      .toList(),
+  passCredentials: json['passCredentials'] as bool?,
+  releaseName: json['releaseName'] as String?,
+  skipCrds: json['skipCrds'] as bool?,
+  skipSchemaValidation: json['skipSchemaValidation'] as bool?,
+  skipTests: json['skipTests'] as bool?,
+  valueFiles:
+      (json['valueFiles'] as List<dynamic>?)
+          ?.map((e) => e as String)
+          .toList() ??
+      [],
+  values: json['values'] as String?,
+  valuesObject: json['valuesObject'],
+  version: json['version'] as String?,
+);
+
+Map<String, dynamic>
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$SourceHydrator$DrySource$HelmToJson(
+  IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$SourceHydrator$DrySource$Helm
+  instance,
+) => <String, dynamic>{
+  'apiVersions': instance.apiVersions,
+  'fileParameters': instance.fileParameters?.map((e) => e.toJson()).toList(),
+  'ignoreMissingValueFiles': instance.ignoreMissingValueFiles,
+  'kubeVersion': instance.kubeVersion,
+  'namespace': instance.namespace,
+  'parameters': instance.parameters?.map((e) => e.toJson()).toList(),
+  'passCredentials': instance.passCredentials,
+  'releaseName': instance.releaseName,
+  'skipCrds': instance.skipCrds,
+  'skipSchemaValidation': instance.skipSchemaValidation,
+  'skipTests': instance.skipTests,
+  'valueFiles': instance.valueFiles,
+  'values': instance.values,
+  'valuesObject': instance.valuesObject,
+  'version': instance.version,
+};
+
+IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$SourceHydrator$DrySource$Kustomize
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$SourceHydrator$DrySource$KustomizeFromJson(
+  Map<String, dynamic> json,
+) => IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$SourceHydrator$DrySource$Kustomize(
+  apiVersions:
+      (json['apiVersions'] as List<dynamic>?)
+          ?.map((e) => e as String)
+          .toList() ??
+      [],
+  commonAnnotations: json['commonAnnotations'] as Map<String, dynamic>?,
+  commonAnnotationsEnvsubst: json['commonAnnotationsEnvsubst'] as bool?,
+  commonLabels: json['commonLabels'] as Map<String, dynamic>?,
+  components:
+      (json['components'] as List<dynamic>?)
+          ?.map((e) => e as String)
+          .toList() ??
+      [],
+  forceCommonAnnotations: json['forceCommonAnnotations'] as bool?,
+  forceCommonLabels: json['forceCommonLabels'] as bool?,
+  ignoreMissingComponents: json['ignoreMissingComponents'] as bool?,
+  images:
+      (json['images'] as List<dynamic>?)?.map((e) => e as String).toList() ??
+      [],
+  kubeVersion: json['kubeVersion'] as String?,
+  labelIncludeTemplates: json['labelIncludeTemplates'] as bool?,
+  labelWithoutSelector: json['labelWithoutSelector'] as bool?,
+  namePrefix: json['namePrefix'] as String?,
+  nameSuffix: json['nameSuffix'] as String?,
+  namespace: json['namespace'] as String?,
+  patches: (json['patches'] as List<dynamic>?)
+      ?.map(
+        (e) =>
+            IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$SourceHydrator$DrySource$Kustomize$Patches$Item.fromJson(
+              e as Map<String, dynamic>,
+            ),
+      )
+      .toList(),
+  replicas: (json['replicas'] as List<dynamic>?)
+      ?.map(
+        (e) =>
+            IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$SourceHydrator$DrySource$Kustomize$Replicas$Item.fromJson(
+              e as Map<String, dynamic>,
+            ),
+      )
+      .toList(),
+  version: json['version'] as String?,
+);
+
+Map<String, dynamic>
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$SourceHydrator$DrySource$KustomizeToJson(
+  IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$SourceHydrator$DrySource$Kustomize
+  instance,
+) => <String, dynamic>{
+  'apiVersions': instance.apiVersions,
+  'commonAnnotations': instance.commonAnnotations,
+  'commonAnnotationsEnvsubst': instance.commonAnnotationsEnvsubst,
+  'commonLabels': instance.commonLabels,
+  'components': instance.components,
+  'forceCommonAnnotations': instance.forceCommonAnnotations,
+  'forceCommonLabels': instance.forceCommonLabels,
+  'ignoreMissingComponents': instance.ignoreMissingComponents,
+  'images': instance.images,
+  'kubeVersion': instance.kubeVersion,
+  'labelIncludeTemplates': instance.labelIncludeTemplates,
+  'labelWithoutSelector': instance.labelWithoutSelector,
+  'namePrefix': instance.namePrefix,
+  'nameSuffix': instance.nameSuffix,
+  'namespace': instance.namespace,
+  'patches': instance.patches?.map((e) => e.toJson()).toList(),
+  'replicas': instance.replicas?.map((e) => e.toJson()).toList(),
+  'version': instance.version,
+};
+
+IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$SourceHydrator$DrySource$Plugin
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$SourceHydrator$DrySource$PluginFromJson(
+  Map<String, dynamic> json,
+) => IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$SourceHydrator$DrySource$Plugin(
+  env: (json['env'] as List<dynamic>?)
+      ?.map(
+        (e) =>
+            IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$SourceHydrator$DrySource$Plugin$Env$Item.fromJson(
+              e as Map<String, dynamic>,
+            ),
+      )
+      .toList(),
+  name: json['name'] as String?,
+  parameters: (json['parameters'] as List<dynamic>?)
+      ?.map(
+        (e) =>
+            IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$SourceHydrator$DrySource$Plugin$Parameters$Item.fromJson(
+              e as Map<String, dynamic>,
+            ),
+      )
+      .toList(),
+);
+
+Map<String, dynamic>
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$SourceHydrator$DrySource$PluginToJson(
+  IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$SourceHydrator$DrySource$Plugin
+  instance,
+) => <String, dynamic>{
+  'env': instance.env?.map((e) => e.toJson()).toList(),
+  'name': instance.name,
+  'parameters': instance.parameters?.map((e) => e.toJson()).toList(),
+};
+
+IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$Sources$Item$Directory$Jsonnet
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$Sources$Item$Directory$JsonnetFromJson(
+  Map<String, dynamic> json,
+) => IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$Sources$Item$Directory$Jsonnet(
+  extVars: (json['extVars'] as List<dynamic>?)
+      ?.map(
+        (e) =>
+            IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$Sources$Item$Directory$Jsonnet$ExtVars$Item.fromJson(
+              e as Map<String, dynamic>,
+            ),
+      )
+      .toList(),
+  libs:
+      (json['libs'] as List<dynamic>?)?.map((e) => e as String).toList() ?? [],
+  tlas: (json['tlas'] as List<dynamic>?)
+      ?.map(
+        (e) =>
+            IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$Sources$Item$Directory$Jsonnet$Tlas$Item.fromJson(
+              e as Map<String, dynamic>,
+            ),
+      )
+      .toList(),
+);
+
+Map<String, dynamic>
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$Sources$Item$Directory$JsonnetToJson(
+  IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$Sources$Item$Directory$Jsonnet
+  instance,
+) => <String, dynamic>{
+  'extVars': instance.extVars?.map((e) => e.toJson()).toList(),
+  'libs': instance.libs,
+  'tlas': instance.tlas?.map((e) => e.toJson()).toList(),
+};
+
+IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$Sources$Item$Helm$FileParameters$Item
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$Sources$Item$Helm$FileParameters$ItemFromJson(
+  Map<String, dynamic> json,
+) =>
+    IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$Sources$Item$Helm$FileParameters$Item(
+      name: json['name'] as String?,
+      path: json['path'] as String?,
+    );
+
+Map<String, dynamic>
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$Sources$Item$Helm$FileParameters$ItemToJson(
+  IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$Sources$Item$Helm$FileParameters$Item
+  instance,
+) => <String, dynamic>{'name': instance.name, 'path': instance.path};
+
+IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$Sources$Item$Helm$Parameters$Item
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$Sources$Item$Helm$Parameters$ItemFromJson(
+  Map<String, dynamic> json,
+) =>
+    IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$Sources$Item$Helm$Parameters$Item(
+      forceString: json['forceString'] as bool?,
+      name: json['name'] as String?,
+      value: json['value'] as String?,
+    );
+
+Map<String, dynamic>
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$Sources$Item$Helm$Parameters$ItemToJson(
+  IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$Sources$Item$Helm$Parameters$Item
+  instance,
+) => <String, dynamic>{
+  'forceString': instance.forceString,
+  'name': instance.name,
+  'value': instance.value,
+};
+
+IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$Sources$Item$Kustomize$Patches$Item
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$Sources$Item$Kustomize$Patches$ItemFromJson(
+  Map<String, dynamic> json,
+) => IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$Sources$Item$Kustomize$Patches$Item(
+  options: json['options'] as Map<String, dynamic>?,
+  patch: json['patch'] as String?,
+  path: json['path'] as String?,
+  target: json['target'] == null
+      ? null
+      : IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$Sources$Item$Kustomize$Patches$Item$Target.fromJson(
+          json['target'] as Map<String, dynamic>,
+        ),
+);
+
+Map<String, dynamic>
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$Sources$Item$Kustomize$Patches$ItemToJson(
+  IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$Sources$Item$Kustomize$Patches$Item
+  instance,
+) => <String, dynamic>{
+  'options': instance.options,
+  'patch': instance.patch,
+  'path': instance.path,
+  'target': instance.target?.toJson(),
+};
+
+IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$Sources$Item$Kustomize$Replicas$Item
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$Sources$Item$Kustomize$Replicas$ItemFromJson(
+  Map<String, dynamic> json,
+) =>
+    IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$Sources$Item$Kustomize$Replicas$Item(
+      count: json['count'],
+      name: json['name'] as String,
+    );
+
+Map<String, dynamic>
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$Sources$Item$Kustomize$Replicas$ItemToJson(
+  IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$Sources$Item$Kustomize$Replicas$Item
+  instance,
+) => <String, dynamic>{'count': instance.count, 'name': instance.name};
+
+IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$Sources$Item$Plugin$Env$Item
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$Sources$Item$Plugin$Env$ItemFromJson(
+  Map<String, dynamic> json,
+) =>
+    IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$Sources$Item$Plugin$Env$Item(
+      name: json['name'] as String,
+      value: json['value'] as String,
+    );
+
+Map<String, dynamic>
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$Sources$Item$Plugin$Env$ItemToJson(
+  IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$Sources$Item$Plugin$Env$Item
+  instance,
+) => <String, dynamic>{'name': instance.name, 'value': instance.value};
+
+IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$Sources$Item$Plugin$Parameters$Item
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$Sources$Item$Plugin$Parameters$ItemFromJson(
+  Map<String, dynamic> json,
+) =>
+    IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$Sources$Item$Plugin$Parameters$Item(
+      array:
+          (json['array'] as List<dynamic>?)?.map((e) => e as Object).toList() ??
+          [],
+      map: json['map'] as Map<String, dynamic>?,
+      name: json['name'] as String?,
+      $string: json['string'] as String?,
+    );
+
+Map<String, dynamic>
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$Sources$Item$Plugin$Parameters$ItemToJson(
+  IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$Sources$Item$Plugin$Parameters$Item
+  instance,
+) => <String, dynamic>{
+  'array': instance.array,
+  'map': instance.map,
+  'name': instance.name,
+  'string': instance.$string,
+};
+
+IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$SyncPolicy$Retry$Backoff
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$SyncPolicy$Retry$BackoffFromJson(
+  Map<String, dynamic> json,
+) =>
+    IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$SyncPolicy$Retry$Backoff(
+      duration: json['duration'] as String?,
+      factor: (json['factor'] as num?)?.toInt(),
+      maxDuration: json['maxDuration'] as String?,
+    );
+
+Map<String, dynamic>
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$SyncPolicy$Retry$BackoffToJson(
+  IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$SyncPolicy$Retry$Backoff
+  instance,
+) => <String, dynamic>{
+  'duration': instance.duration,
+  'factor': instance.factor,
+  'maxDuration': instance.maxDuration,
+};
+
 IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Plugin$Template$Spec$Source$Directory$Jsonnet
 _$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Plugin$Template$Spec$Source$Directory$JsonnetFromJson(
   Map<String, dynamic> json,
@@ -75202,6 +81220,7 @@ IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Plu
 _$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Plugin$Template$Spec$SourceHydrator$DrySource$DirectoryFromJson(
   Map<String, dynamic> json,
 ) => IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Plugin$Template$Spec$SourceHydrator$DrySource$Directory(
+  disableExtensionFilter: json['disableExtensionFilter'] as bool?,
   exclude: json['exclude'] as String?,
   include: json['include'] as String?,
   jsonnet: json['jsonnet'] == null
@@ -75217,6 +81236,7 @@ _$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$P
   IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Plugin$Template$Spec$SourceHydrator$DrySource$Directory
   instance,
 ) => <String, dynamic>{
+  'disableExtensionFilter': instance.disableExtensionFilter,
   'exclude': instance.exclude,
   'include': instance.include,
   'jsonnet': instance.jsonnet?.toJson(),
@@ -75714,6 +81734,7 @@ IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Pul
 _$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$PullRequest$Template$Spec$SourceHydrator$DrySource$DirectoryFromJson(
   Map<String, dynamic> json,
 ) => IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$PullRequest$Template$Spec$SourceHydrator$DrySource$Directory(
+  disableExtensionFilter: json['disableExtensionFilter'] as bool?,
   exclude: json['exclude'] as String?,
   include: json['include'] as String?,
   jsonnet: json['jsonnet'] == null
@@ -75729,6 +81750,7 @@ _$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$P
   IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$PullRequest$Template$Spec$SourceHydrator$DrySource$Directory
   instance,
 ) => <String, dynamic>{
+  'disableExtensionFilter': instance.disableExtensionFilter,
   'exclude': instance.exclude,
   'include': instance.include,
   'jsonnet': instance.jsonnet?.toJson(),
@@ -76226,6 +82248,7 @@ IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Scm
 _$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$ScmProvider$Template$Spec$SourceHydrator$DrySource$DirectoryFromJson(
   Map<String, dynamic> json,
 ) => IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$ScmProvider$Template$Spec$SourceHydrator$DrySource$Directory(
+  disableExtensionFilter: json['disableExtensionFilter'] as bool?,
   exclude: json['exclude'] as String?,
   include: json['include'] as String?,
   jsonnet: json['jsonnet'] == null
@@ -76241,6 +82264,7 @@ _$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$S
   IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$ScmProvider$Template$Spec$SourceHydrator$DrySource$Directory
   instance,
 ) => <String, dynamic>{
+  'disableExtensionFilter': instance.disableExtensionFilter,
   'exclude': instance.exclude,
   'include': instance.include,
   'jsonnet': instance.jsonnet?.toJson(),
@@ -76806,6 +82830,7 @@ IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Clus
 _$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$ClusterDecisionResource$Template$Spec$SourceHydrator$DrySource$DirectoryFromJson(
   Map<String, dynamic> json,
 ) => IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$ClusterDecisionResource$Template$Spec$SourceHydrator$DrySource$Directory(
+  disableExtensionFilter: json['disableExtensionFilter'] as bool?,
   exclude: json['exclude'] as String?,
   include: json['include'] as String?,
   jsonnet: json['jsonnet'] == null
@@ -76821,6 +82846,7 @@ _$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Cl
   IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$ClusterDecisionResource$Template$Spec$SourceHydrator$DrySource$Directory
   instance,
 ) => <String, dynamic>{
+  'disableExtensionFilter': instance.disableExtensionFilter,
   'exclude': instance.exclude,
   'include': instance.include,
   'jsonnet': instance.jsonnet?.toJson(),
@@ -77318,6 +83344,7 @@ IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Clus
 _$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Clusters$Template$Spec$SourceHydrator$DrySource$DirectoryFromJson(
   Map<String, dynamic> json,
 ) => IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Clusters$Template$Spec$SourceHydrator$DrySource$Directory(
+  disableExtensionFilter: json['disableExtensionFilter'] as bool?,
   exclude: json['exclude'] as String?,
   include: json['include'] as String?,
   jsonnet: json['jsonnet'] == null
@@ -77333,6 +83360,7 @@ _$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Cl
   IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Clusters$Template$Spec$SourceHydrator$DrySource$Directory
   instance,
 ) => <String, dynamic>{
+  'disableExtensionFilter': instance.disableExtensionFilter,
   'exclude': instance.exclude,
   'include': instance.include,
   'jsonnet': instance.jsonnet?.toJson(),
@@ -77830,6 +83858,7 @@ IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Git$
 _$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Git$Template$Spec$SourceHydrator$DrySource$DirectoryFromJson(
   Map<String, dynamic> json,
 ) => IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Git$Template$Spec$SourceHydrator$DrySource$Directory(
+  disableExtensionFilter: json['disableExtensionFilter'] as bool?,
   exclude: json['exclude'] as String?,
   include: json['include'] as String?,
   jsonnet: json['jsonnet'] == null
@@ -77845,6 +83874,7 @@ _$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Gi
   IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Git$Template$Spec$SourceHydrator$DrySource$Directory
   instance,
 ) => <String, dynamic>{
+  'disableExtensionFilter': instance.disableExtensionFilter,
   'exclude': instance.exclude,
   'include': instance.include,
   'jsonnet': instance.jsonnet?.toJson(),
@@ -78342,6 +84372,7 @@ IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$List
 _$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$List$Template$Spec$SourceHydrator$DrySource$DirectoryFromJson(
   Map<String, dynamic> json,
 ) => IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$List$Template$Spec$SourceHydrator$DrySource$Directory(
+  disableExtensionFilter: json['disableExtensionFilter'] as bool?,
   exclude: json['exclude'] as String?,
   include: json['include'] as String?,
   jsonnet: json['jsonnet'] == null
@@ -78357,6 +84388,7 @@ _$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Li
   IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$List$Template$Spec$SourceHydrator$DrySource$Directory
   instance,
 ) => <String, dynamic>{
+  'disableExtensionFilter': instance.disableExtensionFilter,
   'exclude': instance.exclude,
   'include': instance.include,
   'jsonnet': instance.jsonnet?.toJson(),
@@ -78702,6 +84734,520 @@ _$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Li
   'maxDuration': instance.maxDuration,
 };
 
+IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$Source$Directory$Jsonnet
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$Source$Directory$JsonnetFromJson(
+  Map<String, dynamic> json,
+) => IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$Source$Directory$Jsonnet(
+  extVars: (json['extVars'] as List<dynamic>?)
+      ?.map(
+        (e) =>
+            IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$Source$Directory$Jsonnet$ExtVars$Item.fromJson(
+              e as Map<String, dynamic>,
+            ),
+      )
+      .toList(),
+  libs:
+      (json['libs'] as List<dynamic>?)?.map((e) => e as String).toList() ?? [],
+  tlas: (json['tlas'] as List<dynamic>?)
+      ?.map(
+        (e) =>
+            IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$Source$Directory$Jsonnet$Tlas$Item.fromJson(
+              e as Map<String, dynamic>,
+            ),
+      )
+      .toList(),
+);
+
+Map<String, dynamic>
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$Source$Directory$JsonnetToJson(
+  IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$Source$Directory$Jsonnet
+  instance,
+) => <String, dynamic>{
+  'extVars': instance.extVars?.map((e) => e.toJson()).toList(),
+  'libs': instance.libs,
+  'tlas': instance.tlas?.map((e) => e.toJson()).toList(),
+};
+
+IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$Source$Helm$FileParameters$Item
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$Source$Helm$FileParameters$ItemFromJson(
+  Map<String, dynamic> json,
+) =>
+    IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$Source$Helm$FileParameters$Item(
+      name: json['name'] as String?,
+      path: json['path'] as String?,
+    );
+
+Map<String, dynamic>
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$Source$Helm$FileParameters$ItemToJson(
+  IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$Source$Helm$FileParameters$Item
+  instance,
+) => <String, dynamic>{'name': instance.name, 'path': instance.path};
+
+IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$Source$Helm$Parameters$Item
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$Source$Helm$Parameters$ItemFromJson(
+  Map<String, dynamic> json,
+) =>
+    IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$Source$Helm$Parameters$Item(
+      forceString: json['forceString'] as bool?,
+      name: json['name'] as String?,
+      value: json['value'] as String?,
+    );
+
+Map<String, dynamic>
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$Source$Helm$Parameters$ItemToJson(
+  IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$Source$Helm$Parameters$Item
+  instance,
+) => <String, dynamic>{
+  'forceString': instance.forceString,
+  'name': instance.name,
+  'value': instance.value,
+};
+
+IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$Source$Kustomize$Patches$Item
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$Source$Kustomize$Patches$ItemFromJson(
+  Map<String, dynamic> json,
+) => IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$Source$Kustomize$Patches$Item(
+  options: json['options'] as Map<String, dynamic>?,
+  patch: json['patch'] as String?,
+  path: json['path'] as String?,
+  target: json['target'] == null
+      ? null
+      : IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$Source$Kustomize$Patches$Item$Target.fromJson(
+          json['target'] as Map<String, dynamic>,
+        ),
+);
+
+Map<String, dynamic>
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$Source$Kustomize$Patches$ItemToJson(
+  IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$Source$Kustomize$Patches$Item
+  instance,
+) => <String, dynamic>{
+  'options': instance.options,
+  'patch': instance.patch,
+  'path': instance.path,
+  'target': instance.target?.toJson(),
+};
+
+IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$Source$Kustomize$Replicas$Item
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$Source$Kustomize$Replicas$ItemFromJson(
+  Map<String, dynamic> json,
+) =>
+    IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$Source$Kustomize$Replicas$Item(
+      count: json['count'],
+      name: json['name'] as String,
+    );
+
+Map<String, dynamic>
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$Source$Kustomize$Replicas$ItemToJson(
+  IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$Source$Kustomize$Replicas$Item
+  instance,
+) => <String, dynamic>{'count': instance.count, 'name': instance.name};
+
+IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$Source$Plugin$Env$Item
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$Source$Plugin$Env$ItemFromJson(
+  Map<String, dynamic> json,
+) =>
+    IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$Source$Plugin$Env$Item(
+      name: json['name'] as String,
+      value: json['value'] as String,
+    );
+
+Map<String, dynamic>
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$Source$Plugin$Env$ItemToJson(
+  IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$Source$Plugin$Env$Item
+  instance,
+) => <String, dynamic>{'name': instance.name, 'value': instance.value};
+
+IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$Source$Plugin$Parameters$Item
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$Source$Plugin$Parameters$ItemFromJson(
+  Map<String, dynamic> json,
+) =>
+    IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$Source$Plugin$Parameters$Item(
+      array:
+          (json['array'] as List<dynamic>?)?.map((e) => e as Object).toList() ??
+          [],
+      map: json['map'] as Map<String, dynamic>?,
+      name: json['name'] as String?,
+      $string: json['string'] as String?,
+    );
+
+Map<String, dynamic>
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$Source$Plugin$Parameters$ItemToJson(
+  IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$Source$Plugin$Parameters$Item
+  instance,
+) => <String, dynamic>{
+  'array': instance.array,
+  'map': instance.map,
+  'name': instance.name,
+  'string': instance.$string,
+};
+
+IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$SourceHydrator$DrySource$Directory
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$SourceHydrator$DrySource$DirectoryFromJson(
+  Map<String, dynamic> json,
+) => IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$SourceHydrator$DrySource$Directory(
+  disableExtensionFilter: json['disableExtensionFilter'] as bool?,
+  exclude: json['exclude'] as String?,
+  include: json['include'] as String?,
+  jsonnet: json['jsonnet'] == null
+      ? null
+      : IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$SourceHydrator$DrySource$Directory$Jsonnet.fromJson(
+          json['jsonnet'] as Map<String, dynamic>,
+        ),
+  recurse: json['recurse'] as bool?,
+);
+
+Map<String, dynamic>
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$SourceHydrator$DrySource$DirectoryToJson(
+  IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$SourceHydrator$DrySource$Directory
+  instance,
+) => <String, dynamic>{
+  'disableExtensionFilter': instance.disableExtensionFilter,
+  'exclude': instance.exclude,
+  'include': instance.include,
+  'jsonnet': instance.jsonnet?.toJson(),
+  'recurse': instance.recurse,
+};
+
+IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$SourceHydrator$DrySource$Helm
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$SourceHydrator$DrySource$HelmFromJson(
+  Map<String, dynamic> json,
+) => IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$SourceHydrator$DrySource$Helm(
+  apiVersions:
+      (json['apiVersions'] as List<dynamic>?)
+          ?.map((e) => e as String)
+          .toList() ??
+      [],
+  fileParameters: (json['fileParameters'] as List<dynamic>?)
+      ?.map(
+        (e) =>
+            IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$SourceHydrator$DrySource$Helm$FileParameters$Item.fromJson(
+              e as Map<String, dynamic>,
+            ),
+      )
+      .toList(),
+  ignoreMissingValueFiles: json['ignoreMissingValueFiles'] as bool?,
+  kubeVersion: json['kubeVersion'] as String?,
+  namespace: json['namespace'] as String?,
+  parameters: (json['parameters'] as List<dynamic>?)
+      ?.map(
+        (e) =>
+            IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$SourceHydrator$DrySource$Helm$Parameters$Item.fromJson(
+              e as Map<String, dynamic>,
+            ),
+      )
+      .toList(),
+  passCredentials: json['passCredentials'] as bool?,
+  releaseName: json['releaseName'] as String?,
+  skipCrds: json['skipCrds'] as bool?,
+  skipSchemaValidation: json['skipSchemaValidation'] as bool?,
+  skipTests: json['skipTests'] as bool?,
+  valueFiles:
+      (json['valueFiles'] as List<dynamic>?)
+          ?.map((e) => e as String)
+          .toList() ??
+      [],
+  values: json['values'] as String?,
+  valuesObject: json['valuesObject'],
+  version: json['version'] as String?,
+);
+
+Map<String, dynamic>
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$SourceHydrator$DrySource$HelmToJson(
+  IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$SourceHydrator$DrySource$Helm
+  instance,
+) => <String, dynamic>{
+  'apiVersions': instance.apiVersions,
+  'fileParameters': instance.fileParameters?.map((e) => e.toJson()).toList(),
+  'ignoreMissingValueFiles': instance.ignoreMissingValueFiles,
+  'kubeVersion': instance.kubeVersion,
+  'namespace': instance.namespace,
+  'parameters': instance.parameters?.map((e) => e.toJson()).toList(),
+  'passCredentials': instance.passCredentials,
+  'releaseName': instance.releaseName,
+  'skipCrds': instance.skipCrds,
+  'skipSchemaValidation': instance.skipSchemaValidation,
+  'skipTests': instance.skipTests,
+  'valueFiles': instance.valueFiles,
+  'values': instance.values,
+  'valuesObject': instance.valuesObject,
+  'version': instance.version,
+};
+
+IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$SourceHydrator$DrySource$Kustomize
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$SourceHydrator$DrySource$KustomizeFromJson(
+  Map<String, dynamic> json,
+) => IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$SourceHydrator$DrySource$Kustomize(
+  apiVersions:
+      (json['apiVersions'] as List<dynamic>?)
+          ?.map((e) => e as String)
+          .toList() ??
+      [],
+  commonAnnotations: json['commonAnnotations'] as Map<String, dynamic>?,
+  commonAnnotationsEnvsubst: json['commonAnnotationsEnvsubst'] as bool?,
+  commonLabels: json['commonLabels'] as Map<String, dynamic>?,
+  components:
+      (json['components'] as List<dynamic>?)
+          ?.map((e) => e as String)
+          .toList() ??
+      [],
+  forceCommonAnnotations: json['forceCommonAnnotations'] as bool?,
+  forceCommonLabels: json['forceCommonLabels'] as bool?,
+  ignoreMissingComponents: json['ignoreMissingComponents'] as bool?,
+  images:
+      (json['images'] as List<dynamic>?)?.map((e) => e as String).toList() ??
+      [],
+  kubeVersion: json['kubeVersion'] as String?,
+  labelIncludeTemplates: json['labelIncludeTemplates'] as bool?,
+  labelWithoutSelector: json['labelWithoutSelector'] as bool?,
+  namePrefix: json['namePrefix'] as String?,
+  nameSuffix: json['nameSuffix'] as String?,
+  namespace: json['namespace'] as String?,
+  patches: (json['patches'] as List<dynamic>?)
+      ?.map(
+        (e) =>
+            IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$SourceHydrator$DrySource$Kustomize$Patches$Item.fromJson(
+              e as Map<String, dynamic>,
+            ),
+      )
+      .toList(),
+  replicas: (json['replicas'] as List<dynamic>?)
+      ?.map(
+        (e) =>
+            IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$SourceHydrator$DrySource$Kustomize$Replicas$Item.fromJson(
+              e as Map<String, dynamic>,
+            ),
+      )
+      .toList(),
+  version: json['version'] as String?,
+);
+
+Map<String, dynamic>
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$SourceHydrator$DrySource$KustomizeToJson(
+  IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$SourceHydrator$DrySource$Kustomize
+  instance,
+) => <String, dynamic>{
+  'apiVersions': instance.apiVersions,
+  'commonAnnotations': instance.commonAnnotations,
+  'commonAnnotationsEnvsubst': instance.commonAnnotationsEnvsubst,
+  'commonLabels': instance.commonLabels,
+  'components': instance.components,
+  'forceCommonAnnotations': instance.forceCommonAnnotations,
+  'forceCommonLabels': instance.forceCommonLabels,
+  'ignoreMissingComponents': instance.ignoreMissingComponents,
+  'images': instance.images,
+  'kubeVersion': instance.kubeVersion,
+  'labelIncludeTemplates': instance.labelIncludeTemplates,
+  'labelWithoutSelector': instance.labelWithoutSelector,
+  'namePrefix': instance.namePrefix,
+  'nameSuffix': instance.nameSuffix,
+  'namespace': instance.namespace,
+  'patches': instance.patches?.map((e) => e.toJson()).toList(),
+  'replicas': instance.replicas?.map((e) => e.toJson()).toList(),
+  'version': instance.version,
+};
+
+IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$SourceHydrator$DrySource$Plugin
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$SourceHydrator$DrySource$PluginFromJson(
+  Map<String, dynamic> json,
+) => IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$SourceHydrator$DrySource$Plugin(
+  env: (json['env'] as List<dynamic>?)
+      ?.map(
+        (e) =>
+            IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$SourceHydrator$DrySource$Plugin$Env$Item.fromJson(
+              e as Map<String, dynamic>,
+            ),
+      )
+      .toList(),
+  name: json['name'] as String?,
+  parameters: (json['parameters'] as List<dynamic>?)
+      ?.map(
+        (e) =>
+            IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$SourceHydrator$DrySource$Plugin$Parameters$Item.fromJson(
+              e as Map<String, dynamic>,
+            ),
+      )
+      .toList(),
+);
+
+Map<String, dynamic>
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$SourceHydrator$DrySource$PluginToJson(
+  IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$SourceHydrator$DrySource$Plugin
+  instance,
+) => <String, dynamic>{
+  'env': instance.env?.map((e) => e.toJson()).toList(),
+  'name': instance.name,
+  'parameters': instance.parameters?.map((e) => e.toJson()).toList(),
+};
+
+IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$Sources$Item$Directory$Jsonnet
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$Sources$Item$Directory$JsonnetFromJson(
+  Map<String, dynamic> json,
+) => IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$Sources$Item$Directory$Jsonnet(
+  extVars: (json['extVars'] as List<dynamic>?)
+      ?.map(
+        (e) =>
+            IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$Sources$Item$Directory$Jsonnet$ExtVars$Item.fromJson(
+              e as Map<String, dynamic>,
+            ),
+      )
+      .toList(),
+  libs:
+      (json['libs'] as List<dynamic>?)?.map((e) => e as String).toList() ?? [],
+  tlas: (json['tlas'] as List<dynamic>?)
+      ?.map(
+        (e) =>
+            IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$Sources$Item$Directory$Jsonnet$Tlas$Item.fromJson(
+              e as Map<String, dynamic>,
+            ),
+      )
+      .toList(),
+);
+
+Map<String, dynamic>
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$Sources$Item$Directory$JsonnetToJson(
+  IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$Sources$Item$Directory$Jsonnet
+  instance,
+) => <String, dynamic>{
+  'extVars': instance.extVars?.map((e) => e.toJson()).toList(),
+  'libs': instance.libs,
+  'tlas': instance.tlas?.map((e) => e.toJson()).toList(),
+};
+
+IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$Sources$Item$Helm$FileParameters$Item
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$Sources$Item$Helm$FileParameters$ItemFromJson(
+  Map<String, dynamic> json,
+) =>
+    IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$Sources$Item$Helm$FileParameters$Item(
+      name: json['name'] as String?,
+      path: json['path'] as String?,
+    );
+
+Map<String, dynamic>
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$Sources$Item$Helm$FileParameters$ItemToJson(
+  IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$Sources$Item$Helm$FileParameters$Item
+  instance,
+) => <String, dynamic>{'name': instance.name, 'path': instance.path};
+
+IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$Sources$Item$Helm$Parameters$Item
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$Sources$Item$Helm$Parameters$ItemFromJson(
+  Map<String, dynamic> json,
+) =>
+    IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$Sources$Item$Helm$Parameters$Item(
+      forceString: json['forceString'] as bool?,
+      name: json['name'] as String?,
+      value: json['value'] as String?,
+    );
+
+Map<String, dynamic>
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$Sources$Item$Helm$Parameters$ItemToJson(
+  IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$Sources$Item$Helm$Parameters$Item
+  instance,
+) => <String, dynamic>{
+  'forceString': instance.forceString,
+  'name': instance.name,
+  'value': instance.value,
+};
+
+IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$Sources$Item$Kustomize$Patches$Item
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$Sources$Item$Kustomize$Patches$ItemFromJson(
+  Map<String, dynamic> json,
+) => IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$Sources$Item$Kustomize$Patches$Item(
+  options: json['options'] as Map<String, dynamic>?,
+  patch: json['patch'] as String?,
+  path: json['path'] as String?,
+  target: json['target'] == null
+      ? null
+      : IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$Sources$Item$Kustomize$Patches$Item$Target.fromJson(
+          json['target'] as Map<String, dynamic>,
+        ),
+);
+
+Map<String, dynamic>
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$Sources$Item$Kustomize$Patches$ItemToJson(
+  IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$Sources$Item$Kustomize$Patches$Item
+  instance,
+) => <String, dynamic>{
+  'options': instance.options,
+  'patch': instance.patch,
+  'path': instance.path,
+  'target': instance.target?.toJson(),
+};
+
+IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$Sources$Item$Kustomize$Replicas$Item
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$Sources$Item$Kustomize$Replicas$ItemFromJson(
+  Map<String, dynamic> json,
+) =>
+    IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$Sources$Item$Kustomize$Replicas$Item(
+      count: json['count'],
+      name: json['name'] as String,
+    );
+
+Map<String, dynamic>
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$Sources$Item$Kustomize$Replicas$ItemToJson(
+  IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$Sources$Item$Kustomize$Replicas$Item
+  instance,
+) => <String, dynamic>{'count': instance.count, 'name': instance.name};
+
+IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$Sources$Item$Plugin$Env$Item
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$Sources$Item$Plugin$Env$ItemFromJson(
+  Map<String, dynamic> json,
+) =>
+    IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$Sources$Item$Plugin$Env$Item(
+      name: json['name'] as String,
+      value: json['value'] as String,
+    );
+
+Map<String, dynamic>
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$Sources$Item$Plugin$Env$ItemToJson(
+  IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$Sources$Item$Plugin$Env$Item
+  instance,
+) => <String, dynamic>{'name': instance.name, 'value': instance.value};
+
+IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$Sources$Item$Plugin$Parameters$Item
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$Sources$Item$Plugin$Parameters$ItemFromJson(
+  Map<String, dynamic> json,
+) =>
+    IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$Sources$Item$Plugin$Parameters$Item(
+      array:
+          (json['array'] as List<dynamic>?)?.map((e) => e as Object).toList() ??
+          [],
+      map: json['map'] as Map<String, dynamic>?,
+      name: json['name'] as String?,
+      $string: json['string'] as String?,
+    );
+
+Map<String, dynamic>
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$Sources$Item$Plugin$Parameters$ItemToJson(
+  IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$Sources$Item$Plugin$Parameters$Item
+  instance,
+) => <String, dynamic>{
+  'array': instance.array,
+  'map': instance.map,
+  'name': instance.name,
+  'string': instance.$string,
+};
+
+IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$SyncPolicy$Retry$Backoff
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$SyncPolicy$Retry$BackoffFromJson(
+  Map<String, dynamic> json,
+) =>
+    IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$SyncPolicy$Retry$Backoff(
+      duration: json['duration'] as String?,
+      factor: (json['factor'] as num?)?.toInt(),
+      maxDuration: json['maxDuration'] as String?,
+    );
+
+Map<String, dynamic>
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$SyncPolicy$Retry$BackoffToJson(
+  IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$SyncPolicy$Retry$Backoff
+  instance,
+) => <String, dynamic>{
+  'duration': instance.duration,
+  'factor': instance.factor,
+  'maxDuration': instance.maxDuration,
+};
+
 IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Plugin$Template$Spec$Source$Directory$Jsonnet
 _$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Plugin$Template$Spec$Source$Directory$JsonnetFromJson(
   Map<String, dynamic> json,
@@ -78854,6 +85400,7 @@ IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Plug
 _$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Plugin$Template$Spec$SourceHydrator$DrySource$DirectoryFromJson(
   Map<String, dynamic> json,
 ) => IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Plugin$Template$Spec$SourceHydrator$DrySource$Directory(
+  disableExtensionFilter: json['disableExtensionFilter'] as bool?,
   exclude: json['exclude'] as String?,
   include: json['include'] as String?,
   jsonnet: json['jsonnet'] == null
@@ -78869,6 +85416,7 @@ _$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Pl
   IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Plugin$Template$Spec$SourceHydrator$DrySource$Directory
   instance,
 ) => <String, dynamic>{
+  'disableExtensionFilter': instance.disableExtensionFilter,
   'exclude': instance.exclude,
   'include': instance.include,
   'jsonnet': instance.jsonnet?.toJson(),
@@ -79366,6 +85914,7 @@ IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Pull
 _$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$PullRequest$Template$Spec$SourceHydrator$DrySource$DirectoryFromJson(
   Map<String, dynamic> json,
 ) => IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$PullRequest$Template$Spec$SourceHydrator$DrySource$Directory(
+  disableExtensionFilter: json['disableExtensionFilter'] as bool?,
   exclude: json['exclude'] as String?,
   include: json['include'] as String?,
   jsonnet: json['jsonnet'] == null
@@ -79381,6 +85930,7 @@ _$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Pu
   IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$PullRequest$Template$Spec$SourceHydrator$DrySource$Directory
   instance,
 ) => <String, dynamic>{
+  'disableExtensionFilter': instance.disableExtensionFilter,
   'exclude': instance.exclude,
   'include': instance.include,
   'jsonnet': instance.jsonnet?.toJson(),
@@ -79878,6 +86428,7 @@ IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$ScmP
 _$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$ScmProvider$Template$Spec$SourceHydrator$DrySource$DirectoryFromJson(
   Map<String, dynamic> json,
 ) => IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$ScmProvider$Template$Spec$SourceHydrator$DrySource$Directory(
+  disableExtensionFilter: json['disableExtensionFilter'] as bool?,
   exclude: json['exclude'] as String?,
   include: json['include'] as String?,
   jsonnet: json['jsonnet'] == null
@@ -79893,6 +86444,7 @@ _$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Sc
   IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$ScmProvider$Template$Spec$SourceHydrator$DrySource$Directory
   instance,
 ) => <String, dynamic>{
+  'disableExtensionFilter': instance.disableExtensionFilter,
   'exclude': instance.exclude,
   'include': instance.include,
   'jsonnet': instance.jsonnet?.toJson(),
@@ -80295,6 +86847,74 @@ _$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Template$Spec$Sour
 Map<String, dynamic>
 _$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Template$Spec$SourceHydrator$DrySource$Kustomize$Patches$Item$TargetToJson(
   IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Template$Spec$SourceHydrator$DrySource$Kustomize$Patches$Item$Target
+  instance,
+) => <String, dynamic>{
+  'annotationSelector': instance.annotationSelector,
+  'group': instance.group,
+  'kind': instance.kind,
+  'labelSelector': instance.labelSelector,
+  'name': instance.name,
+  'namespace': instance.namespace,
+  'version': instance.version,
+};
+
+IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$SourceHydrator$DrySource$Directory$Jsonnet$ExtVars$Item
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$SourceHydrator$DrySource$Directory$Jsonnet$ExtVars$ItemFromJson(
+  Map<String, dynamic> json,
+) =>
+    IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$SourceHydrator$DrySource$Directory$Jsonnet$ExtVars$Item(
+      code: json['code'] as bool?,
+      name: json['name'] as String,
+      value: json['value'] as String,
+    );
+
+Map<String, dynamic>
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$SourceHydrator$DrySource$Directory$Jsonnet$ExtVars$ItemToJson(
+  IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$SourceHydrator$DrySource$Directory$Jsonnet$ExtVars$Item
+  instance,
+) => <String, dynamic>{
+  'code': instance.code,
+  'name': instance.name,
+  'value': instance.value,
+};
+
+IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$SourceHydrator$DrySource$Directory$Jsonnet$Tlas$Item
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$SourceHydrator$DrySource$Directory$Jsonnet$Tlas$ItemFromJson(
+  Map<String, dynamic> json,
+) =>
+    IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$SourceHydrator$DrySource$Directory$Jsonnet$Tlas$Item(
+      code: json['code'] as bool?,
+      name: json['name'] as String,
+      value: json['value'] as String,
+    );
+
+Map<String, dynamic>
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$SourceHydrator$DrySource$Directory$Jsonnet$Tlas$ItemToJson(
+  IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$SourceHydrator$DrySource$Directory$Jsonnet$Tlas$Item
+  instance,
+) => <String, dynamic>{
+  'code': instance.code,
+  'name': instance.name,
+  'value': instance.value,
+};
+
+IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$SourceHydrator$DrySource$Kustomize$Patches$Item$Target
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$SourceHydrator$DrySource$Kustomize$Patches$Item$TargetFromJson(
+  Map<String, dynamic> json,
+) =>
+    IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$SourceHydrator$DrySource$Kustomize$Patches$Item$Target(
+      annotationSelector: json['annotationSelector'] as String?,
+      group: json['group'] as String?,
+      kind: json['kind'] as String?,
+      labelSelector: json['labelSelector'] as String?,
+      name: json['name'] as String?,
+      namespace: json['namespace'] as String?,
+      version: json['version'] as String?,
+    );
+
+Map<String, dynamic>
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$SourceHydrator$DrySource$Kustomize$Patches$Item$TargetToJson(
+  IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Oci$Template$Spec$SourceHydrator$DrySource$Kustomize$Patches$Item$Target
   instance,
 ) => <String, dynamic>{
   'annotationSelector': instance.annotationSelector,
@@ -82862,6 +89482,290 @@ _$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$L
   'version': instance.version,
 };
 
+IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$Source$Directory$Jsonnet$ExtVars$Item
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$Source$Directory$Jsonnet$ExtVars$ItemFromJson(
+  Map<String, dynamic> json,
+) =>
+    IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$Source$Directory$Jsonnet$ExtVars$Item(
+      code: json['code'] as bool?,
+      name: json['name'] as String,
+      value: json['value'] as String,
+    );
+
+Map<String, dynamic>
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$Source$Directory$Jsonnet$ExtVars$ItemToJson(
+  IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$Source$Directory$Jsonnet$ExtVars$Item
+  instance,
+) => <String, dynamic>{
+  'code': instance.code,
+  'name': instance.name,
+  'value': instance.value,
+};
+
+IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$Source$Directory$Jsonnet$Tlas$Item
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$Source$Directory$Jsonnet$Tlas$ItemFromJson(
+  Map<String, dynamic> json,
+) =>
+    IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$Source$Directory$Jsonnet$Tlas$Item(
+      code: json['code'] as bool?,
+      name: json['name'] as String,
+      value: json['value'] as String,
+    );
+
+Map<String, dynamic>
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$Source$Directory$Jsonnet$Tlas$ItemToJson(
+  IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$Source$Directory$Jsonnet$Tlas$Item
+  instance,
+) => <String, dynamic>{
+  'code': instance.code,
+  'name': instance.name,
+  'value': instance.value,
+};
+
+IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$Source$Kustomize$Patches$Item$Target
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$Source$Kustomize$Patches$Item$TargetFromJson(
+  Map<String, dynamic> json,
+) =>
+    IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$Source$Kustomize$Patches$Item$Target(
+      annotationSelector: json['annotationSelector'] as String?,
+      group: json['group'] as String?,
+      kind: json['kind'] as String?,
+      labelSelector: json['labelSelector'] as String?,
+      name: json['name'] as String?,
+      namespace: json['namespace'] as String?,
+      version: json['version'] as String?,
+    );
+
+Map<String, dynamic>
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$Source$Kustomize$Patches$Item$TargetToJson(
+  IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$Source$Kustomize$Patches$Item$Target
+  instance,
+) => <String, dynamic>{
+  'annotationSelector': instance.annotationSelector,
+  'group': instance.group,
+  'kind': instance.kind,
+  'labelSelector': instance.labelSelector,
+  'name': instance.name,
+  'namespace': instance.namespace,
+  'version': instance.version,
+};
+
+IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$SourceHydrator$DrySource$Directory$Jsonnet
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$SourceHydrator$DrySource$Directory$JsonnetFromJson(
+  Map<String, dynamic> json,
+) => IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$SourceHydrator$DrySource$Directory$Jsonnet(
+  extVars: (json['extVars'] as List<dynamic>?)
+      ?.map(
+        (e) =>
+            IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$SourceHydrator$DrySource$Directory$Jsonnet$ExtVars$Item.fromJson(
+              e as Map<String, dynamic>,
+            ),
+      )
+      .toList(),
+  libs:
+      (json['libs'] as List<dynamic>?)?.map((e) => e as String).toList() ?? [],
+  tlas: (json['tlas'] as List<dynamic>?)
+      ?.map(
+        (e) =>
+            IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$SourceHydrator$DrySource$Directory$Jsonnet$Tlas$Item.fromJson(
+              e as Map<String, dynamic>,
+            ),
+      )
+      .toList(),
+);
+
+Map<String, dynamic>
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$SourceHydrator$DrySource$Directory$JsonnetToJson(
+  IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$SourceHydrator$DrySource$Directory$Jsonnet
+  instance,
+) => <String, dynamic>{
+  'extVars': instance.extVars?.map((e) => e.toJson()).toList(),
+  'libs': instance.libs,
+  'tlas': instance.tlas?.map((e) => e.toJson()).toList(),
+};
+
+IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$SourceHydrator$DrySource$Helm$FileParameters$Item
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$SourceHydrator$DrySource$Helm$FileParameters$ItemFromJson(
+  Map<String, dynamic> json,
+) =>
+    IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$SourceHydrator$DrySource$Helm$FileParameters$Item(
+      name: json['name'] as String?,
+      path: json['path'] as String?,
+    );
+
+Map<String, dynamic>
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$SourceHydrator$DrySource$Helm$FileParameters$ItemToJson(
+  IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$SourceHydrator$DrySource$Helm$FileParameters$Item
+  instance,
+) => <String, dynamic>{'name': instance.name, 'path': instance.path};
+
+IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$SourceHydrator$DrySource$Helm$Parameters$Item
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$SourceHydrator$DrySource$Helm$Parameters$ItemFromJson(
+  Map<String, dynamic> json,
+) =>
+    IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$SourceHydrator$DrySource$Helm$Parameters$Item(
+      forceString: json['forceString'] as bool?,
+      name: json['name'] as String?,
+      value: json['value'] as String?,
+    );
+
+Map<String, dynamic>
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$SourceHydrator$DrySource$Helm$Parameters$ItemToJson(
+  IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$SourceHydrator$DrySource$Helm$Parameters$Item
+  instance,
+) => <String, dynamic>{
+  'forceString': instance.forceString,
+  'name': instance.name,
+  'value': instance.value,
+};
+
+IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$SourceHydrator$DrySource$Kustomize$Patches$Item
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$SourceHydrator$DrySource$Kustomize$Patches$ItemFromJson(
+  Map<String, dynamic> json,
+) => IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$SourceHydrator$DrySource$Kustomize$Patches$Item(
+  options: json['options'] as Map<String, dynamic>?,
+  patch: json['patch'] as String?,
+  path: json['path'] as String?,
+  target: json['target'] == null
+      ? null
+      : IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$SourceHydrator$DrySource$Kustomize$Patches$Item$Target.fromJson(
+          json['target'] as Map<String, dynamic>,
+        ),
+);
+
+Map<String, dynamic>
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$SourceHydrator$DrySource$Kustomize$Patches$ItemToJson(
+  IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$SourceHydrator$DrySource$Kustomize$Patches$Item
+  instance,
+) => <String, dynamic>{
+  'options': instance.options,
+  'patch': instance.patch,
+  'path': instance.path,
+  'target': instance.target?.toJson(),
+};
+
+IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$SourceHydrator$DrySource$Kustomize$Replicas$Item
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$SourceHydrator$DrySource$Kustomize$Replicas$ItemFromJson(
+  Map<String, dynamic> json,
+) =>
+    IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$SourceHydrator$DrySource$Kustomize$Replicas$Item(
+      count: json['count'],
+      name: json['name'] as String,
+    );
+
+Map<String, dynamic>
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$SourceHydrator$DrySource$Kustomize$Replicas$ItemToJson(
+  IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$SourceHydrator$DrySource$Kustomize$Replicas$Item
+  instance,
+) => <String, dynamic>{'count': instance.count, 'name': instance.name};
+
+IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$SourceHydrator$DrySource$Plugin$Env$Item
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$SourceHydrator$DrySource$Plugin$Env$ItemFromJson(
+  Map<String, dynamic> json,
+) =>
+    IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$SourceHydrator$DrySource$Plugin$Env$Item(
+      name: json['name'] as String,
+      value: json['value'] as String,
+    );
+
+Map<String, dynamic>
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$SourceHydrator$DrySource$Plugin$Env$ItemToJson(
+  IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$SourceHydrator$DrySource$Plugin$Env$Item
+  instance,
+) => <String, dynamic>{'name': instance.name, 'value': instance.value};
+
+IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$SourceHydrator$DrySource$Plugin$Parameters$Item
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$SourceHydrator$DrySource$Plugin$Parameters$ItemFromJson(
+  Map<String, dynamic> json,
+) =>
+    IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$SourceHydrator$DrySource$Plugin$Parameters$Item(
+      array:
+          (json['array'] as List<dynamic>?)?.map((e) => e as Object).toList() ??
+          [],
+      map: json['map'] as Map<String, dynamic>?,
+      name: json['name'] as String?,
+      $string: json['string'] as String?,
+    );
+
+Map<String, dynamic>
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$SourceHydrator$DrySource$Plugin$Parameters$ItemToJson(
+  IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$SourceHydrator$DrySource$Plugin$Parameters$Item
+  instance,
+) => <String, dynamic>{
+  'array': instance.array,
+  'map': instance.map,
+  'name': instance.name,
+  'string': instance.$string,
+};
+
+IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$Sources$Item$Directory$Jsonnet$ExtVars$Item
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$Sources$Item$Directory$Jsonnet$ExtVars$ItemFromJson(
+  Map<String, dynamic> json,
+) =>
+    IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$Sources$Item$Directory$Jsonnet$ExtVars$Item(
+      code: json['code'] as bool?,
+      name: json['name'] as String,
+      value: json['value'] as String,
+    );
+
+Map<String, dynamic>
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$Sources$Item$Directory$Jsonnet$ExtVars$ItemToJson(
+  IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$Sources$Item$Directory$Jsonnet$ExtVars$Item
+  instance,
+) => <String, dynamic>{
+  'code': instance.code,
+  'name': instance.name,
+  'value': instance.value,
+};
+
+IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$Sources$Item$Directory$Jsonnet$Tlas$Item
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$Sources$Item$Directory$Jsonnet$Tlas$ItemFromJson(
+  Map<String, dynamic> json,
+) =>
+    IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$Sources$Item$Directory$Jsonnet$Tlas$Item(
+      code: json['code'] as bool?,
+      name: json['name'] as String,
+      value: json['value'] as String,
+    );
+
+Map<String, dynamic>
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$Sources$Item$Directory$Jsonnet$Tlas$ItemToJson(
+  IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$Sources$Item$Directory$Jsonnet$Tlas$Item
+  instance,
+) => <String, dynamic>{
+  'code': instance.code,
+  'name': instance.name,
+  'value': instance.value,
+};
+
+IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$Sources$Item$Kustomize$Patches$Item$Target
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$Sources$Item$Kustomize$Patches$Item$TargetFromJson(
+  Map<String, dynamic> json,
+) =>
+    IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$Sources$Item$Kustomize$Patches$Item$Target(
+      annotationSelector: json['annotationSelector'] as String?,
+      group: json['group'] as String?,
+      kind: json['kind'] as String?,
+      labelSelector: json['labelSelector'] as String?,
+      name: json['name'] as String?,
+      namespace: json['namespace'] as String?,
+      version: json['version'] as String?,
+    );
+
+Map<String, dynamic>
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$Sources$Item$Kustomize$Patches$Item$TargetToJson(
+  IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$Sources$Item$Kustomize$Patches$Item$Target
+  instance,
+) => <String, dynamic>{
+  'annotationSelector': instance.annotationSelector,
+  'group': instance.group,
+  'kind': instance.kind,
+  'labelSelector': instance.labelSelector,
+  'name': instance.name,
+  'namespace': instance.namespace,
+  'version': instance.version,
+};
+
 IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Plugin$Template$Spec$Source$Directory$Jsonnet$ExtVars$Item
 _$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Plugin$Template$Spec$Source$Directory$Jsonnet$ExtVars$ItemFromJson(
   Map<String, dynamic> json,
@@ -84839,6 +91743,290 @@ _$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Li
 Map<String, dynamic>
 _$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$List$Template$Spec$Sources$Item$Kustomize$Patches$Item$TargetToJson(
   IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$List$Template$Spec$Sources$Item$Kustomize$Patches$Item$Target
+  instance,
+) => <String, dynamic>{
+  'annotationSelector': instance.annotationSelector,
+  'group': instance.group,
+  'kind': instance.kind,
+  'labelSelector': instance.labelSelector,
+  'name': instance.name,
+  'namespace': instance.namespace,
+  'version': instance.version,
+};
+
+IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$Source$Directory$Jsonnet$ExtVars$Item
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$Source$Directory$Jsonnet$ExtVars$ItemFromJson(
+  Map<String, dynamic> json,
+) =>
+    IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$Source$Directory$Jsonnet$ExtVars$Item(
+      code: json['code'] as bool?,
+      name: json['name'] as String,
+      value: json['value'] as String,
+    );
+
+Map<String, dynamic>
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$Source$Directory$Jsonnet$ExtVars$ItemToJson(
+  IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$Source$Directory$Jsonnet$ExtVars$Item
+  instance,
+) => <String, dynamic>{
+  'code': instance.code,
+  'name': instance.name,
+  'value': instance.value,
+};
+
+IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$Source$Directory$Jsonnet$Tlas$Item
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$Source$Directory$Jsonnet$Tlas$ItemFromJson(
+  Map<String, dynamic> json,
+) =>
+    IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$Source$Directory$Jsonnet$Tlas$Item(
+      code: json['code'] as bool?,
+      name: json['name'] as String,
+      value: json['value'] as String,
+    );
+
+Map<String, dynamic>
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$Source$Directory$Jsonnet$Tlas$ItemToJson(
+  IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$Source$Directory$Jsonnet$Tlas$Item
+  instance,
+) => <String, dynamic>{
+  'code': instance.code,
+  'name': instance.name,
+  'value': instance.value,
+};
+
+IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$Source$Kustomize$Patches$Item$Target
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$Source$Kustomize$Patches$Item$TargetFromJson(
+  Map<String, dynamic> json,
+) =>
+    IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$Source$Kustomize$Patches$Item$Target(
+      annotationSelector: json['annotationSelector'] as String?,
+      group: json['group'] as String?,
+      kind: json['kind'] as String?,
+      labelSelector: json['labelSelector'] as String?,
+      name: json['name'] as String?,
+      namespace: json['namespace'] as String?,
+      version: json['version'] as String?,
+    );
+
+Map<String, dynamic>
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$Source$Kustomize$Patches$Item$TargetToJson(
+  IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$Source$Kustomize$Patches$Item$Target
+  instance,
+) => <String, dynamic>{
+  'annotationSelector': instance.annotationSelector,
+  'group': instance.group,
+  'kind': instance.kind,
+  'labelSelector': instance.labelSelector,
+  'name': instance.name,
+  'namespace': instance.namespace,
+  'version': instance.version,
+};
+
+IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$SourceHydrator$DrySource$Directory$Jsonnet
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$SourceHydrator$DrySource$Directory$JsonnetFromJson(
+  Map<String, dynamic> json,
+) => IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$SourceHydrator$DrySource$Directory$Jsonnet(
+  extVars: (json['extVars'] as List<dynamic>?)
+      ?.map(
+        (e) =>
+            IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$SourceHydrator$DrySource$Directory$Jsonnet$ExtVars$Item.fromJson(
+              e as Map<String, dynamic>,
+            ),
+      )
+      .toList(),
+  libs:
+      (json['libs'] as List<dynamic>?)?.map((e) => e as String).toList() ?? [],
+  tlas: (json['tlas'] as List<dynamic>?)
+      ?.map(
+        (e) =>
+            IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$SourceHydrator$DrySource$Directory$Jsonnet$Tlas$Item.fromJson(
+              e as Map<String, dynamic>,
+            ),
+      )
+      .toList(),
+);
+
+Map<String, dynamic>
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$SourceHydrator$DrySource$Directory$JsonnetToJson(
+  IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$SourceHydrator$DrySource$Directory$Jsonnet
+  instance,
+) => <String, dynamic>{
+  'extVars': instance.extVars?.map((e) => e.toJson()).toList(),
+  'libs': instance.libs,
+  'tlas': instance.tlas?.map((e) => e.toJson()).toList(),
+};
+
+IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$SourceHydrator$DrySource$Helm$FileParameters$Item
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$SourceHydrator$DrySource$Helm$FileParameters$ItemFromJson(
+  Map<String, dynamic> json,
+) =>
+    IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$SourceHydrator$DrySource$Helm$FileParameters$Item(
+      name: json['name'] as String?,
+      path: json['path'] as String?,
+    );
+
+Map<String, dynamic>
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$SourceHydrator$DrySource$Helm$FileParameters$ItemToJson(
+  IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$SourceHydrator$DrySource$Helm$FileParameters$Item
+  instance,
+) => <String, dynamic>{'name': instance.name, 'path': instance.path};
+
+IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$SourceHydrator$DrySource$Helm$Parameters$Item
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$SourceHydrator$DrySource$Helm$Parameters$ItemFromJson(
+  Map<String, dynamic> json,
+) =>
+    IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$SourceHydrator$DrySource$Helm$Parameters$Item(
+      forceString: json['forceString'] as bool?,
+      name: json['name'] as String?,
+      value: json['value'] as String?,
+    );
+
+Map<String, dynamic>
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$SourceHydrator$DrySource$Helm$Parameters$ItemToJson(
+  IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$SourceHydrator$DrySource$Helm$Parameters$Item
+  instance,
+) => <String, dynamic>{
+  'forceString': instance.forceString,
+  'name': instance.name,
+  'value': instance.value,
+};
+
+IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$SourceHydrator$DrySource$Kustomize$Patches$Item
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$SourceHydrator$DrySource$Kustomize$Patches$ItemFromJson(
+  Map<String, dynamic> json,
+) => IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$SourceHydrator$DrySource$Kustomize$Patches$Item(
+  options: json['options'] as Map<String, dynamic>?,
+  patch: json['patch'] as String?,
+  path: json['path'] as String?,
+  target: json['target'] == null
+      ? null
+      : IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$SourceHydrator$DrySource$Kustomize$Patches$Item$Target.fromJson(
+          json['target'] as Map<String, dynamic>,
+        ),
+);
+
+Map<String, dynamic>
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$SourceHydrator$DrySource$Kustomize$Patches$ItemToJson(
+  IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$SourceHydrator$DrySource$Kustomize$Patches$Item
+  instance,
+) => <String, dynamic>{
+  'options': instance.options,
+  'patch': instance.patch,
+  'path': instance.path,
+  'target': instance.target?.toJson(),
+};
+
+IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$SourceHydrator$DrySource$Kustomize$Replicas$Item
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$SourceHydrator$DrySource$Kustomize$Replicas$ItemFromJson(
+  Map<String, dynamic> json,
+) =>
+    IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$SourceHydrator$DrySource$Kustomize$Replicas$Item(
+      count: json['count'],
+      name: json['name'] as String,
+    );
+
+Map<String, dynamic>
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$SourceHydrator$DrySource$Kustomize$Replicas$ItemToJson(
+  IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$SourceHydrator$DrySource$Kustomize$Replicas$Item
+  instance,
+) => <String, dynamic>{'count': instance.count, 'name': instance.name};
+
+IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$SourceHydrator$DrySource$Plugin$Env$Item
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$SourceHydrator$DrySource$Plugin$Env$ItemFromJson(
+  Map<String, dynamic> json,
+) =>
+    IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$SourceHydrator$DrySource$Plugin$Env$Item(
+      name: json['name'] as String,
+      value: json['value'] as String,
+    );
+
+Map<String, dynamic>
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$SourceHydrator$DrySource$Plugin$Env$ItemToJson(
+  IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$SourceHydrator$DrySource$Plugin$Env$Item
+  instance,
+) => <String, dynamic>{'name': instance.name, 'value': instance.value};
+
+IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$SourceHydrator$DrySource$Plugin$Parameters$Item
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$SourceHydrator$DrySource$Plugin$Parameters$ItemFromJson(
+  Map<String, dynamic> json,
+) =>
+    IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$SourceHydrator$DrySource$Plugin$Parameters$Item(
+      array:
+          (json['array'] as List<dynamic>?)?.map((e) => e as Object).toList() ??
+          [],
+      map: json['map'] as Map<String, dynamic>?,
+      name: json['name'] as String?,
+      $string: json['string'] as String?,
+    );
+
+Map<String, dynamic>
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$SourceHydrator$DrySource$Plugin$Parameters$ItemToJson(
+  IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$SourceHydrator$DrySource$Plugin$Parameters$Item
+  instance,
+) => <String, dynamic>{
+  'array': instance.array,
+  'map': instance.map,
+  'name': instance.name,
+  'string': instance.$string,
+};
+
+IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$Sources$Item$Directory$Jsonnet$ExtVars$Item
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$Sources$Item$Directory$Jsonnet$ExtVars$ItemFromJson(
+  Map<String, dynamic> json,
+) =>
+    IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$Sources$Item$Directory$Jsonnet$ExtVars$Item(
+      code: json['code'] as bool?,
+      name: json['name'] as String,
+      value: json['value'] as String,
+    );
+
+Map<String, dynamic>
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$Sources$Item$Directory$Jsonnet$ExtVars$ItemToJson(
+  IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$Sources$Item$Directory$Jsonnet$ExtVars$Item
+  instance,
+) => <String, dynamic>{
+  'code': instance.code,
+  'name': instance.name,
+  'value': instance.value,
+};
+
+IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$Sources$Item$Directory$Jsonnet$Tlas$Item
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$Sources$Item$Directory$Jsonnet$Tlas$ItemFromJson(
+  Map<String, dynamic> json,
+) =>
+    IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$Sources$Item$Directory$Jsonnet$Tlas$Item(
+      code: json['code'] as bool?,
+      name: json['name'] as String,
+      value: json['value'] as String,
+    );
+
+Map<String, dynamic>
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$Sources$Item$Directory$Jsonnet$Tlas$ItemToJson(
+  IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$Sources$Item$Directory$Jsonnet$Tlas$Item
+  instance,
+) => <String, dynamic>{
+  'code': instance.code,
+  'name': instance.name,
+  'value': instance.value,
+};
+
+IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$Sources$Item$Kustomize$Patches$Item$Target
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$Sources$Item$Kustomize$Patches$Item$TargetFromJson(
+  Map<String, dynamic> json,
+) =>
+    IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$Sources$Item$Kustomize$Patches$Item$Target(
+      annotationSelector: json['annotationSelector'] as String?,
+      group: json['group'] as String?,
+      kind: json['kind'] as String?,
+      labelSelector: json['labelSelector'] as String?,
+      name: json['name'] as String?,
+      namespace: json['namespace'] as String?,
+      version: json['version'] as String?,
+    );
+
+Map<String, dynamic>
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$Sources$Item$Kustomize$Patches$Item$TargetToJson(
+  IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$Sources$Item$Kustomize$Patches$Item$Target
   instance,
 ) => <String, dynamic>{
   'annotationSelector': instance.annotationSelector,
@@ -87606,6 +94794,74 @@ _$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$L
   'version': instance.version,
 };
 
+IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$SourceHydrator$DrySource$Directory$Jsonnet$ExtVars$Item
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$SourceHydrator$DrySource$Directory$Jsonnet$ExtVars$ItemFromJson(
+  Map<String, dynamic> json,
+) =>
+    IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$SourceHydrator$DrySource$Directory$Jsonnet$ExtVars$Item(
+      code: json['code'] as bool?,
+      name: json['name'] as String,
+      value: json['value'] as String,
+    );
+
+Map<String, dynamic>
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$SourceHydrator$DrySource$Directory$Jsonnet$ExtVars$ItemToJson(
+  IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$SourceHydrator$DrySource$Directory$Jsonnet$ExtVars$Item
+  instance,
+) => <String, dynamic>{
+  'code': instance.code,
+  'name': instance.name,
+  'value': instance.value,
+};
+
+IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$SourceHydrator$DrySource$Directory$Jsonnet$Tlas$Item
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$SourceHydrator$DrySource$Directory$Jsonnet$Tlas$ItemFromJson(
+  Map<String, dynamic> json,
+) =>
+    IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$SourceHydrator$DrySource$Directory$Jsonnet$Tlas$Item(
+      code: json['code'] as bool?,
+      name: json['name'] as String,
+      value: json['value'] as String,
+    );
+
+Map<String, dynamic>
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$SourceHydrator$DrySource$Directory$Jsonnet$Tlas$ItemToJson(
+  IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$SourceHydrator$DrySource$Directory$Jsonnet$Tlas$Item
+  instance,
+) => <String, dynamic>{
+  'code': instance.code,
+  'name': instance.name,
+  'value': instance.value,
+};
+
+IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$SourceHydrator$DrySource$Kustomize$Patches$Item$Target
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$SourceHydrator$DrySource$Kustomize$Patches$Item$TargetFromJson(
+  Map<String, dynamic> json,
+) =>
+    IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$SourceHydrator$DrySource$Kustomize$Patches$Item$Target(
+      annotationSelector: json['annotationSelector'] as String?,
+      group: json['group'] as String?,
+      kind: json['kind'] as String?,
+      labelSelector: json['labelSelector'] as String?,
+      name: json['name'] as String?,
+      namespace: json['namespace'] as String?,
+      version: json['version'] as String?,
+    );
+
+Map<String, dynamic>
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$SourceHydrator$DrySource$Kustomize$Patches$Item$TargetToJson(
+  IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Oci$Template$Spec$SourceHydrator$DrySource$Kustomize$Patches$Item$Target
+  instance,
+) => <String, dynamic>{
+  'annotationSelector': instance.annotationSelector,
+  'group': instance.group,
+  'kind': instance.kind,
+  'labelSelector': instance.labelSelector,
+  'name': instance.name,
+  'namespace': instance.namespace,
+  'version': instance.version,
+};
+
 IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Plugin$Template$Spec$SourceHydrator$DrySource$Directory$Jsonnet$ExtVars$Item
 _$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Matrix$Generators$Item$Plugin$Template$Spec$SourceHydrator$DrySource$Directory$Jsonnet$ExtVars$ItemFromJson(
   Map<String, dynamic> json,
@@ -88071,6 +95327,74 @@ _$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Li
 Map<String, dynamic>
 _$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$List$Template$Spec$SourceHydrator$DrySource$Kustomize$Patches$Item$TargetToJson(
   IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$List$Template$Spec$SourceHydrator$DrySource$Kustomize$Patches$Item$Target
+  instance,
+) => <String, dynamic>{
+  'annotationSelector': instance.annotationSelector,
+  'group': instance.group,
+  'kind': instance.kind,
+  'labelSelector': instance.labelSelector,
+  'name': instance.name,
+  'namespace': instance.namespace,
+  'version': instance.version,
+};
+
+IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$SourceHydrator$DrySource$Directory$Jsonnet$ExtVars$Item
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$SourceHydrator$DrySource$Directory$Jsonnet$ExtVars$ItemFromJson(
+  Map<String, dynamic> json,
+) =>
+    IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$SourceHydrator$DrySource$Directory$Jsonnet$ExtVars$Item(
+      code: json['code'] as bool?,
+      name: json['name'] as String,
+      value: json['value'] as String,
+    );
+
+Map<String, dynamic>
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$SourceHydrator$DrySource$Directory$Jsonnet$ExtVars$ItemToJson(
+  IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$SourceHydrator$DrySource$Directory$Jsonnet$ExtVars$Item
+  instance,
+) => <String, dynamic>{
+  'code': instance.code,
+  'name': instance.name,
+  'value': instance.value,
+};
+
+IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$SourceHydrator$DrySource$Directory$Jsonnet$Tlas$Item
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$SourceHydrator$DrySource$Directory$Jsonnet$Tlas$ItemFromJson(
+  Map<String, dynamic> json,
+) =>
+    IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$SourceHydrator$DrySource$Directory$Jsonnet$Tlas$Item(
+      code: json['code'] as bool?,
+      name: json['name'] as String,
+      value: json['value'] as String,
+    );
+
+Map<String, dynamic>
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$SourceHydrator$DrySource$Directory$Jsonnet$Tlas$ItemToJson(
+  IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$SourceHydrator$DrySource$Directory$Jsonnet$Tlas$Item
+  instance,
+) => <String, dynamic>{
+  'code': instance.code,
+  'name': instance.name,
+  'value': instance.value,
+};
+
+IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$SourceHydrator$DrySource$Kustomize$Patches$Item$Target
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$SourceHydrator$DrySource$Kustomize$Patches$Item$TargetFromJson(
+  Map<String, dynamic> json,
+) =>
+    IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$SourceHydrator$DrySource$Kustomize$Patches$Item$Target(
+      annotationSelector: json['annotationSelector'] as String?,
+      group: json['group'] as String?,
+      kind: json['kind'] as String?,
+      labelSelector: json['labelSelector'] as String?,
+      name: json['name'] as String?,
+      namespace: json['namespace'] as String?,
+      version: json['version'] as String?,
+    );
+
+Map<String, dynamic>
+_$IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$SourceHydrator$DrySource$Kustomize$Patches$Item$TargetToJson(
+  IoArgoprojV1alpha1ApplicationSet$Spec$Generators$Item$Merge$Generators$Item$Oci$Template$Spec$SourceHydrator$DrySource$Kustomize$Patches$Item$Target
   instance,
 ) => <String, dynamic>{
   'annotationSelector': instance.annotationSelector,

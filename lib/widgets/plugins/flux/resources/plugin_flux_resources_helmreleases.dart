@@ -134,12 +134,12 @@ final Resource fluxResourceHelmRelease = Resource(
             DetailsItemModel(
               name: 'Source',
               values: item.spec?.chart?.spec.sourceRef != null
-                  ? '${item.spec?.chart?.spec.sourceRef.kind} (${item.spec?.chart?.spec.sourceRef.namespace ?? item.metadata?.namespace}/${item.spec?.chart?.spec.sourceRef.name})'
+                  ? '${item.spec?.chart?.spec.sourceRef?.kind} (${item.spec?.chart?.spec.sourceRef?.namespace ?? item.metadata?.namespace}/${item.spec?.chart?.spec.sourceRef?.name})'
                   : null,
               onTap:
-                  item.spec?.chart?.spec.sourceRef.kind != null &&
+                  item.spec?.chart?.spec.sourceRef?.kind != null &&
                       kindToFluxResource.containsKey(
-                        item.spec!.chart?.spec.sourceRef.kind.value,
+                        item.spec!.chart?.spec.sourceRef?.kind.value,
                       )
                   ? (int index) {
                       final resource =
@@ -148,16 +148,16 @@ final Resource fluxResourceHelmRelease = Resource(
                               .chart
                               ?.spec
                               .sourceRef
-                              .kind
+                              ?.kind
                               .value];
 
                       if (resource != null) {
                         navigate(
                           context,
                           ResourcesDetails(
-                            name: item.spec?.chart?.spec.sourceRef.name ?? '',
+                            name: item.spec?.chart?.spec.sourceRef?.name ?? '',
                             namespace:
-                                item.spec?.chart?.spec.sourceRef.namespace ??
+                                item.spec?.chart?.spec.sourceRef?.namespace ??
                                 item.metadata?.namespace ??
                                 '',
                             resource: resource,
@@ -167,7 +167,7 @@ final Resource fluxResourceHelmRelease = Resource(
                         showSnackbar(
                           context,
                           'Source',
-                          '${item.spec!.chart?.spec.sourceRef.kind.value} (${item.spec?.chart?.spec.sourceRef.namespace ?? item.metadata?.namespace ?? ''}/${item.spec?.chart?.spec.sourceRef.name ?? ''})',
+                          '${item.spec!.chart?.spec.sourceRef?.kind.value} (${item.spec?.chart?.spec.sourceRef?.namespace ?? item.metadata?.namespace ?? ''}/${item.spec?.chart?.spec.sourceRef?.name ?? ''})',
                         );
                       }
                     }

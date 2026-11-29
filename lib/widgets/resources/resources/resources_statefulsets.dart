@@ -115,8 +115,8 @@ final resourceStatefulSet = Resource(
                   message: e.message ?? '',
                   observedGeneration: null,
                   reason: e.reason ?? '',
-                  status: e.status,
-                  type: e.type,
+                  status: e.status ?? '',
+                  type: e.type ?? '',
                 ),
               )
               .toList(),
@@ -125,30 +125,30 @@ final resourceStatefulSet = Resource(
         DetailsItem(
           title: 'Configuration',
           details: [
-            DetailsItemModel(name: 'Replicas', values: item.spec?.replicas),
+            DetailsItemModel(name: 'Replicas', values: item.spec.replicas),
             DetailsItemModel(
               name: 'Revision History Limit',
-              values: item.spec?.revisionHistoryLimit,
+              values: item.spec.revisionHistoryLimit,
             ),
             DetailsItemModel(
               name: 'Min. Ready Seconds',
-              values: item.spec?.minReadySeconds,
+              values: item.spec.minReadySeconds,
             ),
             DetailsItemModel(
               name: 'Update Strategy',
-              values: item.spec?.updateStrategy?.type?.value,
+              values: item.spec.updateStrategy?.type?.value,
             ),
             DetailsItemModel(
               name: 'Pod Management Policy',
-              values: item.spec?.podManagementPolicy?.value,
+              values: item.spec.podManagementPolicy?.value,
             ),
             DetailsItemModel(
               name: 'Service Name',
-              values: item.spec?.serviceName,
+              values: item.spec.serviceName,
             ),
             DetailsItemModel(
               name: 'Selector',
-              values: item.spec?.selector.matchLabels?.entries
+              values: item.spec.selector.matchLabels?.entries
                   .map((matchLabel) => '${matchLabel.key}=${matchLabel.value}')
                   .toList(),
             ),
@@ -192,7 +192,7 @@ final resourceStatefulSet = Resource(
         DetailsResourcesPreview(
           resource: resourcePod,
           namespace: item.metadata?.namespace,
-          selector: getSelector(item.spec?.selector),
+          selector: getSelector(item.spec.selector),
           filter: null,
         ),
         const SizedBox(height: Constants.spacingMiddle),

@@ -82,7 +82,7 @@ final resourceDaemonSet = Resource(
         final status = listItem.status;
 
         final nodeSelector =
-            item.spec?.template.spec?.nodeSelector?.entries
+            item.spec.template.spec?.nodeSelector?.entries
                 .map((e) => '${e.key}=${e.value}')
                 .toList() ??
             [];
@@ -110,7 +110,7 @@ final resourceDaemonSet = Resource(
     final item = listItem as IoK8sApiAppsV1DaemonSet;
 
     final nodeSelector =
-        item.spec?.template.spec?.nodeSelector?.entries
+        item.spec.template.spec?.nodeSelector?.entries
             .map((e) => '${e.key}=${e.value}')
             .toList() ??
         [];
@@ -141,8 +141,8 @@ final resourceDaemonSet = Resource(
                   message: e.message ?? '',
                   observedGeneration: null,
                   reason: e.reason ?? '',
-                  status: e.status,
-                  type: e.type,
+                  status: e.status ?? '',
+                  type: e.type ?? '',
                 ),
               )
               .toList(),
@@ -153,15 +153,15 @@ final resourceDaemonSet = Resource(
           details: [
             DetailsItemModel(
               name: 'Revision History Limit',
-              values: item.spec?.revisionHistoryLimit,
+              values: item.spec.revisionHistoryLimit,
             ),
             DetailsItemModel(
               name: 'Update Strategy',
-              values: item.spec?.updateStrategy?.type?.value,
+              values: item.spec.updateStrategy?.type?.value,
             ),
             DetailsItemModel(
               name: 'Selector',
-              values: item.spec?.selector.matchLabels?.entries
+              values: item.spec.selector.matchLabels?.entries
                   .map((matchLabel) => '${matchLabel.key}=${matchLabel.value}')
                   .toList(),
             ),
@@ -198,7 +198,7 @@ final resourceDaemonSet = Resource(
         DetailsResourcesPreview(
           resource: resourcePod,
           namespace: item.metadata?.namespace,
-          selector: getSelector(item.spec?.selector),
+          selector: getSelector(item.spec.selector),
           filter: null,
         ),
         const SizedBox(height: Constants.spacingMiddle),
