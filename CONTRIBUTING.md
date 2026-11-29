@@ -53,14 +53,14 @@ use the following commands to check your installed version:
 ```sh
 $ flutter --version
 
-Flutter 3.47.4 • channel stable • https://github.com/flutter/flutter.git
-Framework • revision 9584c6713b (2 days ago) • 2026-09-10 15:25:10 -0700
-Engine • hash 0e228ec8c8d2abc9fcf1d053e8a40665bb859ec7 (revision 06a2e2a110) (9 days ago) • 2026-09-03 16:07:13.000Z
-Tools • Dart 3.13.3 • DevTools 2.60.0
+Flutter 3.50.1 • channel stable • https://github.com/flutter/flutter.git
+Framework • revision ae9b586f34 (10 days ago) • 2026-11-18 17:01:07 -0800
+Engine • hash 51379e6df48ea8ee7205623b90fe66491cad8df3 (revision 4d35714800) (11 days ago) • 2026-11-18 01:50:07.000Z
+Tools • Dart 3.14.0 • DevTools 2.61.0
 
 $ go version
 
-go version go1.27.1 darwin/arm64
+go version go1.27.4 darwin/arm64
 ```
 
 ### Working with the Go Code
