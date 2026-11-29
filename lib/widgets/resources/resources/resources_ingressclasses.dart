@@ -1,6 +1,6 @@
 import 'dart:convert';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'package:kubenav/models/kubernetes/schema.models.swagger.dart';
 import 'package:kubenav/utils/constants.dart';
@@ -17,8 +17,7 @@ final resourceIngressClass = Resource(
   category: ResourceCategories.discoveryandloadbalancing,
   plural: 'IngressClasses',
   singular: 'IngressClass',
-  description:
-      'Ingresses can be implemented by different controllers, often with different configuration. Each Ingress should specify a class, a reference to an IngressClass resource.',
+  description: 'Ingresses can be implemented by different controllers, often with different configuration. Each Ingress should specify a class, a reference to an IngressClass resource.',
   path: '/apis/networking.k8s.io/v1',
   resource: 'ingressclasses',
   scope: ResourceScope.cluster,
@@ -58,24 +57,23 @@ final resourceIngressClass = Resource(
   toJson: (dynamic item) {
     return json.decode(json.encode(item));
   },
-  listItemBuilder:
-      (BuildContext context, Resource resource, ResourceItem listItem) {
-        final item = listItem.item as IoK8sApiNetworkingV1IngressClass;
-        final status = listItem.status;
+  listItemBuilder: (BuildContext context, Resource resource, ResourceItem listItem) {
+    final item = listItem.item as IoK8sApiNetworkingV1IngressClass;
+    final status = listItem.status;
 
-        return ResourcesListItem(
-          name: item.metadata?.name ?? '',
-          namespace: item.metadata?.namespace,
-          resource: resource,
-          item: item,
-          status: status,
-          details: [
-            'Controller: ${item.spec?.controller ?? '-'}',
-            'Parameters: ${item.spec?.parameters != null ? '${item.spec?.parameters?.namespace != null ? '${item.spec?.parameters?.namespace}/' : ''}${item.spec?.parameters?.name}' : '-'}',
-            'Age: ${getAge(item.metadata?.creationTimestamp)}',
-          ],
-        );
-      },
+    return ResourcesListItem(
+      name: item.metadata?.name ?? '',
+      namespace: item.metadata?.namespace,
+      resource: resource,
+      item: item,
+      status: status,
+      details: [
+        'Controller: ${item.spec?.controller ?? '-'}',
+        'Parameters: ${item.spec?.parameters != null ? '${item.spec?.parameters?.namespace != null ? '${item.spec?.parameters?.namespace}/' : ''}${item.spec?.parameters?.name}' : '-'}',
+        'Age: ${getAge(item.metadata?.creationTimestamp)}',
+      ],
+    );
+  },
   previewItemBuilder: (dynamic listItem) {
     final item = listItem as IoK8sApiNetworkingV1IngressClass;
 

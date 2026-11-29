@@ -1,5 +1,4 @@
-import 'package:flutter/material.dart';
-
+import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
 import 'package:kubenav/repositories/app_repository.dart';
@@ -32,9 +31,8 @@ class AppBottomNavigationBarWidget extends StatelessWidget {
       type: BottomNavigationBarType.fixed,
       backgroundColor: Theme.of(context).colorScheme.primary,
       selectedItemColor: Theme.of(context).colorScheme.onPrimary,
-      unselectedItemColor: Theme.of(
-        context,
-      ).colorScheme.onPrimary.withValues(alpha: 0.60),
+      unselectedItemColor: Theme.of(context).colorScheme.onPrimary
+          .withValues(alpha: 0.60),
       selectedFontSize: 14,
       unselectedFontSize: 14,
       currentIndex: appRepository.currentPageIndex,

@@ -1,6 +1,6 @@
 import 'dart:convert';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'package:kubenav/models/kubernetes/schema.models.swagger.dart';
 import 'package:kubenav/utils/constants.dart';
@@ -24,8 +24,7 @@ final Resource certManagerResourceCertificate = Resource(
   category: CertManagerResourceCategories.certificates,
   plural: 'Certificates',
   singular: 'Certificate',
-  description:
-      'A Certificate resource should be created to ensure an up to date and signed X.509 certificate is stored in the Kubernetes Secret resource named in spec.secretName',
+  description: 'A Certificate resource should be created to ensure an up to date and signed X.509 certificate is stored in the Kubernetes Secret resource named in spec.secretName',
   path: '/apis/cert-manager.io/v1',
   resource: 'certificates',
   scope: ResourceScope.namespaced,
@@ -78,25 +77,24 @@ final Resource certManagerResourceCertificate = Resource(
   toJson: (dynamic item) {
     return json.decode(json.encode(item));
   },
-  listItemBuilder:
-      (BuildContext context, Resource resource, ResourceItem listItem) {
-        final item = listItem.item as IoCertManagerV1Certificate;
-        final status = listItem.status;
+  listItemBuilder: (BuildContext context, Resource resource, ResourceItem listItem) {
+    final item = listItem.item as IoCertManagerV1Certificate;
+    final status = listItem.status;
 
-        return ResourcesListItem(
-          name: item.metadata?.name ?? '',
-          namespace: item.metadata?.namespace ?? '',
-          resource: resource,
-          item: item,
-          status: status,
-          details: [
-            'Namespace: ${item.metadata?.namespace ?? '-'}',
-            'Ready: ${item.status?.conditions != null && item.status!.conditions!.isNotEmpty ? (item.status!.conditions?.where((e) => e.type == 'Ready').firstOrNull?.status ?? '-') : '-'}',
-            'Secret Name: ${item.spec?.secretName ?? '-'}',
-            'Age: ${getAge(item.metadata?.creationTimestamp)}',
-          ],
-        );
-      },
+    return ResourcesListItem(
+      name: item.metadata?.name ?? '',
+      namespace: item.metadata?.namespace ?? '',
+      resource: resource,
+      item: item,
+      status: status,
+      details: [
+        'Namespace: ${item.metadata?.namespace ?? '-'}',
+        'Ready: ${item.status?.conditions != null && item.status!.conditions!.isNotEmpty ? (item.status!.conditions?.where((e) => e.type == 'Ready').firstOrNull?.status ?? '-') : '-'}',
+        'Secret Name: ${item.spec?.secretName ?? '-'}',
+        'Age: ${getAge(item.metadata?.creationTimestamp)}',
+      ],
+    );
+  },
   previewItemBuilder: (dynamic listItem) {
     final item = listItem as IoCertManagerV1Certificate;
 

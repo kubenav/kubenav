@@ -1,5 +1,4 @@
-import 'package:flutter/material.dart';
-
+import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
 import 'package:kubenav/repositories/app_repository.dart';
@@ -92,9 +91,9 @@ class HomeOverview extends StatelessWidget {
               ),
             ),
             Text(
-              Characters(
-                activeCluster?.name ?? 'No Active Cluster',
-              ).replaceAll(Characters(''), Characters('\u{200B}')).toString(),
+              Characters(activeCluster?.name ?? 'No Active Cluster')
+                  .replaceAll(Characters(''), Characters('\u{200B}'))
+                  .toString(),
               textAlign: TextAlign.center,
               style: const TextStyle(
                 fontSize: 14,

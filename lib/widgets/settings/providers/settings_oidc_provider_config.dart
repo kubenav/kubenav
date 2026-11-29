@@ -1,5 +1,4 @@
-import 'package:flutter/material.dart';
-
+import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import 'package:uuid/uuid.dart';
 
@@ -567,9 +566,9 @@ class _SettingsOIDCProviderState extends State<SettingsOIDCProvider> {
                   child: Text(
                     value,
                     style: TextStyle(
-                      color: Theme.of(
-                        context,
-                      ).extension<CustomColors>()!.textPrimary,
+                      color: Theme.of(context)
+                          .extension<CustomColors>()!
+                          .textPrimary,
                     ),
                   ),
                 );
@@ -849,9 +848,9 @@ class _SettingsOIDCProviderState extends State<SettingsOIDCProvider> {
                           child: Text(
                             value.pretty(),
                             style: TextStyle(
-                              color: Theme.of(
-                                context,
-                              ).extension<CustomColors>()!.textPrimary,
+                              color: Theme.of(context)
+                                  .extension<CustomColors>()!
+                                  .textPrimary,
                             ),
                           ),
                         );

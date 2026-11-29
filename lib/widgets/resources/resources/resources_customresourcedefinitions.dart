@@ -1,8 +1,7 @@
 import 'dart:convert';
 
-import 'package:flutter/material.dart';
-
 import 'package:flutter_svg/svg.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'package:kubenav/models/kubernetes/schema.models.swagger.dart';
 import 'package:kubenav/utils/constants.dart';
@@ -80,26 +79,25 @@ final resourceCustomResourceDefinition = Resource(
   toJson: (dynamic item) {
     return json.decode(json.encode(item));
   },
-  listItemBuilder:
-      (BuildContext context, Resource resource, ResourceItem listItem) {
-        final item =
-            listItem.item
-                as IoK8sApiextensionsApiserverPkgApisApiextensionsV1CustomResourceDefinition;
-        final status = listItem.status;
+  listItemBuilder: (BuildContext context, Resource resource, ResourceItem listItem) {
+    final item =
+        listItem.item
+            as IoK8sApiextensionsApiserverPkgApisApiextensionsV1CustomResourceDefinition;
+    final status = listItem.status;
 
-        return ResourcesListItem(
-          name: item.metadata?.name ?? '',
-          namespace: item.metadata?.namespace,
-          resource: resource,
-          item: item,
-          status: status,
-          details: [
-            'Kind: ${item.spec.names.kind}',
-            'Scope: ${item.spec.scope}',
-            'Age: ${getAge(item.metadata?.creationTimestamp)}',
-          ],
-        );
-      },
+    return ResourcesListItem(
+      name: item.metadata?.name ?? '',
+      namespace: item.metadata?.namespace,
+      resource: resource,
+      item: item,
+      status: status,
+      details: [
+        'Kind: ${item.spec.names.kind}',
+        'Scope: ${item.spec.scope}',
+        'Age: ${getAge(item.metadata?.creationTimestamp)}',
+      ],
+    );
+  },
   previewItemBuilder: (dynamic listItem) {
     final item =
         listItem

@@ -1,6 +1,6 @@
 import 'dart:convert';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'package:kubenav/models/kubernetes/schema.models.swagger.dart';
 import 'package:kubenav/utils/constants.dart';
@@ -21,8 +21,7 @@ final Resource fluxResourceHelmChart = Resource(
   category: FluxResourceCategories.sourceController,
   plural: 'Helm Charts',
   singular: 'Helm Chart',
-  description:
-      'The HelmChart API defines a Source to produce an Artifact for a Helm chart archive with a set of specific configurations',
+  description: 'The HelmChart API defines a Source to produce an Artifact for a Helm chart archive with a set of specific configurations',
   path: '/apis/source.toolkit.fluxcd.io/v1',
   resource: 'helmcharts',
   scope: ResourceScope.namespaced,

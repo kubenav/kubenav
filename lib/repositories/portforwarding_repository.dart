@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'package:kubenav/models/cluster.dart';
 import 'package:kubenav/services/kubernetes_service.dart';

@@ -1,6 +1,6 @@
 import 'dart:convert';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'package:kubenav/models/kubernetes/schema.models.swagger.dart';
 import 'package:kubenav/utils/constants.dart';
@@ -15,8 +15,7 @@ final resourceEvent = Resource(
   category: ResourceCategories.cluster,
   plural: 'Events',
   singular: 'Event',
-  description:
-      'Events are automatically created when other resources have state changes, errors, or other messages that should be broadcast to the system.',
+  description: 'Events are automatically created when other resources have state changes, errors, or other messages that should be broadcast to the system.',
   path: '/api/v1',
   resource: 'events',
   scope: ResourceScope.namespaced,

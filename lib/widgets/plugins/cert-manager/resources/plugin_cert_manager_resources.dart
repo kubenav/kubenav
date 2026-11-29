@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'package:kubenav/utils/showmodal.dart';
 import 'package:kubenav/widgets/plugins/cert-manager/actions/plugin_cert_manager_approve.dart';

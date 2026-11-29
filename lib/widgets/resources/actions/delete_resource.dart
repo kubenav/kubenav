@@ -1,5 +1,4 @@
-import 'package:flutter/material.dart';
-
+import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
 import 'package:kubenav/repositories/app_repository.dart';
@@ -178,9 +177,9 @@ class _DeleteResourceState extends State<DeleteResource> {
                         child: Text(
                           '',
                           style: TextStyle(
-                            color: Theme.of(
-                              context,
-                            ).extension<CustomColors>()!.textPrimary,
+                            color: Theme.of(context)
+                                .extension<CustomColors>()!
+                                .textPrimary,
                           ),
                         ),
                       ),
@@ -189,9 +188,9 @@ class _DeleteResourceState extends State<DeleteResource> {
                         child: Text(
                           'Background',
                           style: TextStyle(
-                            color: Theme.of(
-                              context,
-                            ).extension<CustomColors>()!.textPrimary,
+                            color: Theme.of(context)
+                                .extension<CustomColors>()!
+                                .textPrimary,
                           ),
                         ),
                       ),
@@ -200,9 +199,9 @@ class _DeleteResourceState extends State<DeleteResource> {
                         child: Text(
                           'Foreground',
                           style: TextStyle(
-                            color: Theme.of(
-                              context,
-                            ).extension<CustomColors>()!.textPrimary,
+                            color: Theme.of(context)
+                                .extension<CustomColors>()!
+                                .textPrimary,
                           ),
                         ),
                       ),
@@ -211,9 +210,9 @@ class _DeleteResourceState extends State<DeleteResource> {
                         child: Text(
                           'Orphan',
                           style: TextStyle(
-                            color: Theme.of(
-                              context,
-                            ).extension<CustomColors>()!.textPrimary,
+                            color: Theme.of(context)
+                                .extension<CustomColors>()!
+                                .textPrimary,
                           ),
                         ),
                       ),

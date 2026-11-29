@@ -1,8 +1,7 @@
 import 'dart:convert';
 
-import 'package:flutter/material.dart';
-
 import 'package:local_auth/local_auth.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'package:kubenav/utils/constants.dart';
 import 'package:kubenav/utils/logger.dart';

@@ -1,7 +1,6 @@
 import 'dart:convert';
 
-import 'package:flutter/material.dart';
-
+import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import 'package:yaml/yaml.dart';
 
@@ -203,9 +202,9 @@ class _SettingsAddClusterDigitalOceanState
               }
             },
             title: Text(
-              Characters(
-                _clusters[index].name ?? '',
-              ).replaceAll(Characters(''), Characters('\u{200B}')).toString(),
+              Characters(_clusters[index].name ?? '')
+                  .replaceAll(Characters(''), Characters('\u{200B}'))
+                  .toString(),
               style: normalTextStyle(context),
               overflow: TextOverflow.ellipsis,
             ),

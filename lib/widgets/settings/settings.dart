@@ -1,5 +1,4 @@
-import 'package:flutter/material.dart';
-
+import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
 import 'package:kubenav/repositories/app_repository.dart';
@@ -380,9 +379,9 @@ class Settings extends StatelessWidget {
                             child: Text(
                               value.toShortString(),
                               style: TextStyle(
-                                color: Theme.of(
-                                  context,
-                                ).extension<CustomColors>()!.textPrimary,
+                                color: Theme.of(context)
+                                    .extension<CustomColors>()!
+                                    .textPrimary,
                               ),
                             ),
                           );
@@ -419,9 +418,9 @@ class Settings extends StatelessWidget {
                             child: Text(
                               value,
                               style: TextStyle(
-                                color: Theme.of(
-                                  context,
-                                ).extension<CustomColors>()!.textPrimary,
+                                color: Theme.of(context)
+                                    .extension<CustomColors>()!
+                                    .textPrimary,
                               ),
                             ),
                           );

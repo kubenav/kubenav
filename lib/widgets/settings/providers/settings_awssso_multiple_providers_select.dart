@@ -1,5 +1,4 @@
-import 'package:flutter/material.dart';
-
+import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import 'package:uuid/uuid.dart';
 
@@ -196,9 +195,9 @@ class _SettingsAWSSSOMultipleProvidersSelectState
                         decoration: BoxDecoration(
                           boxShadow: [
                             BoxShadow(
-                              color: Theme.of(
-                                context,
-                              ).extension<CustomColors>()!.shadow,
+                              color: Theme.of(context)
+                                  .extension<CustomColors>()!
+                                  .shadow,
                               blurRadius: Constants.sizeBorderBlurRadius,
                               spreadRadius: Constants.sizeBorderSpreadRadius,
                               offset: const Offset(0.0, 0.0),

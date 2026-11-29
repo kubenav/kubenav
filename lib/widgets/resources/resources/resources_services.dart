@@ -1,7 +1,6 @@
 import 'dart:convert';
 
-import 'package:flutter/material.dart';
-
+import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
 import 'package:kubenav/models/kubernetes/schema.models.swagger.dart';
@@ -25,8 +24,7 @@ final resourceService = Resource(
   category: ResourceCategories.discoveryandloadbalancing,
   plural: 'Services',
   singular: 'Service',
-  description:
-      'An abstract way to expose an application running on a set of Pods as a network service.',
+  description: 'An abstract way to expose an application running on a set of Pods as a network service.',
   path: '/api/v1',
   resource: 'services',
   scope: ResourceScope.namespaced,

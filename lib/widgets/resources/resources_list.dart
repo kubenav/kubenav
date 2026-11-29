@@ -1,11 +1,11 @@
 import 'dart:convert';
 
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
 
 import 'package:code_text_field/code_text_field.dart';
 import 'package:highlight/languages/json.dart' as highlight_json;
 import 'package:highlight/languages/yaml.dart' as highlight_yaml;
+import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import 'package:yaml/yaml.dart';
 
@@ -239,9 +239,9 @@ class _ResourcesListState extends State<ResourcesList> {
         title: Column(
           children: [
             Text(
-              Characters(
-                widget.resource.plural,
-              ).replaceAll(Characters(''), Characters('\u{200B}')).toString(),
+              Characters(widget.resource.plural)
+                  .replaceAll(Characters(''), Characters('\u{200B}'))
+                  .toString(),
               textAlign: TextAlign.center,
               style: const TextStyle(
                 fontSize: 20,
@@ -365,13 +365,13 @@ class _ResourcesListState extends State<ResourcesList> {
                                       child: TextField(
                                         controller: _filterController,
                                         style: TextStyle(
-                                          color: Theme.of(
-                                            context,
-                                          ).colorScheme.onPrimary,
+                                          color: Theme.of(context)
+                                              .colorScheme
+                                              .onPrimary,
                                         ),
-                                        cursorColor: Theme.of(
-                                          context,
-                                        ).colorScheme.onPrimary,
+                                        cursorColor: Theme.of(context)
+                                            .colorScheme
+                                            .onPrimary,
                                         keyboardType: TextInputType.text,
                                         autocorrect: false,
                                         enableSuggestions: false,
@@ -380,17 +380,17 @@ class _ResourcesListState extends State<ResourcesList> {
                                           border: const OutlineInputBorder(),
                                           enabledBorder: OutlineInputBorder(
                                             borderSide: BorderSide(
-                                              color: Theme.of(
-                                                context,
-                                              ).colorScheme.onPrimary,
+                                              color: Theme.of(context)
+                                                  .colorScheme
+                                                  .onPrimary,
                                               width: 0.0,
                                             ),
                                           ),
                                           focusedBorder: OutlineInputBorder(
                                             borderSide: BorderSide(
-                                              color: Theme.of(
-                                                context,
-                                              ).colorScheme.onPrimary,
+                                              color: Theme.of(context)
+                                                  .colorScheme
+                                                  .onPrimary,
                                               width: 0.0,
                                             ),
                                           ),
@@ -399,9 +399,9 @@ class _ResourcesListState extends State<ResourcesList> {
                                             8,
                                           ),
                                           hintStyle: TextStyle(
-                                            color: Theme.of(
-                                              context,
-                                            ).colorScheme.onPrimary,
+                                            color: Theme.of(context)
+                                                .colorScheme
+                                                .onPrimary,
                                           ),
                                           hintText: 'Filter...',
                                           suffixIcon: IconButton(
@@ -410,9 +410,9 @@ class _ResourcesListState extends State<ResourcesList> {
                                             },
                                             icon: Icon(
                                               Icons.clear,
-                                              color: Theme.of(
-                                                context,
-                                              ).colorScheme.onPrimary,
+                                              color: Theme.of(context)
+                                                  .colorScheme
+                                                  .onPrimary,
                                             ),
                                           ),
                                         ),
@@ -1210,9 +1210,9 @@ class _ResourcesListItemDeleteResourcesState
                     decoration: BoxDecoration(
                       boxShadow: [
                         BoxShadow(
-                          color: Theme.of(
-                            context,
-                          ).extension<CustomColors>()!.shadow,
+                          color: Theme.of(context)
+                              .extension<CustomColors>()!
+                              .shadow,
                           blurRadius: Constants.sizeBorderBlurRadius,
                           spreadRadius: Constants.sizeBorderSpreadRadius,
                           offset: const Offset(0.0, 0.0),

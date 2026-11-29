@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'package:kubenav/utils/showmodal.dart';
 import 'package:kubenav/widgets/plugins/argo/actions/plugin_argo_sync.dart';

@@ -1,6 +1,6 @@
 import 'dart:convert';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'package:kubenav/models/kubernetes/schema.models.swagger.dart';
 import 'package:kubenav/utils/constants.dart';
@@ -17,8 +17,7 @@ final resourceStorageClass = Resource(
   category: ResourceCategories.configAndStorage,
   plural: 'StorageClasses',
   singular: 'StorageClass',
-  description:
-      'A StorageClass provides a way for administrators to describe the "classes" of storage they offer.',
+  description: 'A StorageClass provides a way for administrators to describe the "classes" of storage they offer.',
   path: '/apis/storage.k8s.io/v1',
   resource: 'storageclasses',
   scope: ResourceScope.cluster,
@@ -60,26 +59,25 @@ final resourceStorageClass = Resource(
   toJson: (dynamic item) {
     return json.decode(json.encode(item));
   },
-  listItemBuilder:
-      (BuildContext context, Resource resource, ResourceItem listItem) {
-        final item = listItem.item as IoK8sApiStorageV1StorageClass;
-        final status = listItem.status;
+  listItemBuilder: (BuildContext context, Resource resource, ResourceItem listItem) {
+    final item = listItem.item as IoK8sApiStorageV1StorageClass;
+    final status = listItem.status;
 
-        return ResourcesListItem(
-          name: item.metadata?.name ?? '',
-          namespace: item.metadata?.namespace,
-          resource: resource,
-          item: item,
-          status: status,
-          details: [
-            'Provisioner: ${item.provisioner}',
-            'Reclaim Policy: ${item.reclaimPolicy?.value ?? '-'}',
-            'Volume Binding Mode: ${item.volumeBindingMode?.value ?? '-'}',
-            'Allow Volume Expansion: ${item.allowVolumeExpansion != null && item.allowVolumeExpansion == true ? 'True' : 'False'}',
-            'Age: ${getAge(item.metadata?.creationTimestamp)}',
-          ],
-        );
-      },
+    return ResourcesListItem(
+      name: item.metadata?.name ?? '',
+      namespace: item.metadata?.namespace,
+      resource: resource,
+      item: item,
+      status: status,
+      details: [
+        'Provisioner: ${item.provisioner}',
+        'Reclaim Policy: ${item.reclaimPolicy?.value ?? '-'}',
+        'Volume Binding Mode: ${item.volumeBindingMode?.value ?? '-'}',
+        'Allow Volume Expansion: ${item.allowVolumeExpansion != null && item.allowVolumeExpansion == true ? 'True' : 'False'}',
+        'Age: ${getAge(item.metadata?.creationTimestamp)}',
+      ],
+    );
+  },
   previewItemBuilder: (dynamic listItem) {
     final item = listItem as IoK8sApiStorageV1StorageClass;
 

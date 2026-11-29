@@ -1,6 +1,6 @@
 import 'dart:convert';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'package:kubenav/models/kubernetes/schema.models.swagger.dart';
 import 'package:kubenav/utils/constants.dart';
@@ -18,8 +18,7 @@ final Resource fluxResourceHelmRepository = Resource(
   category: FluxResourceCategories.sourceController,
   plural: 'Helm Repositories',
   singular: 'Helm Repository',
-  description:
-      'The HelmRepository API defines a Source to produce an Artifact for a Helm repository index file or OCI Helm repository',
+  description: 'The HelmRepository API defines a Source to produce an Artifact for a Helm repository index file or OCI Helm repository',
   path: '/apis/source.toolkit.fluxcd.io/v1',
   resource: 'helmrepositories',
   scope: ResourceScope.namespaced,
@@ -28,9 +27,8 @@ final Resource fluxResourceHelmRepository = Resource(
   template: resourceDefaultTemplate,
   decodeListData: (ResourcesListData data) {
     final parsed = json.decode(data.list);
-    final items = IoFluxcdToolkitSourceV1HelmRepositoryList.fromJson(
-      parsed,
-    ).items;
+    final items = IoFluxcdToolkitSourceV1HelmRepositoryList.fromJson(parsed)
+        .items;
 
     return items.map((e) {
       final status =

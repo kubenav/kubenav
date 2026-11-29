@@ -1,6 +1,6 @@
 import 'dart:convert';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'package:kubenav/models/kubernetes/schema.models.swagger.dart';
 import 'package:kubenav/utils/constants.dart';
@@ -19,15 +19,13 @@ final resourceJob = Resource(
   category: ResourceCategories.workload,
   plural: 'Jobs',
   singular: 'Job',
-  description:
-      'A Job creates one or more Pods and will continue to retry execution of the Pods until a specified number of them successfully terminate.',
+  description: 'A Job creates one or more Pods and will continue to retry execution of the Pods until a specified number of them successfully terminate.',
   path: '/apis/batch/v1',
   resource: 'jobs',
   scope: ResourceScope.namespaced,
   additionalPrinterColumns: [],
   icon: 'jobs',
-  template:
-      '{"apiVersion":"batch/v1","kind":"Job","metadata":{"name":"","namespace":""},"spec":{"backoffLimit":0,"completions":1,"parallelism":1,"template":{"spec":{"containers":[{"name":"nginx","image":"nginx:1.14.2"}]}}}}',
+  template: '{"apiVersion":"batch/v1","kind":"Job","metadata":{"name":"","namespace":""},"spec":{"backoffLimit":0,"completions":1,"parallelism":1,"template":{"spec":{"containers":[{"name":"nginx","image":"nginx:1.14.2"}]}}}}',
   decodeListData: (ResourcesListData data) {
     final parsed = json.decode(data.list);
     final items = IoK8sApiBatchV1JobList.fromJson(parsed).items;

@@ -1,8 +1,8 @@
 import 'dart:convert';
 
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
 
+import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
 import 'package:kubenav/models/kubernetes/schema.models.swagger.dart';
@@ -362,9 +362,9 @@ class _AppNamespacesWidgetState extends State<AppNamespacesWidget> {
                                           ? Icons.radio_button_checked
                                           : Icons.radio_button_unchecked,
                                       size: 24,
-                                      color: Theme.of(
-                                        context,
-                                      ).colorScheme.primary,
+                                      color: Theme.of(context)
+                                          .colorScheme
+                                          .primary,
                                     ),
                                     const SizedBox(
                                       width: Constants.spacingSmall,

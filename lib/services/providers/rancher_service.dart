@@ -89,8 +89,11 @@ class RancherService {
     try {
       HttpClient client = HttpClient();
       if (allowInsecureConnections) {
-        client.badCertificateCallback =
-            ((X509Certificate cert, String host, int port) => true);
+        client.badCertificateCallback = ((
+          X509Certificate cert,
+          String host,
+          int port,
+        ) => true);
       }
       HttpClientRequest request = await client.postUrl(
         Uri.parse('$serverAddress/v3-public/localProviders/local?action=login'),
@@ -143,8 +146,11 @@ class RancherService {
     try {
       HttpClient client = HttpClient();
       if (allowInsecureConnections) {
-        client.badCertificateCallback =
-            ((X509Certificate cert, String host, int port) => true);
+        client.badCertificateCallback = ((
+          X509Certificate cert,
+          String host,
+          int port,
+        ) => true);
       }
       HttpClientRequest request = await client.getUrl(
         Uri.parse('$serverAddress/v3/clusters'),
@@ -191,8 +197,11 @@ class RancherService {
     try {
       HttpClient client = HttpClient();
       if (allowInsecureConnections) {
-        client.badCertificateCallback =
-            ((X509Certificate cert, String host, int port) => true);
+        client.badCertificateCallback = ((
+          X509Certificate cert,
+          String host,
+          int port,
+        ) => true);
       }
       HttpClientRequest request = await client.postUrl(
         Uri.parse(

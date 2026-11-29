@@ -311,14 +311,16 @@ class AWSService {
     String roleArn,
   ) async {
     try {
-      final String result = await platform
-          .invokeMethod('awsGetClusters', <String, dynamic>{
-            'accessKeyID': accessKeyID,
-            'secretKey': secretKey,
-            'region': region,
-            'sessionToken': sessionToken,
-            'roleArn': roleArn,
-          });
+      final String result = await platform.invokeMethod(
+        'awsGetClusters',
+        <String, dynamic>{
+          'accessKeyID': accessKeyID,
+          'secretKey': secretKey,
+          'region': region,
+          'sessionToken': sessionToken,
+          'roleArn': roleArn,
+        },
+      );
 
       Logger.log('AWSService getClusters', 'Clusters Returned', result);
 
@@ -353,15 +355,17 @@ class AWSService {
     String clusterID,
   ) async {
     try {
-      final String result = await platform
-          .invokeMethod('awsGetToken', <String, dynamic>{
-            'accessKeyID': accessKeyID,
-            'secretKey': secretKey,
-            'region': region,
-            'sessionToken': sessionToken,
-            'roleArn': roleArn,
-            'clusterID': clusterID,
-          });
+      final String result = await platform.invokeMethod(
+        'awsGetToken',
+        <String, dynamic>{
+          'accessKeyID': accessKeyID,
+          'secretKey': secretKey,
+          'region': region,
+          'sessionToken': sessionToken,
+          'roleArn': roleArn,
+          'clusterID': clusterID,
+        },
+      );
 
       Logger.log('AWSService getToken', 'New Access Token Returned', result);
 
@@ -412,17 +416,19 @@ class AWSService {
     int accessTokenExpire,
   ) async {
     try {
-      final String result = await platform
-          .invokeMethod('awsGetSSOToken', <String, dynamic>{
-            'accountID': accountID,
-            'roleName': roleName,
-            'ssoRegion': ssoRegion,
-            'ssoClientID': ssoClientID,
-            'ssoClientSecret': ssoClientSecret,
-            'ssoDeviceCode': ssoDeviceCode,
-            'accessToken': accessToken,
-            'accessTokenExpire': accessTokenExpire,
-          });
+      final String result = await platform.invokeMethod(
+        'awsGetSSOToken',
+        <String, dynamic>{
+          'accountID': accountID,
+          'roleName': roleName,
+          'ssoRegion': ssoRegion,
+          'ssoClientID': ssoClientID,
+          'ssoClientSecret': ssoClientSecret,
+          'ssoDeviceCode': ssoDeviceCode,
+          'accessToken': accessToken,
+          'accessTokenExpire': accessTokenExpire,
+        },
+      );
 
       Logger.log('AWSService getSSOToken', 'SSO Token Returned', result);
 
@@ -450,13 +456,15 @@ class AWSService {
     String ssoDeviceCode,
   ) async {
     try {
-      final String result = await platform
-          .invokeMethod('awsGetSSOAccounts', <String, dynamic>{
-            'ssoRegion': ssoRegion,
-            'ssoClientID': ssoClientID,
-            'ssoClientSecret': ssoClientSecret,
-            'ssoDeviceCode': ssoDeviceCode,
-          });
+      final String result = await platform.invokeMethod(
+        'awsGetSSOAccounts',
+        <String, dynamic>{
+          'ssoRegion': ssoRegion,
+          'ssoClientID': ssoClientID,
+          'ssoClientSecret': ssoClientSecret,
+          'ssoDeviceCode': ssoDeviceCode,
+        },
+      );
 
       Logger.log('AWSService getSSOAccounts', 'Accounts Returned', result);
 

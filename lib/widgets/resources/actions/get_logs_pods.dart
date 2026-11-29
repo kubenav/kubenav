@@ -1,6 +1,6 @@
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
 
+import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
 import 'package:kubenav/models/cluster_provider.dart';
@@ -165,9 +165,9 @@ class _GetLogsPodsState extends State<GetLogsPods> {
               }
             },
             title: Text(
-              Characters(
-                _pods[index].metadata?.name ?? '',
-              ).replaceAll(Characters(''), Characters('\u{200B}')).toString(),
+              Characters(_pods[index].metadata?.name ?? '')
+                  .replaceAll(Characters(''), Characters('\u{200B}'))
+                  .toString(),
               style: normalTextStyle(context),
               overflow: TextOverflow.ellipsis,
             ),

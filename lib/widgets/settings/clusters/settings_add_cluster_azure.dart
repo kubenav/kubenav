@@ -1,5 +1,4 @@
-import 'package:flutter/material.dart';
-
+import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
 import 'package:kubenav/models/cluster_provider.dart';
@@ -191,9 +190,9 @@ class _SettingsAddClusterAzureState extends State<SettingsAddClusterAzure> {
               }
             },
             title: Text(
-              Characters(
-                _clusters[index].name ?? '',
-              ).replaceAll(Characters(''), Characters('\u{200B}')).toString(),
+              Characters(_clusters[index].name ?? '')
+                  .replaceAll(Characters(''), Characters('\u{200B}'))
+                  .toString(),
               style: normalTextStyle(context),
               overflow: TextOverflow.ellipsis,
             ),

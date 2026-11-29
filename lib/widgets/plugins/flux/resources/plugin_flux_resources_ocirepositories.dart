@@ -1,6 +1,6 @@
 import 'dart:convert';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'package:kubenav/models/kubernetes/schema.models.swagger.dart';
 import 'package:kubenav/utils/constants.dart';
@@ -18,8 +18,7 @@ final Resource fluxResourceOCIRepository = Resource(
   category: FluxResourceCategories.sourceController,
   plural: 'OCI Repositories',
   singular: 'OCI Repository',
-  description:
-      'The OCIRepository API defines a Source to produce an Artifact for an OCI repository',
+  description: 'The OCIRepository API defines a Source to produce an Artifact for an OCI repository',
   path: '/apis/source.toolkit.fluxcd.io/v1beta2',
   resource: 'ocirepositories',
   scope: ResourceScope.namespaced,
@@ -28,9 +27,8 @@ final Resource fluxResourceOCIRepository = Resource(
   template: resourceDefaultTemplate,
   decodeListData: (ResourcesListData data) {
     final parsed = json.decode(data.list);
-    final items = IoFluxcdToolkitSourceV1OCIRepositoryList.fromJson(
-      parsed,
-    ).items;
+    final items = IoFluxcdToolkitSourceV1OCIRepositoryList.fromJson(parsed)
+        .items;
 
     return items.map((e) {
       final status =

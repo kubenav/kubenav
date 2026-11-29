@@ -44,14 +44,16 @@ class AzureService {
     bool isAdmin,
   ) async {
     try {
-      final String result = await platform
-          .invokeMethod('azureGetClusters', <String, dynamic>{
-            'subscriptionID': subscriptionID,
-            'tenantID': tenantID,
-            'clientID': clientID,
-            'clientSecret': clientSecret,
-            'isAdmin': isAdmin,
-          });
+      final String result = await platform.invokeMethod(
+        'azureGetClusters',
+        <String, dynamic>{
+          'subscriptionID': subscriptionID,
+          'tenantID': tenantID,
+          'clientID': clientID,
+          'clientSecret': clientSecret,
+          'isAdmin': isAdmin,
+        },
+      );
 
       Logger.log('AzureService getClusters', 'Clusters Returned', result);
 

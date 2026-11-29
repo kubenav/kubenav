@@ -1,5 +1,4 @@
-import 'package:flutter/material.dart';
-
+import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
 import 'package:kubenav/repositories/bookmarks_repository.dart';
@@ -180,12 +179,12 @@ class _ResourcesBookmarksState extends State<ResourcesBookmarks> {
                           AppListItemSlidableAction(
                             icon: Icons.delete,
                             label: 'Delete',
-                            backgroundColor: Theme.of(
-                              context,
-                            ).colorScheme.error,
-                            foregroundColor: Theme.of(
-                              context,
-                            ).colorScheme.onError,
+                            backgroundColor: Theme.of(context)
+                                .colorScheme
+                                .error,
+                            foregroundColor: Theme.of(context)
+                                .colorScheme
+                                .onError,
                             onTap: (BuildContext context) async {
                               final title =
                                   bookmarksRepository.bookmarks[index].type ==

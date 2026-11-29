@@ -1,8 +1,8 @@
 import 'dart:convert';
 
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
 
+import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
 import 'package:kubenav/models/kubernetes/schema.models.swagger.dart';
@@ -179,9 +179,9 @@ class _PluginPrometheusListState extends State<PluginPrometheusList> {
         title: Column(
           children: [
             Text(
-              Characters(
-                'Prometheus Dashboards',
-              ).replaceAll(Characters(''), Characters('\u{200B}')).toString(),
+              Characters('Prometheus Dashboards')
+                  .replaceAll(Characters(''), Characters('\u{200B}'))
+                  .toString(),
               textAlign: TextAlign.center,
               style: const TextStyle(
                 fontSize: 20,

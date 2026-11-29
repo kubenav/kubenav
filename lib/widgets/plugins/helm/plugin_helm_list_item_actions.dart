@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'package:kubenav/models/plugins/helm.dart';
 import 'package:kubenav/widgets/plugins/helm/plugin_helm_details.dart';

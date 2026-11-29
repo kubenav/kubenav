@@ -1,8 +1,7 @@
 import 'dart:convert';
 
-import 'package:flutter/material.dart';
-
 import 'package:flutter_svg/svg.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'package:kubenav/models/kubernetes/schema.models.swagger.dart';
 import 'package:kubenav/utils/constants.dart';
@@ -25,8 +24,7 @@ final resourceClusterRoleBinding = Resource(
   category: ResourceCategories.rbac,
   plural: 'ClusterRoleBindings',
   singular: 'ClusterRoleBinding',
-  description:
-      'A cluster role binding grants the permissions defined in a role to a user or set of users.',
+  description: 'A cluster role binding grants the permissions defined in a role to a user or set of users.',
   path: '/apis/rbac.authorization.k8s.io/v1',
   resource: 'clusterrolebindings',
   scope: ResourceScope.cluster,

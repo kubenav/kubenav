@@ -1,5 +1,4 @@
-import 'package:flutter/material.dart';
-
+import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import 'package:xterm/ui.dart' as xtermui;
 import 'package:xterm/xterm.dart' as xterm;
@@ -178,9 +177,9 @@ class AppTerminalWidget extends StatelessWidget {
                             style: TextStyle(
                               color: getColor(
                                 e.key,
-                                Theme.of(
-                                  context,
-                                ).extension<LogColors>()!.getTheme(),
+                                Theme.of(context)
+                                    .extension<LogColors>()!
+                                    .getTheme(),
                               ),
                               fontSize: 14,
                               fontFamily: getMonospaceFontFamily(),
@@ -303,9 +302,9 @@ class AppTerminalWidget extends StatelessWidget {
                   IconButton(
                     icon: Icon(
                       Icons.close_outlined,
-                      color: Theme.of(
-                        context,
-                      ).extension<CustomColors>()!.textPrimary,
+                      color: Theme.of(context)
+                          .extension<CustomColors>()!
+                          .textPrimary,
                     ),
                     onPressed: () {
                       Navigator.pop(context);

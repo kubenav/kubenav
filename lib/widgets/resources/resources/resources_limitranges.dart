@@ -1,6 +1,6 @@
 import 'dart:convert';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'package:kubenav/models/kubernetes/schema.models.swagger.dart';
 import 'package:kubenav/models/plugins/prometheus.dart';
@@ -18,8 +18,7 @@ final resourceLimitRange = Resource(
   category: ResourceCategories.configAndStorage,
   plural: 'LimitRanges',
   singular: 'LimitRange',
-  description:
-      'A LimitRange is a policy to constrain the resource allocations (limits and requests) that you can specify for each applicable object kind in a namespace.',
+  description: 'A LimitRange is a policy to constrain the resource allocations (limits and requests) that you can specify for each applicable object kind in a namespace.',
   path: '/api/v1',
   resource: 'limitranges',
   scope: ResourceScope.namespaced,

@@ -1,9 +1,9 @@
 import 'dart:convert';
 
-import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import 'package:flutter_svg/svg.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'package:kubenav/models/kubernetes/schema.models.swagger.dart';
 import 'package:kubenav/utils/constants.dart';
@@ -24,8 +24,7 @@ final resourceConfigMap = Resource(
   category: ResourceCategories.configAndStorage,
   plural: 'ConfigMaps',
   singular: 'ConfigMap',
-  description:
-      'A ConfigMap is an API object used to store non-confidential data in key-value pairs.',
+  description: 'A ConfigMap is an API object used to store non-confidential data in key-value pairs.',
   path: '/api/v1',
   resource: 'configmaps',
   scope: ResourceScope.namespaced,

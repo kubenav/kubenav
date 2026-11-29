@@ -1,6 +1,6 @@
 import 'dart:convert';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'package:kubenav/models/kubernetes/schema.models.swagger.dart';
 import 'package:kubenav/utils/constants.dart';
@@ -21,8 +21,7 @@ final Resource certManagerResourceClusterIssuer = Resource(
   category: CertManagerResourceCategories.certificates,
   plural: 'ClusterIssuers',
   singular: 'ClusterIssuer',
-  description:
-      'A ClusterIssuer represents a certificate issuing authority which can be referenced as part of issuerRef fields',
+  description: 'A ClusterIssuer represents a certificate issuing authority which can be referenced as part of issuerRef fields',
   path: '/apis/cert-manager.io/v1',
   resource: 'clusterissuers',
   scope: ResourceScope.cluster,
@@ -75,23 +74,22 @@ final Resource certManagerResourceClusterIssuer = Resource(
   toJson: (dynamic item) {
     return json.decode(json.encode(item));
   },
-  listItemBuilder:
-      (BuildContext context, Resource resource, ResourceItem listItem) {
-        final item = listItem.item as IoCertManagerV1ClusterIssuer;
-        final status = listItem.status;
+  listItemBuilder: (BuildContext context, Resource resource, ResourceItem listItem) {
+    final item = listItem.item as IoCertManagerV1ClusterIssuer;
+    final status = listItem.status;
 
-        return ResourcesListItem(
-          name: item.metadata?.name ?? '',
-          namespace: item.metadata?.namespace ?? '',
-          resource: resource,
-          item: item,
-          status: status,
-          details: [
-            'Ready: ${item.status?.conditions != null && item.status!.conditions!.isNotEmpty ? (item.status!.conditions?.where((e) => e.type == 'Ready').firstOrNull?.status ?? '-') : '-'}',
-            'Age: ${getAge(item.metadata?.creationTimestamp)}',
-          ],
-        );
-      },
+    return ResourcesListItem(
+      name: item.metadata?.name ?? '',
+      namespace: item.metadata?.namespace ?? '',
+      resource: resource,
+      item: item,
+      status: status,
+      details: [
+        'Ready: ${item.status?.conditions != null && item.status!.conditions!.isNotEmpty ? (item.status!.conditions?.where((e) => e.type == 'Ready').firstOrNull?.status ?? '-') : '-'}',
+        'Age: ${getAge(item.metadata?.creationTimestamp)}',
+      ],
+    );
+  },
   previewItemBuilder: (dynamic listItem) {
     final item = listItem as IoCertManagerV1ClusterIssuer;
 

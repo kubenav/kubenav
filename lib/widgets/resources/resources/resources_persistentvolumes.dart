@@ -1,6 +1,6 @@
 import 'dart:convert';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'package:kubenav/models/kubernetes/schema.enums.swagger.dart' as enums;
 import 'package:kubenav/models/kubernetes/schema.models.swagger.dart';
@@ -23,8 +23,7 @@ final Resource resourcePersistentVolume = Resource(
   category: ResourceCategories.configAndStorage,
   plural: 'PersistentVolumes',
   singular: 'PersistentVolume',
-  description:
-      'A PersistentVolume (PV) is a piece of storage in the cluster that has been provisioned by an administrator or dynamically provisioned using Storage Classes.',
+  description: 'A PersistentVolume (PV) is a piece of storage in the cluster that has been provisioned by an administrator or dynamically provisioned using Storage Classes.',
   path: '/api/v1',
   resource: 'persistentvolumes',
   scope: ResourceScope.cluster,
@@ -198,8 +197,7 @@ final Resource resourcePersistentVolume = Resource(
               unit: 'GiB',
               queries: [
                 Query(
-                  query:
-                      'kube_persistentvolume_capacity_bytes{persistentvolume="{{with .metadata}}{{with .name}}{{.}}{{end}}{{end}}"} / 1024 / 1024 / 1024',
+                  query: 'kube_persistentvolume_capacity_bytes{persistentvolume="{{with .metadata}}{{with .name}}{{.}}{{end}}{{end}}"} / 1024 / 1024 / 1024',
                   label: 'Capacity',
                 ),
               ],

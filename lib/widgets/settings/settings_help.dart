@@ -1,6 +1,5 @@
-import 'package:flutter/material.dart';
-
 import 'package:flutter_markdown/flutter_markdown.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'package:kubenav/models/help.dart' as help_model;
 import 'package:kubenav/utils/constants.dart';

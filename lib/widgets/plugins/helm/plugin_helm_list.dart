@@ -1,5 +1,4 @@
-import 'package:flutter/material.dart';
-
+import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
 import 'package:kubenav/models/plugins/helm.dart';
@@ -224,9 +223,9 @@ class _PluginHelmListState extends State<PluginHelmList> {
         title: Column(
           children: [
             Text(
-              Characters(
-                'Helm Charts',
-              ).replaceAll(Characters(''), Characters('\u{200B}')).toString(),
+              Characters('Helm Charts')
+                  .replaceAll(Characters(''), Characters('\u{200B}'))
+                  .toString(),
               textAlign: TextAlign.center,
               style: const TextStyle(
                 fontSize: 20,

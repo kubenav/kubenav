@@ -1,6 +1,5 @@
-import 'package:flutter/material.dart';
-
 import 'package:json_path/json_path.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'package:kubenav/models/kubernetes/schema.models.swagger.dart';
 import 'package:kubenav/repositories/crd_cache_repository.dart';
@@ -228,9 +227,10 @@ String getAdditionalPrinterColumnValue(
   AdditionalPrinterColumns additionalPrinterColumns,
   dynamic item,
 ) {
-  final values = JsonPath(
-    r'$' + additionalPrinterColumns.jsonPath,
-  ).read(item).map((e) => e.value).toList();
+  final values = JsonPath(r'$' + additionalPrinterColumns.jsonPath)
+      .read(item)
+      .map((e) => e.value)
+      .toList();
 
   String formattedValue = '';
   if (additionalPrinterColumns.type == 'integer' && values.isEmpty) {

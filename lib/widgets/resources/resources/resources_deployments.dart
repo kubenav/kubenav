@@ -1,6 +1,6 @@
 import 'dart:convert';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'package:kubenav/models/kubernetes/schema.models.swagger.dart';
 import 'package:kubenav/models/plugins/prometheus.dart';
@@ -27,8 +27,7 @@ final resourceDeployment = Resource(
   scope: ResourceScope.namespaced,
   additionalPrinterColumns: [],
   icon: 'deployments',
-  template:
-      '{"apiVersion":"apps/v1","kind":"Deployment","metadata":{"name":"","namespace":""},"spec":{"replicas":1,"selector":{"matchLabels":{"app":"nginx"}},"template":{"metadata":{"labels":{"app":"nginx"}},"spec":{"containers":[{"name":"nginx","image":"nginx:1.14.2"}]}}}}',
+  template: '{"apiVersion":"apps/v1","kind":"Deployment","metadata":{"name":"","namespace":""},"spec":{"replicas":1,"selector":{"matchLabels":{"app":"nginx"}},"template":{"metadata":{"labels":{"app":"nginx"}},"spec":{"containers":[{"name":"nginx","image":"nginx:1.14.2"}]}}}}',
   decodeListData: (ResourcesListData data) {
     final parsed = json.decode(data.list);
     final items = IoK8sApiAppsV1DeploymentList.fromJson(parsed).items;
@@ -103,130 +102,130 @@ final resourceDeployment = Resource(
       'Age: ${getAge(item.metadata?.creationTimestamp)}',
     ];
   },
-  detailsItemBuilder: (BuildContext context, Resource resource, dynamic detailsItem) {
-    final item = detailsItem as IoK8sApiAppsV1Deployment;
+  detailsItemBuilder:
+      (BuildContext context, Resource resource, dynamic detailsItem) {
+        final item = detailsItem as IoK8sApiAppsV1Deployment;
 
-    return Column(
-      children: [
-        DetailsItemMetadata(kind: item.kind, metadata: item.metadata),
-        DetailsItemConditions(
-          conditions: item.status?.conditions
-              ?.map(
-                (e) => IoK8sApimachineryPkgApisMetaV1Condition(
-                  lastTransitionTime: e.lastTransitionTime ?? DateTime.now(),
-                  message: e.message ?? '',
-                  observedGeneration: null,
-                  reason: e.reason ?? '',
-                  status: e.status ?? '',
-                  type: e.type ?? '',
-                ),
-              )
-              .toList(),
-        ),
-        const SizedBox(height: Constants.spacingMiddle),
-        DetailsItem(
-          title: 'Configuration',
-          details: [
-            DetailsItemModel(name: 'Replicas', values: item.spec.replicas),
-            DetailsItemModel(
-              name: 'Revision History Limit',
-              values: item.spec.revisionHistoryLimit,
-            ),
-            DetailsItemModel(
-              name: 'Progress Deadline Seconds',
-              values: item.spec.progressDeadlineSeconds,
-            ),
-            DetailsItemModel(
-              name: 'Min. Ready Seconds',
-              values: item.spec.minReadySeconds,
-            ),
-            DetailsItemModel(
-              name: 'Update Strategy',
-              values: item.spec.strategy?.type?.value,
-            ),
-            DetailsItemModel(
-              name: 'Selector',
-              values: item.spec.selector.matchLabels?.entries
-                  .map((matchLabel) => '${matchLabel.key}=${matchLabel.value}')
+        return Column(
+          children: [
+            DetailsItemMetadata(kind: item.kind, metadata: item.metadata),
+            DetailsItemConditions(
+              conditions: item.status?.conditions
+                  ?.map(
+                    (e) => IoK8sApimachineryPkgApisMetaV1Condition(
+                      lastTransitionTime:
+                          e.lastTransitionTime ?? DateTime.now(),
+                      message: e.message ?? '',
+                      observedGeneration: null,
+                      reason: e.reason ?? '',
+                      status: e.status ?? '',
+                      type: e.type ?? '',
+                    ),
+                  )
                   .toList(),
             ),
-          ],
-        ),
-        const SizedBox(height: Constants.spacingMiddle),
-        DetailsItem(
-          title: 'Status',
-          details: [
-            DetailsItemModel(
-              name: 'Desired Replicas',
-              values: item.status?.replicas,
-            ),
-            DetailsItemModel(
-              name: 'Ready Replicas',
-              values: item.status?.readyReplicas,
-            ),
-            DetailsItemModel(
-              name: 'Available Replicas',
-              values: item.status?.availableReplicas,
-            ),
-            DetailsItemModel(
-              name: 'Unavailable Replicas',
-              values: item.status?.unavailableReplicas,
-            ),
-            DetailsItemModel(
-              name: 'Updated Replicas',
-              values: item.status?.updatedReplicas,
-            ),
-          ],
-        ),
-        const SizedBox(height: Constants.spacingMiddle),
-        DetailsResourcesPreview(
-          resource: resourcePod,
-          namespace: item.metadata?.namespace,
-          selector: getSelector(item.spec.selector),
-          filter: null,
-        ),
-        const SizedBox(height: Constants.spacingMiddle),
-        DetailsResourcesPreview(
-          resource: resourceEvent,
-          namespace: item.metadata?.namespace,
-          selector:
-              'fieldSelector=involvedObject.name=${item.metadata?.name ?? ''}',
-          filter: null,
-        ),
-        const SizedBox(height: Constants.spacingMiddle),
-        AppPrometheusChartsWidget(
-          item: item,
-          toJson: resource.toJson,
-          defaultCharts: [
-            Chart(
-              title: 'Pods',
-              unit: '',
-              queries: [
-                Query(
-                  query:
-                      'kube_deployment_spec_replicas{namespace="{{with .metadata}}{{with .namespace}}{{.}}{{end}}{{end}}", deployment="{{with .metadata}}{{with .name}}{{.}}{{end}}{{end}}"}',
-                  label: 'Desired',
+            const SizedBox(height: Constants.spacingMiddle),
+            DetailsItem(
+              title: 'Configuration',
+              details: [
+                DetailsItemModel(name: 'Replicas', values: item.spec.replicas),
+                DetailsItemModel(
+                  name: 'Revision History Limit',
+                  values: item.spec.revisionHistoryLimit,
                 ),
-                Query(
-                  query:
-                      'kube_deployment_status_replicas{namespace="{{with .metadata}}{{with .namespace}}{{.}}{{end}}{{end}}", deployment="{{with .metadata}}{{with .name}}{{.}}{{end}}{{end}}"}',
-                  label: 'Current',
+                DetailsItemModel(
+                  name: 'Progress Deadline Seconds',
+                  values: item.spec.progressDeadlineSeconds,
                 ),
-                Query(
-                  query:
-                      'kube_deployment_status_replicas_available{namespace="{{with .metadata}}{{with .namespace}}{{.}}{{end}}{{end}}", deployment="{{with .metadata}}{{with .name}}{{.}}{{end}}{{end}}"}',
-                  label: 'Available',
+                DetailsItemModel(
+                  name: 'Min. Ready Seconds',
+                  values: item.spec.minReadySeconds,
                 ),
-                Query(
-                  query:
-                      'kube_deployment_status_replicas_updated{namespace="{{with .metadata}}{{with .namespace}}{{.}}{{end}}{{end}}", deployment="{{with .metadata}}{{with .name}}{{.}}{{end}}{{end}}"}',
-                  label: 'Updated',
+                DetailsItemModel(
+                  name: 'Update Strategy',
+                  values: item.spec.strategy?.type?.value,
+                ),
+                DetailsItemModel(
+                  name: 'Selector',
+                  values: item.spec.selector.matchLabels?.entries
+                      .map(
+                        (matchLabel) => '${matchLabel.key}=${matchLabel.value}',
+                      )
+                      .toList(),
+                ),
+              ],
+            ),
+            const SizedBox(height: Constants.spacingMiddle),
+            DetailsItem(
+              title: 'Status',
+              details: [
+                DetailsItemModel(
+                  name: 'Desired Replicas',
+                  values: item.status?.replicas,
+                ),
+                DetailsItemModel(
+                  name: 'Ready Replicas',
+                  values: item.status?.readyReplicas,
+                ),
+                DetailsItemModel(
+                  name: 'Available Replicas',
+                  values: item.status?.availableReplicas,
+                ),
+                DetailsItemModel(
+                  name: 'Unavailable Replicas',
+                  values: item.status?.unavailableReplicas,
+                ),
+                DetailsItemModel(
+                  name: 'Updated Replicas',
+                  values: item.status?.updatedReplicas,
+                ),
+              ],
+            ),
+            const SizedBox(height: Constants.spacingMiddle),
+            DetailsResourcesPreview(
+              resource: resourcePod,
+              namespace: item.metadata?.namespace,
+              selector: getSelector(item.spec.selector),
+              filter: null,
+            ),
+            const SizedBox(height: Constants.spacingMiddle),
+            DetailsResourcesPreview(
+              resource: resourceEvent,
+              namespace: item.metadata?.namespace,
+              selector:
+                  'fieldSelector=involvedObject.name=${item.metadata?.name ?? ''}',
+              filter: null,
+            ),
+            const SizedBox(height: Constants.spacingMiddle),
+            AppPrometheusChartsWidget(
+              item: item,
+              toJson: resource.toJson,
+              defaultCharts: [
+                Chart(
+                  title: 'Pods',
+                  unit: '',
+                  queries: [
+                    Query(
+                      query: 'kube_deployment_spec_replicas{namespace="{{with .metadata}}{{with .namespace}}{{.}}{{end}}{{end}}", deployment="{{with .metadata}}{{with .name}}{{.}}{{end}}{{end}}"}',
+                      label: 'Desired',
+                    ),
+                    Query(
+                      query: 'kube_deployment_status_replicas{namespace="{{with .metadata}}{{with .namespace}}{{.}}{{end}}{{end}}", deployment="{{with .metadata}}{{with .name}}{{.}}{{end}}{{end}}"}',
+                      label: 'Current',
+                    ),
+                    Query(
+                      query: 'kube_deployment_status_replicas_available{namespace="{{with .metadata}}{{with .namespace}}{{.}}{{end}}{{end}}", deployment="{{with .metadata}}{{with .name}}{{.}}{{end}}{{end}}"}',
+                      label: 'Available',
+                    ),
+                    Query(
+                      query: 'kube_deployment_status_replicas_updated{namespace="{{with .metadata}}{{with .namespace}}{{.}}{{end}}{{end}}", deployment="{{with .metadata}}{{with .name}}{{.}}{{end}}{{end}}"}',
+                      label: 'Updated',
+                    ),
+                  ],
                 ),
               ],
             ),
           ],
-        ),
-      ],
-    );
-  },
+        );
+      },
 );
