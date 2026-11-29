@@ -15,6 +15,7 @@ import (
 	"github.com/gorilla/websocket"
 	"k8s.io/client-go/rest"
 	"k8s.io/client-go/tools/remotecommand"
+	"k8s.io/streaming/pkg/httpstream"
 )
 
 const END_OF_TRANSMISSION = "\u0004"
@@ -101,8 +102,26 @@ func (t Session) Write(p []byte) (int, error) {
 
 // StartProcess executes the given command (cmd) in the container specified in
 // the request and connects it up with the ptyHandler (a session).
+//
+// Like kubectl, we always try to use WebSockets first and fall back to SPDY,
+// when the upgrade to WebSockets fails. This is required for clusters behind a
+// proxy, which does not support SPDY (e.g. Envoy).
 func StartProcess(ctx context.Context, config *rest.Config, reqURL *url.URL, cmd []string, ptyHandler PtyHandler) error {
-	exec, err := remotecommand.NewSPDYExecutor(config, "POST", reqURL)
+	spdyExec, err := remotecommand.NewSPDYExecutor(config, "POST", reqURL)
+	if err != nil {
+		return err
+	}
+
+	// The WebSocket executor must use the "GET" method as described in RFC
+	// 6455 Sec. 4.1.
+	websocketExec, err := remotecommand.NewWebSocketExecutor(config, "GET", reqURL.String())
+	if err != nil {
+		return err
+	}
+
+	exec, err := remotecommand.NewFallbackExecutor(websocketExec, spdyExec, func(err error) bool {
+		return httpstream.IsUpgradeFailure(err) || httpstream.IsHTTPSProxyError(err)
+	})
 	if err != nil {
 		return err
 	}
