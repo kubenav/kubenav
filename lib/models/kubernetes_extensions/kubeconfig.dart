@@ -1,8 +1,7 @@
-import 'package:uuid/uuid.dart';
-
 import 'package:kubenav/models/cluster.dart';
 import 'package:kubenav/models/cluster_provider.dart';
 import 'package:kubenav/utils/logger.dart';
+import 'package:uuid/uuid.dart';
 
 class Kubeconfig {
   List<KubeconfigCluster>? clusters;

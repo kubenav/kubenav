@@ -1,9 +1,5 @@
 import 'package:flutter/foundation.dart';
-
 import 'package:flutter_svg/svg.dart';
-import 'package:material_ui/material_ui.dart';
-import 'package:provider/provider.dart';
-
 import 'package:kubenav/repositories/app_repository.dart';
 import 'package:kubenav/repositories/clusters_repository.dart';
 import 'package:kubenav/services/kubernetes_service.dart';
@@ -20,6 +16,8 @@ import 'package:kubenav/widgets/resources/resources/resources_pods.dart';
 import 'package:kubenav/widgets/resources/resources/resources_statefulsets.dart';
 import 'package:kubenav/widgets/resources/resources_list.dart';
 import 'package:kubenav/widgets/shared/app_resource_actions.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:provider/provider.dart';
 
 /// The [ResourceStatusCounts] class is used to store the counts for all
 /// [ResourceStatus] types and is used as the return type for the [_fetchItems]

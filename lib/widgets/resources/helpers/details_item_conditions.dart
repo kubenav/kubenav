@@ -1,11 +1,10 @@
-import 'package:material_ui/material_ui.dart';
-
 import 'package:kubenav/models/kubernetes/schema.models.swagger.dart';
 import 'package:kubenav/utils/constants.dart';
 import 'package:kubenav/utils/helpers.dart';
 import 'package:kubenav/utils/resources.dart';
 import 'package:kubenav/utils/showmodal.dart';
 import 'package:kubenav/widgets/shared/app_list_item.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// The [DetailsItemConditions] widget is used to show the conditions of a
 /// Kubernetes resource.

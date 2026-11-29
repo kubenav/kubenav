@@ -1,6 +1,3 @@
-import 'package:material_ui/material_ui.dart';
-import 'package:provider/provider.dart';
-
 import 'package:kubenav/repositories/app_repository.dart';
 import 'package:kubenav/repositories/sponsor_repository.dart';
 import 'package:kubenav/utils/constants.dart';
@@ -8,6 +5,8 @@ import 'package:kubenav/utils/helpers.dart';
 import 'package:kubenav/utils/showmodal.dart';
 import 'package:kubenav/utils/themes.dart';
 import 'package:kubenav/widgets/settings/settings/sponsor/settings_sponsor_actions.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:provider/provider.dart';
 
 class SettingsSponsorBanner extends StatelessWidget {
   const SettingsSponsorBanner({super.key});

@@ -1,12 +1,11 @@
-import 'package:material_ui/material_ui.dart';
-import 'package:provider/provider.dart';
-
 import 'package:kubenav/repositories/clusters_repository.dart';
 import 'package:kubenav/utils/constants.dart';
 import 'package:kubenav/utils/custom_icons.dart';
 import 'package:kubenav/utils/helpers.dart';
 import 'package:kubenav/widgets/shared/app_bottom_sheet_widget.dart';
 import 'package:kubenav/widgets/shared/app_list_item.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:provider/provider.dart';
 
 /// [AppClustersWidget] is a widget which can be used to switch the active
 /// Kubernetes cluster.

@@ -1,6 +1,3 @@
-import 'package:material_ui/material_ui.dart';
-import 'package:provider/provider.dart';
-
 import 'package:kubenav/repositories/app_repository.dart';
 import 'package:kubenav/repositories/clusters_repository.dart';
 import 'package:kubenav/utils/constants.dart';
@@ -14,6 +11,8 @@ import 'package:kubenav/widgets/shared/app_bottom_navigation_bar_widget.dart';
 import 'package:kubenav/widgets/shared/app_clusters_widget.dart';
 import 'package:kubenav/widgets/shared/app_floating_action_buttons_widget.dart';
 import 'package:kubenav/widgets/shared/app_no_clusters_widget.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:provider/provider.dart';
 
 class HomeOverview extends StatelessWidget {
   const HomeOverview({super.key});

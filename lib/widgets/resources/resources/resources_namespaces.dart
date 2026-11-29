@@ -1,7 +1,5 @@
 import 'dart:convert';
 
-import 'package:material_ui/material_ui.dart';
-
 import 'package:kubenav/models/kubernetes/schema.enums.swagger.dart' as enums;
 import 'package:kubenav/models/kubernetes/schema.models.swagger.dart';
 import 'package:kubenav/models/plugins/prometheus.dart';
@@ -19,6 +17,7 @@ import 'package:kubenav/widgets/resources/resources/resources_pods.dart';
 import 'package:kubenav/widgets/resources/resources/resources_statefulsets.dart';
 import 'package:kubenav/widgets/resources/resources_list.dart';
 import 'package:kubenav/widgets/shared/app_prometheus_charts_widget.dart';
+import 'package:material_ui/material_ui.dart';
 
 final resourceNamespace = Resource(
   category: ResourceCategories.cluster,

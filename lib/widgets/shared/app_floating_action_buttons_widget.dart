@@ -1,6 +1,3 @@
-import 'package:material_ui/material_ui.dart';
-import 'package:provider/provider.dart';
-
 import 'package:kubenav/repositories/app_repository.dart';
 import 'package:kubenav/repositories/clusters_repository.dart';
 import 'package:kubenav/repositories/portforwarding_repository.dart';
@@ -9,6 +6,8 @@ import 'package:kubenav/utils/constants.dart';
 import 'package:kubenav/utils/showmodal.dart';
 import 'package:kubenav/widgets/shared/app_portforwarding_sessions_widget.dart';
 import 'package:kubenav/widgets/shared/app_terminals_widget.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:provider/provider.dart';
 
 class AppFloatingActionButtonsWidget extends StatefulWidget {
   const AppFloatingActionButtonsWidget({super.key});

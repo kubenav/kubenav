@@ -1,11 +1,7 @@
 import 'dart:convert';
 
 import 'package:flutter/foundation.dart';
-
 import 'package:flutter_svg/svg.dart';
-import 'package:material_ui/material_ui.dart';
-import 'package:provider/provider.dart';
-
 import 'package:kubenav/models/kubernetes/schema.enums.swagger.dart' as enums;
 import 'package:kubenav/models/kubernetes/schema.models.swagger.dart';
 import 'package:kubenav/models/kubernetes_extensions/pod_metrics.dart';
@@ -33,6 +29,8 @@ import 'package:kubenav/widgets/shared/app_bottom_sheet_widget.dart';
 import 'package:kubenav/widgets/shared/app_horizontal_list_cards_widget.dart';
 import 'package:kubenav/widgets/shared/app_prometheus_charts_widget.dart';
 import 'package:kubenav/widgets/shared/app_vertical_list_simple_widget.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:provider/provider.dart';
 
 final resourcePod = Resource(
   category: ResourceCategories.workload,

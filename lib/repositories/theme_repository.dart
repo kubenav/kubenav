@@ -1,9 +1,7 @@
 import 'package:flutter/scheduler.dart';
-
-import 'package:material_ui/material_ui.dart';
-
 import 'package:kubenav/utils/logger.dart';
 import 'package:kubenav/utils/storage.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// [ThemeName] is a enum value which contains all available themes for the app.
 /// All defined themes must also have a [ThemeSettings] object which is returned

@@ -1,10 +1,9 @@
-import 'package:material_ui/material_ui.dart';
-
 import 'package:kubenav/utils/constants.dart';
 import 'package:kubenav/utils/helpers.dart';
 import 'package:kubenav/utils/showmodal.dart';
 import 'package:kubenav/utils/themes.dart';
 import 'package:kubenav/widgets/home/overview/overview_metric.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// The [OverviewMetrics] widget shows three icons, one for the CPU, one for the
 /// Memory and one for the Pod metrics. A user can then click on one of the

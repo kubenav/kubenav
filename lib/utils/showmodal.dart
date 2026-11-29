@@ -1,7 +1,6 @@
-import 'package:material_ui/material_ui.dart';
-
 import 'package:kubenav/utils/constants.dart';
 import 'package:kubenav/utils/themes.dart';
+import 'package:material_ui/material_ui.dart';
 
 void showModal(BuildContext context, Widget widget, {bool fullScreen = false}) {
   showModalBottomSheet(

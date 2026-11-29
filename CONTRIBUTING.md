@@ -90,8 +90,10 @@ In the following section we descibe how to use the Flutter code for the app.
 When working with the Flutter code ensure that there are no linting errors when
 you commit your code and that you have sorted all imports.
 
-To sort all imports in the Dart code in a uniformly way you have to run the
-`flutter pub run import_sorter:main` command.
+To sort all imports in the Dart code in a uniformly way you can use the
+"Organize Imports" action of the Dart language server in your editor or run the
+`dart fix --apply --code=directives_ordering` command. The import order is
+enforced by the `directives_ordering` lint rule.
 
 #### Add a Custom Icon
 

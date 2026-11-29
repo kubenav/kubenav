@@ -1,12 +1,8 @@
 import 'dart:async';
 import 'dart:convert';
 
-import 'package:flutter/foundation.dart';
-
 import 'package:fl_chart/fl_chart.dart';
-import 'package:material_ui/material_ui.dart';
-import 'package:provider/provider.dart';
-
+import 'package:flutter/foundation.dart';
 import 'package:kubenav/models/kubernetes/schema.models.swagger.dart';
 import 'package:kubenav/models/kubernetes_extensions/pod_metrics.dart';
 import 'package:kubenav/repositories/app_repository.dart';
@@ -20,6 +16,8 @@ import 'package:kubenav/utils/showmodal.dart';
 import 'package:kubenav/utils/themes.dart';
 import 'package:kubenav/widgets/shared/app_actions_widget.dart';
 import 'package:kubenav/widgets/shared/app_bottom_sheet_widget.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:provider/provider.dart';
 
 /// The [ContainerMetric] model is used to store the list of data points for the
 /// container metrics.

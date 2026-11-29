@@ -1,8 +1,4 @@
 import 'package:flutter_native_splash/flutter_native_splash.dart';
-import 'package:material_ui/material_ui.dart';
-import 'package:provider/provider.dart';
-import 'package:quick_actions/quick_actions.dart';
-
 import 'package:kubenav/repositories/app_repository.dart';
 import 'package:kubenav/repositories/bookmarks_repository.dart';
 import 'package:kubenav/repositories/clusters_repository.dart';
@@ -10,6 +6,9 @@ import 'package:kubenav/repositories/theme_repository.dart';
 import 'package:kubenav/widgets/home/home_clusters.dart';
 import 'package:kubenav/widgets/home/home_overview.dart';
 import 'package:kubenav/widgets/reset/reset.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:provider/provider.dart';
+import 'package:quick_actions/quick_actions.dart';
 
 /// The [Home] is the first widget which is displayed when a user opens the app.
 /// We use it to initialize the [AppRepository] and [ClustersRepository] and to

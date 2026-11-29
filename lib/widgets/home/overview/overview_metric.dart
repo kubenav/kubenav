@@ -1,11 +1,7 @@
 import 'dart:convert';
 
-import 'package:flutter/foundation.dart';
-
 import 'package:fl_chart/fl_chart.dart';
-import 'package:material_ui/material_ui.dart';
-import 'package:provider/provider.dart';
-
+import 'package:flutter/foundation.dart';
 import 'package:kubenav/models/kubernetes/schema.models.swagger.dart';
 import 'package:kubenav/models/kubernetes_extensions/node_metrics.dart';
 import 'package:kubenav/repositories/app_repository.dart';
@@ -17,6 +13,8 @@ import 'package:kubenav/utils/resources.dart';
 import 'package:kubenav/utils/themes.dart';
 import 'package:kubenav/widgets/shared/app_bottom_sheet_widget.dart';
 import 'package:kubenav/widgets/shared/app_error_widget.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:provider/provider.dart';
 
 /// [texts] are the title and subtitle we can use for the specified [MetricType]
 /// in the bottom sheet where we display the metric values.

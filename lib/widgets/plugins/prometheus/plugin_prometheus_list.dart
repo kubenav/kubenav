@@ -1,10 +1,6 @@
 import 'dart:convert';
 
 import 'package:flutter/foundation.dart';
-
-import 'package:material_ui/material_ui.dart';
-import 'package:provider/provider.dart';
-
 import 'package:kubenav/models/kubernetes/schema.models.swagger.dart';
 import 'package:kubenav/repositories/app_repository.dart';
 import 'package:kubenav/repositories/clusters_repository.dart';
@@ -23,6 +19,8 @@ import 'package:kubenav/widgets/shared/app_floating_action_buttons_widget.dart';
 import 'package:kubenav/widgets/shared/app_list_item.dart';
 import 'package:kubenav/widgets/shared/app_namespaces_widget.dart';
 import 'package:kubenav/widgets/shared/app_resource_actions.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:provider/provider.dart';
 
 IoK8sApiCoreV1ConfigMapList? _decodeResult(String result) {
   final parsed = json.decode(result);

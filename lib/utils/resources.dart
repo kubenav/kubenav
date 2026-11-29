@@ -1,6 +1,4 @@
 import 'package:json_path/json_path.dart';
-import 'package:material_ui/material_ui.dart';
-
 import 'package:kubenav/models/kubernetes/schema.models.swagger.dart';
 import 'package:kubenav/repositories/crd_cache_repository.dart';
 import 'package:kubenav/utils/logger.dart';
@@ -8,6 +6,7 @@ import 'package:kubenav/utils/navigate.dart';
 import 'package:kubenav/widgets/resources/resources/resources.dart';
 import 'package:kubenav/widgets/resources/resources/resources_customresourcedefinitions.dart';
 import 'package:kubenav/widgets/resources/resources_details.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// [getAge] returns the age of a Kubernetes resources in a human readable
 /// format. This is mostly used to dertermine the age of a resource via the

@@ -1,7 +1,4 @@
 import 'package:flutter_native_splash/flutter_native_splash.dart';
-import 'package:material_ui/material_ui.dart';
-import 'package:provider/provider.dart';
-
 import 'package:kubenav/repositories/app_repository.dart';
 import 'package:kubenav/repositories/bookmarks_repository.dart';
 import 'package:kubenav/repositories/clusters_repository.dart';
@@ -13,6 +10,8 @@ import 'package:kubenav/repositories/theme_repository.dart';
 import 'package:kubenav/utils/storage.dart';
 import 'package:kubenav/utils/themes.dart';
 import 'package:kubenav/widgets/home/home.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:provider/provider.dart';
 
 void main() async {
   WidgetsBinding widgetsBinding = WidgetsFlutterBinding.ensureInitialized();

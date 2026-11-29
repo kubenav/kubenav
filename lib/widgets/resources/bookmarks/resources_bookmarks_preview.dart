@@ -1,6 +1,3 @@
-import 'package:material_ui/material_ui.dart';
-import 'package:provider/provider.dart';
-
 import 'package:kubenav/repositories/bookmarks_repository.dart';
 import 'package:kubenav/repositories/clusters_repository.dart';
 import 'package:kubenav/utils/navigate.dart';
@@ -8,6 +5,8 @@ import 'package:kubenav/widgets/resources/bookmarks/resources_bookmarks.dart';
 import 'package:kubenav/widgets/resources/resources_details.dart';
 import 'package:kubenav/widgets/resources/resources_list.dart';
 import 'package:kubenav/widgets/shared/app_horizontal_list_cards_widget.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:provider/provider.dart';
 
 /// The [ResourcesBookmarksPreview] widget can be used to display the top x
 /// bookmarks within the resources page. It also contains the link to view all

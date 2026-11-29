@@ -1,6 +1,3 @@
-import 'package:material_ui/material_ui.dart';
-import 'package:provider/provider.dart';
-
 import 'package:kubenav/models/cluster_provider.dart';
 import 'package:kubenav/repositories/clusters_repository.dart';
 import 'package:kubenav/utils/showmodal.dart';
@@ -13,6 +10,8 @@ import 'package:kubenav/widgets/settings/providers/settings_google_provider_conf
 import 'package:kubenav/widgets/settings/providers/settings_oidc_provider_config.dart';
 import 'package:kubenav/widgets/settings/providers/settings_rancher_provider_config.dart';
 import 'package:kubenav/widgets/shared/app_actions_widget.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:provider/provider.dart';
 
 /// [buildProviderModal] returns a widget which can be displayed in a modal,
 /// to modify the configuration of the provider given via the

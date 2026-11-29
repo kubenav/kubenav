@@ -1,11 +1,10 @@
 import 'package:code_text_field/code_text_field.dart';
 import 'package:highlight/languages/yaml.dart' as highlight_yaml;
-import 'package:material_ui/material_ui.dart';
-
 import 'package:kubenav/utils/constants.dart';
 import 'package:kubenav/utils/helpers.dart';
 import 'package:kubenav/utils/themes.dart';
 import 'package:kubenav/widgets/shared/app_bottom_sheet_widget.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// The [PluginHelmDetailsManifest] widget can be used to show the manifest of a
 /// Helm chart. The manifest is shown as yaml.

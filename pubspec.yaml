@@ -83,7 +83,6 @@ dev_dependencies:
   build_runner: ^2.16.2
   chopper_generator: ^8.6.1
   flutter_launcher_icons: ^0.14.4
-  import_sorter: ^4.6.0
   json_serializable: ^6.15.2
   swagger_dart_code_generator: ^4.1.1
 
@@ -144,11 +143,6 @@ flutter_icons:
   ios: true
   adaptive_icon_background: "#326ce5"
   adaptive_icon_foreground: utils/images/app-icons/android-adaptive.png
-
-import_sorter:
-  emojis: false
-  comments: false
-  ignored_files: []
 
 flutter_native_splash:
   color: "#326CE5"

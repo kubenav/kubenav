@@ -1,9 +1,8 @@
-import 'package:material_ui/material_ui.dart';
-
 import 'package:kubenav/utils/constants.dart';
 import 'package:kubenav/utils/helpers.dart';
 import 'package:kubenav/utils/showmodal.dart';
 import 'package:kubenav/utils/themes.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// [DetailsItemModel] is the structure of a single item in the [DetailsItem].
 /// Each item requires a [name] and a [values] parameter. The [values] parameter

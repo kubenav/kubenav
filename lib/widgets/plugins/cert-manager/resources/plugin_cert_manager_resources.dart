@@ -1,5 +1,3 @@
-import 'package:material_ui/material_ui.dart';
-
 import 'package:kubenav/utils/showmodal.dart';
 import 'package:kubenav/widgets/plugins/cert-manager/actions/plugin_cert_manager_approve.dart';
 import 'package:kubenav/widgets/plugins/cert-manager/actions/plugin_cert_manager_deny.dart';
@@ -12,6 +10,7 @@ import 'package:kubenav/widgets/plugins/cert-manager/resources/plugin_cert_manag
 import 'package:kubenav/widgets/plugins/cert-manager/resources/plugin_cert_manager_resources_orders.dart';
 import 'package:kubenav/widgets/resources/resources/resources.dart';
 import 'package:kubenav/widgets/shared/app_resource_actions.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// [CertManagerResourceCategories] defines the different categories of
 /// resources supported by the cert.manager plugin.

@@ -1,8 +1,6 @@
 import 'dart:convert';
 
 import 'package:jwt_decode/jwt_decode.dart';
-import 'package:material_ui/material_ui.dart';
-
 import 'package:kubenav/models/cluster.dart';
 import 'package:kubenav/models/cluster_provider.dart';
 import 'package:kubenav/services/providers/aws_service.dart';
@@ -11,6 +9,7 @@ import 'package:kubenav/services/providers/oidc_service.dart';
 import 'package:kubenav/utils/constants.dart';
 import 'package:kubenav/utils/logger.dart';
 import 'package:kubenav/utils/storage.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// The [ClustersRepository] contains all the users configured [clusters],
 /// [providers] and the users [activeClusterId]. The repository is initialized

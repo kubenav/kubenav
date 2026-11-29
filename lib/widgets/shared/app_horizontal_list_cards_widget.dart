@@ -1,9 +1,8 @@
 import 'package:flutter_svg/flutter_svg.dart';
-import 'package:material_ui/material_ui.dart';
-
 import 'package:kubenav/utils/constants.dart';
 import 'package:kubenav/utils/helpers.dart';
 import 'package:kubenav/utils/themes.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// [AppHorizontalListCardsModel] is the model, which is used to create a card
 /// in the horizontal list. The [subtitle] of a card is of the type

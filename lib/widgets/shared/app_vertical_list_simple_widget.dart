@@ -1,8 +1,7 @@
-import 'package:material_ui/material_ui.dart';
-
 import 'package:kubenav/utils/constants.dart';
 import 'package:kubenav/utils/helpers.dart';
 import 'package:kubenav/widgets/shared/app_list_item.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// [AppVerticalListSimpleModel] represents a single item in the
 /// [AppVerticalListSimpleWidget] widget. Each item mist contain a list of

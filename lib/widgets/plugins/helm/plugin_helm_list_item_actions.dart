@@ -1,8 +1,7 @@
-import 'package:material_ui/material_ui.dart';
-
 import 'package:kubenav/models/plugins/helm.dart';
 import 'package:kubenav/widgets/plugins/helm/plugin_helm_details.dart';
 import 'package:kubenav/widgets/shared/app_resource_actions.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// The [PluginHelmListItemActions] widget renders an actions menu, with the
 /// actions for a Helm release. The actions are the same as defined in the

@@ -1,12 +1,11 @@
 import 'package:flutter_svg/svg.dart';
-import 'package:material_ui/material_ui.dart';
-
 import 'package:kubenav/utils/constants.dart';
 import 'package:kubenav/utils/custom_icons.dart';
 import 'package:kubenav/utils/helpers.dart';
 import 'package:kubenav/utils/themes.dart';
 import 'package:kubenav/widgets/settings/providers/reauthenticate/settings_reauthenticate_awssso_provider_config.dart';
 import 'package:kubenav/widgets/settings/providers/reauthenticate/settings_reauthenticate_oidc_provider_config.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// [AppErrorWidget] is a widget which renders a full width card, to show an
 /// error which occured during an operation in the app. A user must pass in a

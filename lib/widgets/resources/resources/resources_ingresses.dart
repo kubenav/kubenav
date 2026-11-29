@@ -1,7 +1,5 @@
 import 'dart:convert';
 
-import 'package:material_ui/material_ui.dart';
-
 import 'package:kubenav/models/kubernetes/schema.models.swagger.dart';
 import 'package:kubenav/utils/constants.dart';
 import 'package:kubenav/utils/navigate.dart';
@@ -15,6 +13,7 @@ import 'package:kubenav/widgets/resources/resources/resources_ingressclasses.dar
 import 'package:kubenav/widgets/resources/resources_details.dart';
 import 'package:kubenav/widgets/resources/resources_list.dart';
 import 'package:kubenav/widgets/shared/app_prometheus_charts_widget.dart';
+import 'package:material_ui/material_ui.dart';
 
 final resourceIngress = Resource(
   category: ResourceCategories.discoveryandloadbalancing,
