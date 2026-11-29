@@ -6,6 +6,7 @@ import 'package:flutter/services.dart';
 
 import 'package:http/http.dart' as http;
 
+import 'package:kubenav/models/apply.dart';
 import 'package:kubenav/models/cluster.dart';
 import 'package:kubenav/models/plugins/helm.dart';
 import 'package:kubenav/models/plugins/prometheus.dart';
@@ -730,6 +731,66 @@ class KubernetesService {
         'Uninstall Failed',
         err,
       );
+      rethrow;
+    }
+  }
+
+  /// [apply] applies the provided [manifest] via server-side apply, similar to
+  /// `kubectl apply --server-side -f <file>`. The [manifest] can contain
+  /// multiple resources as YAML documents, JSON objects or a JSON array.
+  /// Namespaced resources without a namespace are applied in the provided
+  /// [namespace]. If [dryRun] is `true` the resources are only validated, but
+  /// not persisted. If [force] is `true` conflicts with other field managers
+  /// are ignored.
+  ///
+  /// The function returns the result for each resource. An error is only
+  /// thrown, when the manifest could not be parsed or when the apply could not
+  /// be started, errors for single resources are returned in the results.
+  Future<List<ApplyResult>> apply(
+    String namespace,
+    String manifest,
+    bool dryRun,
+    bool force,
+  ) async {
+    try {
+      Logger.log(
+        'KubernetesService apply',
+        'Run kubernetesApply function',
+        '${cluster.name}, $namespace, dryRun: $dryRun, force: $force',
+      );
+
+      final String result = await platform.invokeMethod(
+        'kubernetesApply',
+        <String, dynamic>{
+          'clusterServer': cluster.clusterServer,
+          'clusterTLSServerName': cluster.clusterTLSServerName,
+          'clusterCertificateAuthorityData':
+              cluster.clusterCertificateAuthorityData,
+          'clusterInsecureSkipTLSVerify': cluster.clusterInsecureSkipTLSVerify,
+          'userClientCertificateData': cluster.userClientCertificateData,
+          'userClientKeyData': cluster.userClientKeyData,
+          'userToken': cluster.userToken,
+          'userUsername': cluster.userUsername,
+          'userPassword': cluster.userPassword,
+          'proxy': proxy,
+          'timeout': timeout,
+          'namespace': namespace,
+          'manifest': manifest,
+          'options': json.encode({'dryRun': dryRun, 'force': force}),
+        },
+      );
+
+      Logger.log(
+        'KubernetesService apply',
+        'Result of the kubernetesApply function',
+        result,
+      );
+
+      return List<ApplyResult>.from(
+        json.decode(result).map((e) => ApplyResult.fromJson(e)),
+      );
+    } catch (err) {
+      Logger.log('KubernetesService apply', 'Apply Failed', err);
       rethrow;
     }
   }

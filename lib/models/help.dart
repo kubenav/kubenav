@@ -355,6 +355,27 @@ To sort the namespaces you have to **press on the drag handle icon** of the name
       ],
     ),
     HelpSection(
+      title: 'Resources',
+      items: [
+        HelpItem(
+          title: 'Apply Manifests',
+          icon: Icons.publish,
+          markdown: '''
+To create or update resources open the list of any resource type and click on the **Apply** action. The editor is pre-filled with a template for the selected resource type, but you can apply resources of any kind, including Custom Resources.
+
+The manifest can contain multiple resources as YAML documents (separated by `---`), JSON objects or a JSON array, similar to `kubectl apply -f <file>`. You can also load the manifest from a file via the **Load from File** button.
+
+The resources are applied via server-side apply with the field manager `kubenav`. Namespaces and Custom Resource Definitions are applied first. Namespaced resources without a namespace are applied in the selected namespace or in the `default` namespace, when all namespaces are selected.
+
+- **Dry Run:** The resources are only validated by the Kubernetes API server, but not persisted.
+- **Force Conflicts:** Conflicts with other field managers (e.g. `kubectl` or Helm) are ignored and kubenav takes the ownership of the conflicting fields.
+
+When all resources were applied the modal is closed, otherwise the result for each resource is shown in the modal.
+          ''',
+        ),
+      ],
+    ),
+    HelpSection(
       title: 'Bookmarks',
       items: [
         HelpItem(

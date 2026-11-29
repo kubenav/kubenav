@@ -262,6 +262,27 @@ class KubenavPlugin : FlutterPlugin, MethodCallHandler {
       } else {
         helmUninstallRelease(clusterServer, clusterTLSServerName, clusterCertificateAuthorityData, clusterInsecureSkipTLSVerify, userClientCertificateData, userClientKeyData, userToken, userUsername, userPassword, proxy, timeout, namespace, name, options, result)
       }
+    } else if (call.method == "kubernetesApply") {
+      val clusterServer = call.argument<String>("clusterServer")
+      val clusterTLSServerName = call.argument<String>("clusterTLSServerName")
+      val clusterCertificateAuthorityData = call.argument<String>("clusterCertificateAuthorityData")
+      val clusterInsecureSkipTLSVerify = call.argument<Boolean>("clusterInsecureSkipTLSVerify")
+      val userClientCertificateData = call.argument<String>("userClientCertificateData")
+      val userClientKeyData = call.argument<String>("userClientKeyData")
+      val userToken = call.argument<String>("userToken")
+      val userUsername = call.argument<String>("userUsername")
+      val userPassword = call.argument<String>("userPassword")
+      val proxy = call.argument<String>("proxy")
+      val timeout = call.argument<Number>("timeout")?.toLong()
+      val namespace = call.argument<String>("namespace")
+      val manifest = call.argument<String>("manifest")
+      val options = call.argument<String>("options")
+
+      if (clusterServer == null || clusterTLSServerName == null || clusterCertificateAuthorityData == null || clusterInsecureSkipTLSVerify == null || userClientCertificateData == null || userClientKeyData == null || userToken == null || userUsername == null || userPassword == null || proxy == null || timeout == null || namespace == null || manifest == null || options == null) {
+        result.error("BAD_ARGUMENTS", null, null)
+      } else {
+        kubernetesApply(clusterServer, clusterTLSServerName, clusterCertificateAuthorityData, clusterInsecureSkipTLSVerify, userClientCertificateData, userClientKeyData, userToken, userUsername, userPassword, proxy, timeout, namespace, manifest, options, result)
+      }
     } else if (call.method == "oidcGetLink") {
       val discoveryURL = call.argument<String>("discoveryURL")
       val clientID = call.argument<String>("clientID")
@@ -504,6 +525,15 @@ class KubenavPlugin : FlutterPlugin, MethodCallHandler {
       result.success(data)
     } catch (e: Exception) {
       result.error("HELM_UNINSTALL_RELEASE_FAILED", e.localizedMessage, null)
+    }
+  }
+
+  private fun kubernetesApply(clusterServer: String, clusterTLSServerName: String, clusterCertificateAuthorityData: String, clusterInsecureSkipTLSVerify: Boolean, userClientCertificateData: String, userClientKeyData: String, userToken: String, userUsername: String, userPassword: String, proxy: String, timeout: Long, namespace: String, manifest: String, options: String, result: MethodChannel.Result) {
+    try {
+      val data: String = Kubenav.kubernetesApply(clusterServer, clusterTLSServerName, clusterCertificateAuthorityData, clusterInsecureSkipTLSVerify, userClientCertificateData, userClientKeyData, userToken, userUsername, userPassword, proxy, timeout, namespace, manifest, options)
+      result.success(data)
+    } catch (e: Exception) {
+      result.error("KUBERNETES_APPLY_FAILED", e.localizedMessage, null)
     }
   }
 
