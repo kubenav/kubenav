@@ -12,6 +12,7 @@ import 'package:kubenav/utils/logger.dart';
 import 'package:kubenav/utils/showmodal.dart';
 import 'package:kubenav/utils/themes.dart';
 import 'package:kubenav/widgets/shared/app_bottom_sheet_widget.dart';
+import 'package:kubenav/widgets/shared/app_legacy_material_widget.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:provider/provider.dart';
@@ -157,16 +158,18 @@ class _ShowYamlState extends State<ShowYaml> {
             left: Constants.spacingMiddle,
             right: Constants.spacingMiddle,
           ),
-          child: CodeTheme(
-            data: CodeThemeData(
-              styles: Theme.of(context).extension<EditorColors>()!.getTheme(),
-            ),
-            child: CodeField(
-              controller: _codeController,
-              readOnly: true,
-              textStyle: TextStyle(
-                fontSize: 14,
-                fontFamily: getMonospaceFontFamily(),
+          child: AppLegacyMaterialWidget(
+            child: CodeTheme(
+              data: CodeThemeData(
+                styles: Theme.of(context).extension<EditorColors>()!.getTheme(),
+              ),
+              child: CodeField(
+                controller: _codeController,
+                readOnly: true,
+                textStyle: TextStyle(
+                  fontSize: 14,
+                  fontFamily: getMonospaceFontFamily(),
+                ),
               ),
             ),
           ),

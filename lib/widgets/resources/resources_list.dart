@@ -24,6 +24,7 @@ import 'package:kubenav/widgets/shared/app_bottom_navigation_bar_widget.dart';
 import 'package:kubenav/widgets/shared/app_bottom_sheet_widget.dart';
 import 'package:kubenav/widgets/shared/app_error_widget.dart';
 import 'package:kubenav/widgets/shared/app_floating_action_buttons_widget.dart';
+import 'package:kubenav/widgets/shared/app_legacy_material_widget.dart';
 import 'package:kubenav/widgets/shared/app_list_item.dart';
 import 'package:kubenav/widgets/shared/app_namespaces_widget.dart';
 import 'package:kubenav/widgets/shared/app_resource_actions.dart';
@@ -1014,16 +1015,18 @@ class _ResourcesListItemCreateResourceState
             left: Constants.spacingMiddle,
             right: Constants.spacingMiddle,
           ),
-          child: CodeTheme(
-            data: CodeThemeData(
-              styles: Theme.of(context).extension<EditorColors>()!.getTheme(),
-            ),
-            child: CodeField(
-              controller: _codeController,
-              enabled: true,
-              textStyle: TextStyle(
-                fontSize: 14,
-                fontFamily: getMonospaceFontFamily(),
+          child: AppLegacyMaterialWidget(
+            child: CodeTheme(
+              data: CodeThemeData(
+                styles: Theme.of(context).extension<EditorColors>()!.getTheme(),
+              ),
+              child: CodeField(
+                controller: _codeController,
+                enabled: true,
+                textStyle: TextStyle(
+                  fontSize: 14,
+                  fontFamily: getMonospaceFontFamily(),
+                ),
               ),
             ),
           ),
