@@ -153,7 +153,7 @@ func PrometheusGetData(clusterServer, clusterTLSServerName, clusterCertificateAu
 		}
 
 		ctx := context.Background()
-		result, _, err := v1api.QueryRange(ctx, interpolatedQuery, r)
+		result, _, _, err := v1api.QueryRange(ctx, interpolatedQuery, r)
 		if err != nil {
 			return "", err
 		}
