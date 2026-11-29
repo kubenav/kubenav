@@ -1,9 +1,7 @@
-import 'package:flutter/material.dart';
-
 import 'package:flutter_slidable/flutter_slidable.dart';
-
 import 'package:kubenav/utils/constants.dart';
 import 'package:kubenav/utils/themes.dart';
+import 'package:material_ui/material_ui.dart';
 
 class AppListItemSlidableAction {
   final IconData icon;

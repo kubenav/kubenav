@@ -1,13 +1,8 @@
 import 'dart:convert';
 
-import 'package:flutter/material.dart';
-
 import 'package:code_text_field/code_text_field.dart';
 import 'package:highlight/languages/json.dart' as highlight_json;
 import 'package:highlight/languages/yaml.dart' as highlight_yaml;
-import 'package:provider/provider.dart';
-import 'package:yaml/yaml.dart';
-
 import 'package:kubenav/models/kubernetes/schema.models.swagger.dart';
 import 'package:kubenav/repositories/app_repository.dart';
 import 'package:kubenav/repositories/clusters_repository.dart';
@@ -19,6 +14,10 @@ import 'package:kubenav/utils/showmodal.dart';
 import 'package:kubenav/utils/themes.dart';
 import 'package:kubenav/widgets/resources/resources/resources_pods.dart';
 import 'package:kubenav/widgets/shared/app_bottom_sheet_widget.dart';
+import 'package:kubenav/widgets/shared/app_legacy_material_widget.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:provider/provider.dart';
+import 'package:yaml/yaml.dart';
 
 /// [_debugTemplate] returns a template for a debug container in yaml or json
 /// format. The template is used to create a new debug container for a pod.
@@ -214,16 +213,18 @@ class _CreateDebugContainerState extends State<CreateDebugContainer> {
             left: Constants.spacingMiddle,
             right: Constants.spacingMiddle,
           ),
-          child: CodeTheme(
-            data: CodeThemeData(
-              styles: Theme.of(context).extension<EditorColors>()!.getTheme(),
-            ),
-            child: CodeField(
-              controller: _codeController,
-              enabled: true,
-              textStyle: TextStyle(
-                fontSize: 14,
-                fontFamily: getMonospaceFontFamily(),
+          child: AppLegacyMaterialWidget(
+            child: CodeTheme(
+              data: CodeThemeData(
+                styles: Theme.of(context).extension<EditorColors>()!.getTheme(),
+              ),
+              child: CodeField(
+                controller: _codeController,
+                enabled: true,
+                textStyle: TextStyle(
+                  fontSize: 14,
+                  fontFamily: getMonospaceFontFamily(),
+                ),
               ),
             ),
           ),

@@ -1,5 +1,3 @@
-import 'package:flutter/material.dart';
-
 import 'package:kubenav/utils/constants.dart';
 import 'package:kubenav/utils/helpers.dart';
 import 'package:kubenav/utils/navigate.dart';
@@ -9,6 +7,7 @@ import 'package:kubenav/widgets/resources/resources_list.dart';
 import 'package:kubenav/widgets/shared/app_bottom_navigation_bar_widget.dart';
 import 'package:kubenav/widgets/shared/app_floating_action_buttons_widget.dart';
 import 'package:kubenav/widgets/shared/app_vertical_list_simple_widget.dart';
+import 'package:material_ui/material_ui.dart';
 
 class PluginFlux extends StatelessWidget {
   const PluginFlux({super.key});

@@ -1,6 +1,5 @@
-import 'package:flutter/material.dart';
-
 import 'package:kubenav/utils/constants.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// [Action] defines the structure of a single action for the
 /// [AppActionsWidget]. Each action must have a [title], an optional [color]

@@ -1,7 +1,5 @@
 import 'dart:convert';
 
-import 'package:flutter/material.dart';
-
 import 'package:kubenav/models/kubernetes/schema.models.swagger.dart';
 import 'package:kubenav/models/plugins/prometheus.dart';
 import 'package:kubenav/utils/constants.dart';
@@ -15,13 +13,13 @@ import 'package:kubenav/widgets/resources/resources/resources_events.dart';
 import 'package:kubenav/widgets/resources/resources/resources_pods.dart';
 import 'package:kubenav/widgets/resources/resources_list.dart';
 import 'package:kubenav/widgets/shared/app_prometheus_charts_widget.dart';
+import 'package:material_ui/material_ui.dart';
 
 final resourceReplicaSet = Resource(
   category: ResourceCategories.workload,
   plural: 'ReplicaSets',
   singular: 'ReplicaSet',
-  description:
-      'A ReplicaSet\'s purpose is to maintain a stable set of replica Pods running at any given time.',
+  description: 'A ReplicaSet\'s purpose is to maintain a stable set of replica Pods running at any given time.',
   path: '/apis/apps/v1',
   resource: 'replicasets',
   scope: ResourceScope.namespaced,
@@ -99,109 +97,110 @@ final resourceReplicaSet = Resource(
       'Age: ${getAge(item.metadata?.creationTimestamp)}',
     ];
   },
-  detailsItemBuilder: (BuildContext context, Resource resource, dynamic detailsItem) {
-    final item = detailsItem as IoK8sApiAppsV1ReplicaSet;
+  detailsItemBuilder:
+      (BuildContext context, Resource resource, dynamic detailsItem) {
+        final item = detailsItem as IoK8sApiAppsV1ReplicaSet;
 
-    return Column(
-      children: [
-        DetailsItemMetadata(kind: item.kind, metadata: item.metadata),
-        DetailsItemConditions(
-          conditions: item.status?.conditions
-              ?.map(
-                (e) => IoK8sApimachineryPkgApisMetaV1Condition(
-                  lastTransitionTime: e.lastTransitionTime ?? DateTime.now(),
-                  message: e.message ?? '',
-                  observedGeneration: null,
-                  reason: e.reason ?? '',
-                  status: e.status ?? '',
-                  type: e.type ?? '',
-                ),
-              )
-              .toList(),
-        ),
-        const SizedBox(height: Constants.spacingMiddle),
-        DetailsItem(
-          title: 'Configuration',
-          details: [
-            DetailsItemModel(name: 'Replicas', values: item.spec.replicas),
-            DetailsItemModel(
-              name: 'Selector',
-              values: item.spec.selector.matchLabels?.entries
-                  .map((matchLabel) => '${matchLabel.key}=${matchLabel.value}')
+        return Column(
+          children: [
+            DetailsItemMetadata(kind: item.kind, metadata: item.metadata),
+            DetailsItemConditions(
+              conditions: item.status?.conditions
+                  ?.map(
+                    (e) => IoK8sApimachineryPkgApisMetaV1Condition(
+                      lastTransitionTime:
+                          e.lastTransitionTime ?? DateTime.now(),
+                      message: e.message ?? '',
+                      observedGeneration: null,
+                      reason: e.reason ?? '',
+                      status: e.status ?? '',
+                      type: e.type ?? '',
+                    ),
+                  )
                   .toList(),
             ),
-          ],
-        ),
-        const SizedBox(height: Constants.spacingMiddle),
-        DetailsItem(
-          title: 'Status',
-          details: [
-            DetailsItemModel(
-              name: 'Desired Replicas',
-              values: item.status?.replicas,
-            ),
-            DetailsItemModel(
-              name: 'Ready Replicas',
-              values: item.status?.readyReplicas,
-            ),
-            DetailsItemModel(
-              name: 'Available Replicas',
-              values: item.status?.availableReplicas,
-            ),
-            DetailsItemModel(
-              name: 'Fully Labeled Replicas',
-              values: item.status?.fullyLabeledReplicas,
-            ),
-            DetailsItemModel(
-              name: 'Observed Generation',
-              values: item.status?.observedGeneration,
-            ),
-          ],
-        ),
-        const SizedBox(height: Constants.spacingMiddle),
-        DetailsResourcesPreview(
-          resource: resourcePod,
-          namespace: item.metadata?.namespace,
-          selector: getSelector(item.spec.selector),
-          filter: null,
-        ),
-        const SizedBox(height: Constants.spacingMiddle),
-        DetailsResourcesPreview(
-          resource: resourceEvent,
-          namespace: item.metadata?.namespace,
-          selector:
-              'fieldSelector=involvedObject.name=${item.metadata?.name ?? ''}',
-          filter: null,
-        ),
-        const SizedBox(height: Constants.spacingMiddle),
-        AppPrometheusChartsWidget(
-          item: item,
-          toJson: resource.toJson,
-          defaultCharts: [
-            Chart(
-              title: 'Pods',
-              unit: '',
-              queries: [
-                Query(
-                  query:
-                      'sum(kube_replicaset_spec_replicas{namespace="{{with .metadata}}{{with .namespace}}{{.}}{{end}}{{end}}", replicaset="{{with .metadata}}{{with .name}}{{.}}{{end}}{{end}}"})',
-                  label: 'Desired',
+            const SizedBox(height: Constants.spacingMiddle),
+            DetailsItem(
+              title: 'Configuration',
+              details: [
+                DetailsItemModel(name: 'Replicas', values: item.spec.replicas),
+                DetailsItemModel(
+                  name: 'Selector',
+                  values: item.spec.selector.matchLabels?.entries
+                      .map(
+                        (matchLabel) => '${matchLabel.key}=${matchLabel.value}',
+                      )
+                      .toList(),
                 ),
-                Query(
-                  query:
-                      'sum(kube_replicaset_status_replicas{namespace="{{with .metadata}}{{with .namespace}}{{.}}{{end}}{{end}}", replicaset="{{with .metadata}}{{with .name}}{{.}}{{end}}{{end}}"})',
-                  label: 'Current',
+              ],
+            ),
+            const SizedBox(height: Constants.spacingMiddle),
+            DetailsItem(
+              title: 'Status',
+              details: [
+                DetailsItemModel(
+                  name: 'Desired Replicas',
+                  values: item.status?.replicas,
                 ),
-                Query(
-                  query:
-                      'sum(kube_replicaset_status_ready_replicas{namespace="{{with .metadata}}{{with .namespace}}{{.}}{{end}}{{end}}", replicaset="{{with .metadata}}{{with .name}}{{.}}{{end}}{{end}}"})',
-                  label: 'Ready',
+                DetailsItemModel(
+                  name: 'Ready Replicas',
+                  values: item.status?.readyReplicas,
+                ),
+                DetailsItemModel(
+                  name: 'Available Replicas',
+                  values: item.status?.availableReplicas,
+                ),
+                DetailsItemModel(
+                  name: 'Fully Labeled Replicas',
+                  values: item.status?.fullyLabeledReplicas,
+                ),
+                DetailsItemModel(
+                  name: 'Observed Generation',
+                  values: item.status?.observedGeneration,
+                ),
+              ],
+            ),
+            const SizedBox(height: Constants.spacingMiddle),
+            DetailsResourcesPreview(
+              resource: resourcePod,
+              namespace: item.metadata?.namespace,
+              selector: getSelector(item.spec.selector),
+              filter: null,
+            ),
+            const SizedBox(height: Constants.spacingMiddle),
+            DetailsResourcesPreview(
+              resource: resourceEvent,
+              namespace: item.metadata?.namespace,
+              selector:
+                  'fieldSelector=involvedObject.name=${item.metadata?.name ?? ''}',
+              filter: null,
+            ),
+            const SizedBox(height: Constants.spacingMiddle),
+            AppPrometheusChartsWidget(
+              item: item,
+              toJson: resource.toJson,
+              defaultCharts: [
+                Chart(
+                  title: 'Pods',
+                  unit: '',
+                  queries: [
+                    Query(
+                      query: 'sum(kube_replicaset_spec_replicas{namespace="{{with .metadata}}{{with .namespace}}{{.}}{{end}}{{end}}", replicaset="{{with .metadata}}{{with .name}}{{.}}{{end}}{{end}}"})',
+                      label: 'Desired',
+                    ),
+                    Query(
+                      query: 'sum(kube_replicaset_status_replicas{namespace="{{with .metadata}}{{with .namespace}}{{.}}{{end}}{{end}}", replicaset="{{with .metadata}}{{with .name}}{{.}}{{end}}{{end}}"})',
+                      label: 'Current',
+                    ),
+                    Query(
+                      query: 'sum(kube_replicaset_status_ready_replicas{namespace="{{with .metadata}}{{with .namespace}}{{.}}{{end}}{{end}}", replicaset="{{with .metadata}}{{with .name}}{{.}}{{end}}{{end}}"})',
+                      label: 'Ready',
+                    ),
+                  ],
                 ),
               ],
             ),
           ],
-        ),
-      ],
-    );
-  },
+        );
+      },
 );

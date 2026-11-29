@@ -1,9 +1,5 @@
 import 'dart:convert';
 
-import 'package:flutter/material.dart';
-
-import 'package:provider/provider.dart';
-
 import 'package:kubenav/models/plugins/helm.dart';
 import 'package:kubenav/repositories/app_repository.dart';
 import 'package:kubenav/repositories/clusters_repository.dart';
@@ -25,6 +21,8 @@ import 'package:kubenav/widgets/shared/app_error_widget.dart';
 import 'package:kubenav/widgets/shared/app_floating_action_buttons_widget.dart';
 import 'package:kubenav/widgets/shared/app_resource_actions.dart';
 import 'package:kubenav/widgets/shared/app_vertical_list_simple_widget.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:provider/provider.dart';
 
 /// [helmDetailsActions] returns the resource actions for the details of an
 /// Helm chart.
@@ -261,9 +259,9 @@ class _PluginHelmDetailsState extends State<PluginHelmDetails> {
         title: Column(
           children: [
             Text(
-              Characters(
-                '${widget.name} v${widget.version}',
-              ).replaceAll(Characters(''), Characters('\u{200B}')).toString(),
+              Characters('${widget.name} v${widget.version}')
+                  .replaceAll(Characters(''), Characters('\u{200B}'))
+                  .toString(),
               textAlign: TextAlign.center,
               style: const TextStyle(
                 fontSize: 20,
@@ -272,9 +270,9 @@ class _PluginHelmDetailsState extends State<PluginHelmDetails> {
               ),
             ),
             Text(
-              Characters(
-                widget.namespace,
-              ).replaceAll(Characters(''), Characters('\u{200B}')).toString(),
+              Characters(widget.namespace)
+                  .replaceAll(Characters(''), Characters('\u{200B}'))
+                  .toString(),
               textAlign: TextAlign.center,
               style: const TextStyle(
                 fontSize: 14,
@@ -398,198 +396,185 @@ class _PluginHelmDetailsState extends State<PluginHelmDetails> {
                           const SizedBox(height: Constants.spacingMiddle),
                           FutureBuilder(
                             future: _futureFetchHistory,
-                            builder:
-                                (
-                                  BuildContext context,
-                                  AsyncSnapshot<List<Release>> snapshot,
-                                ) {
-                                  if (snapshot.data == null ||
-                                      snapshot.data!.isEmpty) {
-                                    return Container();
-                                  }
+                            builder: (BuildContext context, AsyncSnapshot<List<Release>> snapshot) {
+                              if (snapshot.data == null ||
+                                  snapshot.data!.isEmpty) {
+                                return Container();
+                              }
 
-                                  return Column(
-                                    children: [
-                                      AppVerticalListSimpleWidget(
-                                        title: 'History',
-                                        items: (snapshot.data ?? [])
-                                            .map(
-                                              (
-                                                release,
-                                              ) => AppVerticalListSimpleModel(
-                                                onTap: () {
-                                                  navigate(
-                                                    context,
-                                                    PluginHelmDetails(
-                                                      name: widget.name,
-                                                      namespace:
-                                                          widget.namespace,
-                                                      version: release.version!,
+                              return Column(
+                                children: [
+                                  AppVerticalListSimpleWidget(
+                                    title: 'History',
+                                    items: (snapshot.data ?? [])
+                                        .map(
+                                          (
+                                            release,
+                                          ) => AppVerticalListSimpleModel(
+                                            onTap: () {
+                                              navigate(
+                                                context,
+                                                PluginHelmDetails(
+                                                  name: widget.name,
+                                                  namespace: widget.namespace,
+                                                  version: release.version!,
+                                                ),
+                                              );
+                                            },
+                                            children: [
+                                              Expanded(
+                                                child: Column(
+                                                  mainAxisAlignment:
+                                                      MainAxisAlignment.start,
+                                                  crossAxisAlignment:
+                                                      CrossAxisAlignment.start,
+                                                  children: [
+                                                    Text(
+                                                      Characters(
+                                                            'Revision: ${release.version ?? ''}',
+                                                          )
+                                                          .replaceAll(
+                                                            Characters(''),
+                                                            Characters(
+                                                              '\u{200B}',
+                                                            ),
+                                                          )
+                                                          .toString(),
+                                                      style: primaryTextStyle(
+                                                        context,
+                                                      ),
+                                                      maxLines: 3,
+                                                      overflow:
+                                                          TextOverflow.ellipsis,
                                                     ),
-                                                  );
-                                                },
+                                                    Text(
+                                                      Characters(
+                                                            'Updated: ${formatTime(DateTime.parse(release.info?.lastDeployed ?? '-'))}',
+                                                          )
+                                                          .replaceAll(
+                                                            Characters(''),
+                                                            Characters(
+                                                              '\u{200B}',
+                                                            ),
+                                                          )
+                                                          .toString(),
+                                                      style: secondaryTextStyle(
+                                                        context,
+                                                      ),
+                                                      maxLines: 3,
+                                                      overflow:
+                                                          TextOverflow.ellipsis,
+                                                    ),
+                                                    Text(
+                                                      Characters(
+                                                            'Status: ${release.info?.status ?? '-'}',
+                                                          )
+                                                          .replaceAll(
+                                                            Characters(''),
+                                                            Characters(
+                                                              '\u{200B}',
+                                                            ),
+                                                          )
+                                                          .toString(),
+                                                      style: secondaryTextStyle(
+                                                        context,
+                                                      ),
+                                                      maxLines: 3,
+                                                      overflow:
+                                                          TextOverflow.ellipsis,
+                                                    ),
+                                                    Text(
+                                                      Characters(
+                                                            'Chart Version: ${release.chart?.metadata?.version ?? '-'}',
+                                                          )
+                                                          .replaceAll(
+                                                            Characters(''),
+                                                            Characters(
+                                                              '\u{200B}',
+                                                            ),
+                                                          )
+                                                          .toString(),
+                                                      style: secondaryTextStyle(
+                                                        context,
+                                                      ),
+                                                      maxLines: 3,
+                                                      overflow:
+                                                          TextOverflow.ellipsis,
+                                                    ),
+                                                    Text(
+                                                      Characters(
+                                                            'App Version: ${release.chart?.metadata?.appVersion ?? '-'}',
+                                                          )
+                                                          .replaceAll(
+                                                            Characters(''),
+                                                            Characters(
+                                                              '\u{200B}',
+                                                            ),
+                                                          )
+                                                          .toString(),
+                                                      style: secondaryTextStyle(
+                                                        context,
+                                                      ),
+                                                      maxLines: 3,
+                                                      overflow:
+                                                          TextOverflow.ellipsis,
+                                                    ),
+                                                  ],
+                                                ),
+                                              ),
+                                              Wrap(
                                                 children: [
-                                                  Expanded(
-                                                    child: Column(
-                                                      mainAxisAlignment:
-                                                          MainAxisAlignment
-                                                              .start,
-                                                      crossAxisAlignment:
-                                                          CrossAxisAlignment
-                                                              .start,
-                                                      children: [
-                                                        Text(
-                                                          Characters(
-                                                                'Revision: ${release.version ?? ''}',
-                                                              )
-                                                              .replaceAll(
-                                                                Characters(''),
-                                                                Characters(
-                                                                  '\u{200B}',
-                                                                ),
-                                                              )
-                                                              .toString(),
-                                                          style:
-                                                              primaryTextStyle(
-                                                                context,
-                                                              ),
-                                                          maxLines: 3,
-                                                          overflow: TextOverflow
-                                                              .ellipsis,
-                                                        ),
-                                                        Text(
-                                                          Characters(
-                                                                'Updated: ${formatTime(DateTime.parse(release.info?.lastDeployed ?? '-'))}',
-                                                              )
-                                                              .replaceAll(
-                                                                Characters(''),
-                                                                Characters(
-                                                                  '\u{200B}',
-                                                                ),
-                                                              )
-                                                              .toString(),
-                                                          style:
-                                                              secondaryTextStyle(
-                                                                context,
-                                                              ),
-                                                          maxLines: 3,
-                                                          overflow: TextOverflow
-                                                              .ellipsis,
-                                                        ),
-                                                        Text(
-                                                          Characters(
-                                                                'Status: ${release.info?.status ?? '-'}',
-                                                              )
-                                                              .replaceAll(
-                                                                Characters(''),
-                                                                Characters(
-                                                                  '\u{200B}',
-                                                                ),
-                                                              )
-                                                              .toString(),
-                                                          style:
-                                                              secondaryTextStyle(
-                                                                context,
-                                                              ),
-                                                          maxLines: 3,
-                                                          overflow: TextOverflow
-                                                              .ellipsis,
-                                                        ),
-                                                        Text(
-                                                          Characters(
-                                                                'Chart Version: ${release.chart?.metadata?.version ?? '-'}',
-                                                              )
-                                                              .replaceAll(
-                                                                Characters(''),
-                                                                Characters(
-                                                                  '\u{200B}',
-                                                                ),
-                                                              )
-                                                              .toString(),
-                                                          style:
-                                                              secondaryTextStyle(
-                                                                context,
-                                                              ),
-                                                          maxLines: 3,
-                                                          overflow: TextOverflow
-                                                              .ellipsis,
-                                                        ),
-                                                        Text(
-                                                          Characters(
-                                                                'App Version: ${release.chart?.metadata?.appVersion ?? '-'}',
-                                                              )
-                                                              .replaceAll(
-                                                                Characters(''),
-                                                                Characters(
-                                                                  '\u{200B}',
-                                                                ),
-                                                              )
-                                                              .toString(),
-                                                          style:
-                                                              secondaryTextStyle(
-                                                                context,
-                                                              ),
-                                                          maxLines: 3,
-                                                          overflow: TextOverflow
-                                                              .ellipsis,
-                                                        ),
-                                                      ],
-                                                    ),
+                                                  const SizedBox(
+                                                    width:
+                                                        Constants.spacingSmall,
                                                   ),
-                                                  Wrap(
-                                                    children: [
-                                                      const SizedBox(
-                                                        width: Constants
-                                                            .spacingSmall,
-                                                      ),
-                                                      Icon(
-                                                        Icons
-                                                            .radio_button_checked,
-                                                        size: 24,
-                                                        color:
-                                                            release.info?.status ==
-                                                                    'deployed' ||
-                                                                release
-                                                                        .info
-                                                                        ?.status ==
-                                                                    'superseded' ||
-                                                                release
-                                                                        .info
-                                                                        ?.status ==
-                                                                    'uninstalled'
-                                                            ? Theme.of(context)
-                                                                  .extension<
-                                                                    CustomColors
-                                                                  >()!
-                                                                  .success
-                                                            : release
-                                                                      .info
-                                                                      ?.status ==
-                                                                  'failed'
-                                                            ? Theme.of(context)
-                                                                  .extension<
-                                                                    CustomColors
-                                                                  >()!
-                                                                  .error
-                                                            : Theme.of(context)
-                                                                  .extension<
-                                                                    CustomColors
-                                                                  >()!
-                                                                  .warning,
-                                                      ),
-                                                    ],
+                                                  Icon(
+                                                    Icons.radio_button_checked,
+                                                    size: 24,
+                                                    color:
+                                                        release.info?.status ==
+                                                                'deployed' ||
+                                                            release
+                                                                    .info
+                                                                    ?.status ==
+                                                                'superseded' ||
+                                                            release
+                                                                    .info
+                                                                    ?.status ==
+                                                                'uninstalled'
+                                                        ? Theme.of(context)
+                                                              .extension<
+                                                                CustomColors
+                                                              >()!
+                                                              .success
+                                                        : release
+                                                                  .info
+                                                                  ?.status ==
+                                                              'failed'
+                                                        ? Theme.of(context)
+                                                              .extension<
+                                                                CustomColors
+                                                              >()!
+                                                              .error
+                                                        : Theme.of(context)
+                                                              .extension<
+                                                                CustomColors
+                                                              >()!
+                                                              .warning,
                                                   ),
                                                 ],
                                               ),
-                                            )
-                                            .toList(),
-                                      ),
-                                      const SizedBox(
-                                        height: Constants.spacingMiddle,
-                                      ),
-                                    ],
-                                  );
-                                },
+                                            ],
+                                          ),
+                                        )
+                                        .toList(),
+                                  ),
+                                  const SizedBox(
+                                    height: Constants.spacingMiddle,
+                                  ),
+                                ],
+                              );
+                            },
                           ),
                           _buildTemplates(release),
                           const SizedBox(height: Constants.spacingMiddle),

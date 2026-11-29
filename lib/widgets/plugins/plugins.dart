@@ -1,8 +1,4 @@
-import 'package:flutter/material.dart';
-
 import 'package:flutter_svg/svg.dart';
-import 'package:provider/provider.dart';
-
 import 'package:kubenav/repositories/app_repository.dart';
 import 'package:kubenav/repositories/clusters_repository.dart';
 import 'package:kubenav/utils/constants.dart';
@@ -21,6 +17,8 @@ import 'package:kubenav/widgets/shared/app_clusters_widget.dart';
 import 'package:kubenav/widgets/shared/app_floating_action_buttons_widget.dart';
 import 'package:kubenav/widgets/shared/app_no_clusters_widget.dart';
 import 'package:kubenav/widgets/shared/app_vertical_list_simple_widget.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:provider/provider.dart';
 
 class Plugin {
   String title;
@@ -45,8 +43,7 @@ final _plugins = [
   ),
   Plugin(
     title: 'cert-manager',
-    description:
-        'cert-manager is a powerful and extensible X.509 certificate controller for Kubernetes and OpenShift workloads',
+    description: 'cert-manager is a powerful and extensible X.509 certificate controller for Kubernetes and OpenShift workloads',
     icon: 'assets/plugins/cert-manager.svg',
     widget: const PluginCertManager(),
   ),
@@ -64,8 +61,7 @@ final _plugins = [
   ),
   Plugin(
     title: 'Prometheus',
-    description:
-        'From metrics to insight: Power your metrics and alerting with the leading open-source monitoring solution',
+    description: 'From metrics to insight: Power your metrics and alerting with the leading open-source monitoring solution',
     icon: 'assets/plugins/prometheus.svg',
     widget: const PluginPrometheusList(),
   ),
@@ -182,9 +178,9 @@ class Plugins extends StatelessWidget {
               ),
             ),
             Text(
-              Characters(
-                activeCluster?.name ?? 'No Active Cluster',
-              ).replaceAll(Characters(''), Characters('\u{200B}')).toString(),
+              Characters(activeCluster?.name ?? 'No Active Cluster')
+                  .replaceAll(Characters(''), Characters('\u{200B}'))
+                  .toString(),
               textAlign: TextAlign.center,
               style: const TextStyle(
                 fontSize: 14,

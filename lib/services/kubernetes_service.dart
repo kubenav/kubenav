@@ -64,24 +64,26 @@ class KubernetesService {
       '${cluster.name}, $method, $url, $body',
     );
 
-    final String result = await platform
-        .invokeMethod('kubernetesRequest', <String, dynamic>{
-          'clusterServer': cluster.clusterServer,
-          'clusterTLSServerName': cluster.clusterTLSServerName,
-          'clusterCertificateAuthorityData':
-              cluster.clusterCertificateAuthorityData,
-          'clusterInsecureSkipTLSVerify': cluster.clusterInsecureSkipTLSVerify,
-          'userClientCertificateData': cluster.userClientCertificateData,
-          'userClientKeyData': cluster.userClientKeyData,
-          'userToken': cluster.userToken,
-          'userUsername': cluster.userUsername,
-          'userPassword': cluster.userPassword,
-          'proxy': proxy,
-          'timeout': timeout,
-          'requestMethod': method,
-          'requestURL': url,
-          'requestBody': body,
-        });
+    final String result = await platform.invokeMethod(
+      'kubernetesRequest',
+      <String, dynamic>{
+        'clusterServer': cluster.clusterServer,
+        'clusterTLSServerName': cluster.clusterTLSServerName,
+        'clusterCertificateAuthorityData':
+            cluster.clusterCertificateAuthorityData,
+        'clusterInsecureSkipTLSVerify': cluster.clusterInsecureSkipTLSVerify,
+        'userClientCertificateData': cluster.userClientCertificateData,
+        'userClientKeyData': cluster.userClientKeyData,
+        'userToken': cluster.userToken,
+        'userUsername': cluster.userUsername,
+        'userPassword': cluster.userPassword,
+        'proxy': proxy,
+        'timeout': timeout,
+        'requestMethod': method,
+        'requestURL': url,
+        'requestBody': body,
+      },
+    );
 
     Logger.log(
       'KubernetesService kubernetesRequest',

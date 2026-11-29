@@ -1,7 +1,5 @@
 import 'dart:convert';
 
-import 'package:flutter/material.dart';
-
 import 'package:kubenav/models/kubernetes/schema.models.swagger.dart';
 import 'package:kubenav/utils/constants.dart';
 import 'package:kubenav/utils/resources.dart';
@@ -13,13 +11,13 @@ import 'package:kubenav/widgets/resources/resources/resources_events.dart';
 import 'package:kubenav/widgets/resources/resources/resources_pods.dart';
 import 'package:kubenav/widgets/resources/resources_list.dart';
 import 'package:kubenav/widgets/shared/app_prometheus_charts_widget.dart';
+import 'package:material_ui/material_ui.dart';
 
 final resourceNetworkPolicy = Resource(
   category: ResourceCategories.discoveryandloadbalancing,
   plural: 'NetworkPolicies',
   singular: 'NetworkPolicy',
-  description:
-      'NetworkPolicies are an application-centric construct which allow you to specify how a pod is allowed to communicate with various network "entities" over the network.',
+  description: 'NetworkPolicies are an application-centric construct which allow you to specify how a pod is allowed to communicate with various network "entities" over the network.',
   path: '/apis/networking.k8s.io/v1',
   resource: 'networkpolicies',
   scope: ResourceScope.namespaced,
@@ -65,28 +63,27 @@ final resourceNetworkPolicy = Resource(
   toJson: (dynamic item) {
     return json.decode(json.encode(item));
   },
-  listItemBuilder:
-      (BuildContext context, Resource resource, ResourceItem listItem) {
-        final item = listItem.item as IoK8sApiNetworkingV1NetworkPolicy;
-        final status = listItem.status;
+  listItemBuilder: (BuildContext context, Resource resource, ResourceItem listItem) {
+    final item = listItem.item as IoK8sApiNetworkingV1NetworkPolicy;
+    final status = listItem.status;
 
-        final podSelector = item.spec?.podSelector?.matchLabels?.entries
-            .map((e) => '${e.key}=${e.value}')
-            .toList();
+    final podSelector = item.spec?.podSelector?.matchLabels?.entries
+        .map((e) => '${e.key}=${e.value}')
+        .toList();
 
-        return ResourcesListItem(
-          name: item.metadata?.name ?? '',
-          namespace: item.metadata?.namespace,
-          resource: resource,
-          item: item,
-          status: status,
-          details: [
-            'Namespace: ${item.metadata?.namespace ?? '-'}',
-            'Pod Selector: ${podSelector != null && podSelector.isNotEmpty ? podSelector.join(', ') : '-'}',
-            'Age: ${getAge(item.metadata?.creationTimestamp)}',
-          ],
-        );
-      },
+    return ResourcesListItem(
+      name: item.metadata?.name ?? '',
+      namespace: item.metadata?.namespace,
+      resource: resource,
+      item: item,
+      status: status,
+      details: [
+        'Namespace: ${item.metadata?.namespace ?? '-'}',
+        'Pod Selector: ${podSelector != null && podSelector.isNotEmpty ? podSelector.join(', ') : '-'}',
+        'Age: ${getAge(item.metadata?.creationTimestamp)}',
+      ],
+    );
+  },
   previewItemBuilder: (dynamic listItem) {
     final item = listItem as IoK8sApiNetworkingV1NetworkPolicy;
 

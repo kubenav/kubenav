@@ -1,7 +1,5 @@
 import 'dart:convert';
 
-import 'package:flutter/material.dart';
-
 import 'package:kubenav/models/kubernetes/schema.models.swagger.dart';
 import 'package:kubenav/utils/constants.dart';
 import 'package:kubenav/utils/resources.dart';
@@ -10,13 +8,13 @@ import 'package:kubenav/widgets/resources/helpers/details_item_metadata.dart';
 import 'package:kubenav/widgets/resources/resources/resources.dart';
 import 'package:kubenav/widgets/resources/resources_list.dart';
 import 'package:kubenav/widgets/shared/app_prometheus_charts_widget.dart';
+import 'package:material_ui/material_ui.dart';
 
 final resourceEvent = Resource(
   category: ResourceCategories.cluster,
   plural: 'Events',
   singular: 'Event',
-  description:
-      'Events are automatically created when other resources have state changes, errors, or other messages that should be broadcast to the system.',
+  description: 'Events are automatically created when other resources have state changes, errors, or other messages that should be broadcast to the system.',
   path: '/api/v1',
   resource: 'events',
   scope: ResourceScope.namespaced,

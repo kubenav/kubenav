@@ -1,7 +1,6 @@
-import 'package:flutter/cupertino.dart';
-import 'package:flutter/material.dart';
-
 import 'package:catppuccin_flutter/catppuccin_flutter.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:xterm/xterm.dart' as xterm;
 
 /// [CustomColors] defines some custom colors which can be used across the app.

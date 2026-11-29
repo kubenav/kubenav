@@ -1,7 +1,5 @@
 import 'dart:convert';
 
-import 'package:flutter/material.dart';
-
 import 'package:kubenav/models/kubernetes/schema.models.swagger.dart';
 import 'package:kubenav/utils/constants.dart';
 import 'package:kubenav/utils/navigate.dart';
@@ -16,13 +14,13 @@ import 'package:kubenav/widgets/resources/resources/resources.dart';
 import 'package:kubenav/widgets/resources/resources/resources_events.dart';
 import 'package:kubenav/widgets/resources/resources_details.dart';
 import 'package:kubenav/widgets/resources/resources_list.dart';
+import 'package:material_ui/material_ui.dart';
 
 final Resource fluxResourceKustomization = Resource(
   category: FluxResourceCategories.kustomizeController,
   plural: 'Kustomizations',
   singular: 'Kustomization',
-  description:
-      'The Kustomization API defines a pipeline for fetching, decrypting, building, validating and applying Kustomize overlays or plain Kubernetes items',
+  description: 'The Kustomization API defines a pipeline for fetching, decrypting, building, validating and applying Kustomize overlays or plain Kubernetes items',
   path: '/apis/kustomize.toolkit.fluxcd.io/v1',
   resource: 'kustomizations',
   scope: ResourceScope.namespaced,
@@ -31,9 +29,8 @@ final Resource fluxResourceKustomization = Resource(
   template: resourceDefaultTemplate,
   decodeListData: (ResourcesListData data) {
     final parsed = json.decode(data.list);
-    final items = IoFluxcdToolkitKustomizeV1KustomizationList.fromJson(
-      parsed,
-    ).items;
+    final items = IoFluxcdToolkitKustomizeV1KustomizationList.fromJson(parsed)
+        .items;
 
     return items.map((e) {
       final status =

@@ -1,7 +1,5 @@
 import 'dart:convert';
 
-import 'package:flutter/material.dart';
-
 import 'package:kubenav/models/kubernetes/schema.models.swagger.dart';
 import 'package:kubenav/utils/constants.dart';
 import 'package:kubenav/utils/navigate.dart';
@@ -16,13 +14,13 @@ import 'package:kubenav/widgets/resources/resources/resources.dart';
 import 'package:kubenav/widgets/resources/resources/resources_events.dart';
 import 'package:kubenav/widgets/resources/resources_details.dart';
 import 'package:kubenav/widgets/resources/resources_list.dart';
+import 'package:material_ui/material_ui.dart';
 
 final Resource fluxResourceHelmRelease = Resource(
   category: FluxResourceCategories.helmController,
   plural: 'Helm Releases',
   singular: 'Helm Release',
-  description:
-      'The HelmRelease API allows for controller-driven reconciliation of Helm releases via Helm actions such as install, upgrade, test, uninstall, and rollback',
+  description: 'The HelmRelease API allows for controller-driven reconciliation of Helm releases via Helm actions such as install, upgrade, test, uninstall, and rollback',
   path: '/apis/helm.toolkit.fluxcd.io/v2',
   resource: 'helmreleases',
   scope: ResourceScope.namespaced,

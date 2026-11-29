@@ -1,7 +1,3 @@
-import 'package:flutter/material.dart';
-
-import 'package:provider/provider.dart';
-
 import 'package:kubenav/models/cluster.dart';
 import 'package:kubenav/models/cluster_provider.dart';
 import 'package:kubenav/repositories/app_repository.dart';
@@ -15,6 +11,8 @@ import 'package:kubenav/utils/showmodal.dart';
 import 'package:kubenav/utils/themes.dart';
 import 'package:kubenav/widgets/settings/clusters/settings_edit_cluster.dart';
 import 'package:kubenav/widgets/shared/app_list_item.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:provider/provider.dart';
 
 /// The [SettingsClusterItem] widget is used to display a single cluster in the
 /// [SettingsClusters] widget. The widget also makes an API call to the health

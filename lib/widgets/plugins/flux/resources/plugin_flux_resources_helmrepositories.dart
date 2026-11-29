@@ -1,7 +1,5 @@
 import 'dart:convert';
 
-import 'package:flutter/material.dart';
-
 import 'package:kubenav/models/kubernetes/schema.models.swagger.dart';
 import 'package:kubenav/utils/constants.dart';
 import 'package:kubenav/utils/resources.dart';
@@ -13,13 +11,13 @@ import 'package:kubenav/widgets/resources/helpers/details_resources_preview.dart
 import 'package:kubenav/widgets/resources/resources/resources.dart';
 import 'package:kubenav/widgets/resources/resources/resources_events.dart';
 import 'package:kubenav/widgets/resources/resources_list.dart';
+import 'package:material_ui/material_ui.dart';
 
 final Resource fluxResourceHelmRepository = Resource(
   category: FluxResourceCategories.sourceController,
   plural: 'Helm Repositories',
   singular: 'Helm Repository',
-  description:
-      'The HelmRepository API defines a Source to produce an Artifact for a Helm repository index file or OCI Helm repository',
+  description: 'The HelmRepository API defines a Source to produce an Artifact for a Helm repository index file or OCI Helm repository',
   path: '/apis/source.toolkit.fluxcd.io/v1',
   resource: 'helmrepositories',
   scope: ResourceScope.namespaced,
@@ -28,9 +26,8 @@ final Resource fluxResourceHelmRepository = Resource(
   template: resourceDefaultTemplate,
   decodeListData: (ResourcesListData data) {
     final parsed = json.decode(data.list);
-    final items = IoFluxcdToolkitSourceV1HelmRepositoryList.fromJson(
-      parsed,
-    ).items;
+    final items = IoFluxcdToolkitSourceV1HelmRepositoryList.fromJson(parsed)
+        .items;
 
     return items.map((e) {
       final status =

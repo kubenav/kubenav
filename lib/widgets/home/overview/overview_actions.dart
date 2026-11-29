@@ -1,7 +1,3 @@
-import 'package:flutter/material.dart';
-
-import 'package:provider/provider.dart';
-
 import 'package:kubenav/repositories/sponsor_repository.dart';
 import 'package:kubenav/utils/constants.dart';
 import 'package:kubenav/utils/custom_icons.dart';
@@ -15,6 +11,8 @@ import 'package:kubenav/widgets/settings/settings.dart';
 import 'package:kubenav/widgets/settings/settings/sponsor/settings_sponsor_actions.dart';
 import 'package:kubenav/widgets/settings/settings_clusters.dart';
 import 'package:kubenav/widgets/shared/app_resource_actions.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:provider/provider.dart';
 
 class OverviewActions extends StatelessWidget {
   const OverviewActions({super.key});

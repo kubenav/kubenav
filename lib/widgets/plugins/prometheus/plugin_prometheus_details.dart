@@ -1,11 +1,6 @@
 import 'dart:convert';
 
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
-
-import 'package:provider/provider.dart';
-import 'package:yaml/yaml.dart';
-
 import 'package:kubenav/models/kubernetes/schema.models.swagger.dart';
 import 'package:kubenav/models/plugins/prometheus.dart';
 import 'package:kubenav/repositories/app_repository.dart';
@@ -16,6 +11,9 @@ import 'package:kubenav/widgets/shared/app_bottom_navigation_bar_widget.dart';
 import 'package:kubenav/widgets/shared/app_error_widget.dart';
 import 'package:kubenav/widgets/shared/app_floating_action_buttons_widget.dart';
 import 'package:kubenav/widgets/shared/app_prometheus_charts_widget.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:provider/provider.dart';
+import 'package:yaml/yaml.dart';
 
 List<Chart> _decodeResult(String result) {
   final parsed = json.decode(result);
@@ -107,9 +105,9 @@ class _PluginPrometheusDetailsState extends State<PluginPrometheusDetails> {
         title: Column(
           children: [
             Text(
-              Characters(
-                widget.name,
-              ).replaceAll(Characters(''), Characters('\u{200B}')).toString(),
+              Characters(widget.name)
+                  .replaceAll(Characters(''), Characters('\u{200B}'))
+                  .toString(),
               textAlign: TextAlign.center,
               style: const TextStyle(
                 fontSize: 20,
@@ -118,9 +116,9 @@ class _PluginPrometheusDetailsState extends State<PluginPrometheusDetails> {
               ),
             ),
             Text(
-              Characters(
-                widget.namespace,
-              ).replaceAll(Characters(''), Characters('\u{200B}')).toString(),
+              Characters(widget.namespace)
+                  .replaceAll(Characters(''), Characters('\u{200B}'))
+                  .toString(),
               textAlign: TextAlign.center,
               style: const TextStyle(
                 fontSize: 14,

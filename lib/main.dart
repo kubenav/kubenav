@@ -1,8 +1,4 @@
-import 'package:flutter/material.dart';
-
 import 'package:flutter_native_splash/flutter_native_splash.dart';
-import 'package:provider/provider.dart';
-
 import 'package:kubenav/repositories/app_repository.dart';
 import 'package:kubenav/repositories/bookmarks_repository.dart';
 import 'package:kubenav/repositories/clusters_repository.dart';
@@ -14,6 +10,8 @@ import 'package:kubenav/repositories/theme_repository.dart';
 import 'package:kubenav/utils/storage.dart';
 import 'package:kubenav/utils/themes.dart';
 import 'package:kubenav/widgets/home/home.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:provider/provider.dart';
 
 void main() async {
   WidgetsBinding widgetsBinding = WidgetsFlutterBinding.ensureInitialized();
@@ -63,6 +61,14 @@ class AppMaterialApp extends StatelessWidget {
         darkTheme: darkTheme,
         themeMode: themeRepository.themeMode,
         debugShowCheckedModeBanner: false,
+        // Some third-party packages (e.g. flutter_markdown, flutter_slidable,
+        // fl_chart and xterm) still use package:flutter/material.dart. The
+        // bridge provides the theme and localizations of package:material_ui
+        // to these widgets, until they are migrated to package:material_ui.
+        builder: (BuildContext context, Widget? child) {
+          // ignore: deprecated_member_use
+          return MaterialUiCompatibilityBridge(child: child!);
+        },
         home: const Home(),
       ),
     );

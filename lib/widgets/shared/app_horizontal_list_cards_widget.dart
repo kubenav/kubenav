@@ -1,10 +1,8 @@
-import 'package:flutter/material.dart';
-
 import 'package:flutter_svg/flutter_svg.dart';
-
 import 'package:kubenav/utils/constants.dart';
 import 'package:kubenav/utils/helpers.dart';
 import 'package:kubenav/utils/themes.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// [AppHorizontalListCardsModel] is the model, which is used to create a card
 /// in the horizontal list. The [subtitle] of a card is of the type
@@ -92,9 +90,9 @@ class AppHorizontalListCardsWidget extends StatelessWidget {
       children: subtitle
           .map(
             (e) => Text(
-              Characters(
-                e,
-              ).replaceAll(Characters(''), Characters('\u{200B}')).toString(),
+              Characters(e)
+                  .replaceAll(Characters(''), Characters('\u{200B}'))
+                  .toString(),
               overflow: TextOverflow.ellipsis,
               maxLines: 1,
               style: secondaryTextStyle(context),
@@ -150,9 +148,9 @@ class AppHorizontalListCardsWidget extends StatelessWidget {
                 decoration: BoxDecoration(
                   boxShadow: [
                     BoxShadow(
-                      color: Theme.of(
-                        context,
-                      ).extension<CustomColors>()!.shadow,
+                      color: Theme.of(context)
+                          .extension<CustomColors>()!
+                          .shadow,
                       blurRadius: Constants.sizeBorderBlurRadius,
                       spreadRadius: Constants.sizeBorderSpreadRadius,
                       offset: const Offset(0.0, 0.0),

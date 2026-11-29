@@ -1,13 +1,11 @@
 import 'dart:io' show Platform;
 import 'dart:math' show Random;
 
-import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-
-import 'package:url_launcher/url_launcher.dart';
-
 import 'package:kubenav/utils/constants.dart';
 import 'package:kubenav/utils/themes.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 /// [normalTextStyle] applies our default styles for normal text.
 TextStyle normalTextStyle(

@@ -1,7 +1,5 @@
 import 'dart:convert';
 
-import 'package:flutter/material.dart';
-
 import 'package:kubenav/models/kubernetes/schema.models.swagger.dart';
 import 'package:kubenav/utils/constants.dart';
 import 'package:kubenav/utils/navigate.dart';
@@ -18,13 +16,13 @@ import 'package:kubenav/widgets/resources/resources/resources.dart';
 import 'package:kubenav/widgets/resources/resources/resources_events.dart';
 import 'package:kubenav/widgets/resources/resources_details.dart';
 import 'package:kubenav/widgets/resources/resources_list.dart';
+import 'package:material_ui/material_ui.dart';
 
 final Resource certManagerResourceCertificateRequest = Resource(
   category: CertManagerResourceCategories.certificates,
   plural: 'CertificateRequests',
   singular: 'CertificateRequest',
-  description:
-      'A CertificateRequest is used to request a signed certificate from one of the configured issuers',
+  description: 'A CertificateRequest is used to request a signed certificate from one of the configured issuers',
   path: '/apis/cert-manager.io/v1',
   resource: 'certificaterequests',
   scope: ResourceScope.namespaced,

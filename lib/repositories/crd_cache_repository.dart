@@ -1,10 +1,6 @@
 import 'dart:convert';
 
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
-
-import 'package:provider/provider.dart';
-
 import 'package:kubenav/models/kubernetes/schema.models.swagger.dart';
 import 'package:kubenav/repositories/app_repository.dart';
 import 'package:kubenav/repositories/clusters_repository.dart';
@@ -12,6 +8,8 @@ import 'package:kubenav/services/kubernetes_service.dart';
 import 'package:kubenav/utils/logger.dart';
 import 'package:kubenav/utils/storage.dart';
 import 'package:kubenav/widgets/resources/resources/resources_customresourcedefinitions.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:provider/provider.dart';
 
 /// The [CRDsCacheRepository] is used to cache all the users CRDs, so that we
 /// don't need to fetch them every time we need them in the `goToReference`
@@ -99,10 +97,12 @@ class CRDsCacheRepository {
         );
 
     _crds =
-        (await compute(resourceCustomResourceDefinition.decodeList, result))
-            as List<
-              IoK8sApiextensionsApiserverPkgApisApiextensionsV1CustomResourceDefinition
-            >;
+        (await compute(
+          resourceCustomResourceDefinition.decodeList,
+          result,
+        )) as List<
+          IoK8sApiextensionsApiserverPkgApisApiextensionsV1CustomResourceDefinition
+        >;
     await _save();
   }
 

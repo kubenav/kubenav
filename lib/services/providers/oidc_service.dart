@@ -134,18 +134,20 @@ class OIDCService {
     String state,
   ) async {
     try {
-      final String result = await platform
-          .invokeMethod('oidcGetLink', <String, dynamic>{
-            'discoveryURL': discoveryURL,
-            'clientID': clientID,
-            'clientSecret': clientSecret,
-            'certificateAuthority': certificateAuthority,
-            'scopes': scopes,
-            'addDefaultScopes': addDefaultScopes,
-            'redirectURL': redirectURL,
-            'pkceMethod': pkceMethod,
-            'state': state,
-          });
+      final String result = await platform.invokeMethod(
+        'oidcGetLink',
+        <String, dynamic>{
+          'discoveryURL': discoveryURL,
+          'clientID': clientID,
+          'clientSecret': clientSecret,
+          'certificateAuthority': certificateAuthority,
+          'scopes': scopes,
+          'addDefaultScopes': addDefaultScopes,
+          'redirectURL': redirectURL,
+          'pkceMethod': pkceMethod,
+          'state': state,
+        },
+      );
 
       Logger.log('OIDCService getLink', 'Link was generated', result);
 
@@ -177,20 +179,22 @@ class OIDCService {
     bool useAccessToken,
   ) async {
     try {
-      final String result = await platform
-          .invokeMethod('oidcGetRefreshToken', <String, dynamic>{
-            'discoveryURL': discoveryURL,
-            'clientID': clientID,
-            'clientSecret': clientSecret,
-            'certificateAuthority': certificateAuthority,
-            'scopes': scopes,
-            'addDefaultScopes': addDefaultScopes,
-            'redirectURL': redirectURL,
-            'pkceMethod': pkceMethod,
-            'code': code,
-            'verifier': verifier,
-            'useAccessToken': useAccessToken,
-          });
+      final String result = await platform.invokeMethod(
+        'oidcGetRefreshToken',
+        <String, dynamic>{
+          'discoveryURL': discoveryURL,
+          'clientID': clientID,
+          'clientSecret': clientSecret,
+          'certificateAuthority': certificateAuthority,
+          'scopes': scopes,
+          'addDefaultScopes': addDefaultScopes,
+          'redirectURL': redirectURL,
+          'pkceMethod': pkceMethod,
+          'code': code,
+          'verifier': verifier,
+          'useAccessToken': useAccessToken,
+        },
+      );
 
       Logger.log(
         'OIDCService getRefreshToken',
@@ -228,18 +232,20 @@ class OIDCService {
     bool useAccessToken,
   ) async {
     try {
-      final String result = await platform
-          .invokeMethod('oidcGetAccessToken', <String, dynamic>{
-            'discoveryURL': discoveryURL,
-            'clientID': clientID,
-            'clientSecret': clientSecret,
-            'certificateAuthority': certificateAuthority,
-            'scopes': scopes,
-            'addDefaultScopes': addDefaultScopes,
-            'redirectURL': redirectURL,
-            'refreshToken': refreshToken,
-            'useAccessToken': useAccessToken,
-          });
+      final String result = await platform.invokeMethod(
+        'oidcGetAccessToken',
+        <String, dynamic>{
+          'discoveryURL': discoveryURL,
+          'clientID': clientID,
+          'clientSecret': clientSecret,
+          'certificateAuthority': certificateAuthority,
+          'scopes': scopes,
+          'addDefaultScopes': addDefaultScopes,
+          'redirectURL': redirectURL,
+          'refreshToken': refreshToken,
+          'useAccessToken': useAccessToken,
+        },
+      );
 
       Logger.log('OIDCService getAccessToken', 'Access Token Returned', result);
 
@@ -272,14 +278,16 @@ class OIDCService {
     bool addDefaultScopes,
   ) async {
     try {
-      final String result = await platform
-          .invokeMethod('oidcDeviceAuth', <String, dynamic>{
-            'discoveryURL': discoveryURL,
-            'clientID': clientID,
-            'certificateAuthority': certificateAuthority,
-            'scopes': scopes,
-            'addDefaultScopes': addDefaultScopes,
-          });
+      final String result = await platform.invokeMethod(
+        'oidcDeviceAuth',
+        <String, dynamic>{
+          'discoveryURL': discoveryURL,
+          'clientID': clientID,
+          'certificateAuthority': certificateAuthority,
+          'scopes': scopes,
+          'addDefaultScopes': addDefaultScopes,
+        },
+      );
 
       Logger.log('OIDCService deviceAuth', 'Device Auth Data Returned', result);
 
@@ -313,16 +321,18 @@ class OIDCService {
     bool useAccessToken,
   ) async {
     try {
-      final String result = await platform
-          .invokeMethod('oidcDeviceAuthGetRefreshToken', <String, dynamic>{
-            'discoveryURL': discoveryURL,
-            'clientID': clientID,
-            'certificateAuthority': certificateAuthority,
-            'scopes': scopes,
-            'addDefaultScopes': addDefaultScopes,
-            'deviceCode': deviceCode,
-            'useAccessToken': useAccessToken,
-          });
+      final String result = await platform.invokeMethod(
+        'oidcDeviceAuthGetRefreshToken',
+        <String, dynamic>{
+          'discoveryURL': discoveryURL,
+          'clientID': clientID,
+          'certificateAuthority': certificateAuthority,
+          'scopes': scopes,
+          'addDefaultScopes': addDefaultScopes,
+          'deviceCode': deviceCode,
+          'useAccessToken': useAccessToken,
+        },
+      );
 
       Logger.log(
         'OIDCService deviceAuthGetRefreshToken',

@@ -1,5 +1,3 @@
-import 'package:flutter/material.dart';
-
 import 'package:kubenav/widgets/resources/resources/resources_certificatesigningrequests.dart';
 import 'package:kubenav/widgets/resources/resources/resources_clusterrolebindings.dart';
 import 'package:kubenav/widgets/resources/resources/resources_clusterroles.dart';
@@ -32,6 +30,7 @@ import 'package:kubenav/widgets/resources/resources/resources_services.dart';
 import 'package:kubenav/widgets/resources/resources/resources_statefulsets.dart';
 import 'package:kubenav/widgets/resources/resources/resources_storageclasses.dart';
 import 'package:kubenav/widgets/resources/resources_list.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// [ResourceCategories] defines the different categories of Kubernetes
 /// resources. The categories are used to group the resources within the UI.

@@ -1,7 +1,3 @@
-import 'package:flutter/material.dart';
-
-import 'package:provider/provider.dart';
-
 import 'package:kubenav/repositories/app_repository.dart';
 import 'package:kubenav/utils/constants.dart';
 import 'package:kubenav/utils/custom_icons.dart';
@@ -10,6 +6,8 @@ import 'package:kubenav/widgets/home/home.dart';
 import 'package:kubenav/widgets/plugins/plugins.dart';
 import 'package:kubenav/widgets/resources/resources.dart';
 import 'package:kubenav/widgets/settings/settings.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:provider/provider.dart';
 
 /// [AppBottomNavigationBarWidget] is the global bottom navigation bar for our
 /// app. It provides easy access to the most important pages of the app and
@@ -32,9 +30,8 @@ class AppBottomNavigationBarWidget extends StatelessWidget {
       type: BottomNavigationBarType.fixed,
       backgroundColor: Theme.of(context).colorScheme.primary,
       selectedItemColor: Theme.of(context).colorScheme.onPrimary,
-      unselectedItemColor: Theme.of(
-        context,
-      ).colorScheme.onPrimary.withValues(alpha: 0.60),
+      unselectedItemColor: Theme.of(context).colorScheme.onPrimary
+          .withValues(alpha: 0.60),
       selectedFontSize: 14,
       unselectedFontSize: 14,
       currentIndex: appRepository.currentPageIndex,

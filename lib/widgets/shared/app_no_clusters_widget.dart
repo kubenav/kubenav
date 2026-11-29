@@ -1,11 +1,10 @@
-import 'package:flutter/material.dart';
-
 import 'package:kubenav/utils/constants.dart';
 import 'package:kubenav/utils/custom_icons.dart';
 import 'package:kubenav/utils/helpers.dart';
 import 'package:kubenav/utils/navigate.dart';
 import 'package:kubenav/utils/themes.dart';
 import 'package:kubenav/widgets/settings/settings_clusters.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// [AppNoClustersWidget] is a widget, which can be displayed when no clusters
 /// are configured in the app. On mobile, it will show the user an option to

@@ -1,5 +1,3 @@
-import 'package:flutter/material.dart';
-
 import 'package:kubenav/utils/showmodal.dart';
 import 'package:kubenav/widgets/plugins/flux/actions/plugin_flux_reconcile.dart';
 import 'package:kubenav/widgets/plugins/flux/actions/plugin_flux_resume.dart';
@@ -13,6 +11,7 @@ import 'package:kubenav/widgets/plugins/flux/resources/plugin_flux_resources_kus
 import 'package:kubenav/widgets/plugins/flux/resources/plugin_flux_resources_ocirepositories.dart';
 import 'package:kubenav/widgets/resources/resources/resources.dart';
 import 'package:kubenav/widgets/shared/app_resource_actions.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// [FluxResourceCategories] defines the different categories of resources
 /// supported by the Flux plugin. At the moment we are only supporting the Flux

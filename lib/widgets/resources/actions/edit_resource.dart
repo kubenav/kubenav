@@ -1,14 +1,9 @@
 import 'dart:convert';
 
-import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
-
 import 'package:code_text_field/code_text_field.dart';
+import 'package:flutter/foundation.dart';
 import 'package:highlight/languages/json.dart' as highlight_json;
 import 'package:highlight/languages/yaml.dart' as highlight_yaml;
-import 'package:provider/provider.dart';
-import 'package:yaml/yaml.dart';
-
 import 'package:kubenav/repositories/app_repository.dart';
 import 'package:kubenav/repositories/clusters_repository.dart';
 import 'package:kubenav/services/helpers_service.dart';
@@ -20,6 +15,10 @@ import 'package:kubenav/utils/showmodal.dart';
 import 'package:kubenav/utils/themes.dart';
 import 'package:kubenav/widgets/resources/resources/resources.dart';
 import 'package:kubenav/widgets/shared/app_bottom_sheet_widget.dart';
+import 'package:kubenav/widgets/shared/app_legacy_material_widget.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:provider/provider.dart';
+import 'package:yaml/yaml.dart';
 
 /// The [PrepareJSONPatchData] class is used to prepare the data for the JSON
 /// patch via the [_prepareJSONPatch] function.
@@ -232,16 +231,18 @@ class _EditResourceState extends State<EditResource> {
             left: Constants.spacingMiddle,
             right: Constants.spacingMiddle,
           ),
-          child: CodeTheme(
-            data: CodeThemeData(
-              styles: Theme.of(context).extension<EditorColors>()!.getTheme(),
-            ),
-            child: CodeField(
-              controller: _codeController,
-              enabled: true,
-              textStyle: TextStyle(
-                fontSize: 14,
-                fontFamily: getMonospaceFontFamily(),
+          child: AppLegacyMaterialWidget(
+            child: CodeTheme(
+              data: CodeThemeData(
+                styles: Theme.of(context).extension<EditorColors>()!.getTheme(),
+              ),
+              child: CodeField(
+                controller: _codeController,
+                enabled: true,
+                textStyle: TextStyle(
+                  fontSize: 14,
+                  fontFamily: getMonospaceFontFamily(),
+                ),
               ),
             ),
           ),

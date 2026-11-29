@@ -1,9 +1,5 @@
 import 'dart:convert';
 
-import 'package:flutter/material.dart';
-
-import 'package:provider/provider.dart';
-
 import 'package:kubenav/models/kubernetes/schema.models.swagger.dart';
 import 'package:kubenav/repositories/app_repository.dart';
 import 'package:kubenav/repositories/clusters_repository.dart';
@@ -20,13 +16,14 @@ import 'package:kubenav/widgets/resources/resources/resources_events.dart';
 import 'package:kubenav/widgets/resources/resources/resources_pods.dart';
 import 'package:kubenav/widgets/resources/resources_list.dart';
 import 'package:kubenav/widgets/shared/app_prometheus_charts_widget.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:provider/provider.dart';
 
 final resourceService = Resource(
   category: ResourceCategories.discoveryandloadbalancing,
   plural: 'Services',
   singular: 'Service',
-  description:
-      'An abstract way to expose an application running on a set of Pods as a network service.',
+  description: 'An abstract way to expose an application running on a set of Pods as a network service.',
   path: '/api/v1',
   resource: 'services',
   scope: ResourceScope.namespaced,

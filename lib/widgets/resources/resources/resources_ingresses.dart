@@ -1,7 +1,5 @@
 import 'dart:convert';
 
-import 'package:flutter/material.dart';
-
 import 'package:kubenav/models/kubernetes/schema.models.swagger.dart';
 import 'package:kubenav/utils/constants.dart';
 import 'package:kubenav/utils/navigate.dart';
@@ -15,13 +13,13 @@ import 'package:kubenav/widgets/resources/resources/resources_ingressclasses.dar
 import 'package:kubenav/widgets/resources/resources_details.dart';
 import 'package:kubenav/widgets/resources/resources_list.dart';
 import 'package:kubenav/widgets/shared/app_prometheus_charts_widget.dart';
+import 'package:material_ui/material_ui.dart';
 
 final resourceIngress = Resource(
   category: ResourceCategories.discoveryandloadbalancing,
   plural: 'Ingresses',
   singular: 'Ingress',
-  description:
-      'An API object that manages external access to the services in a cluster, typically HTTP.',
+  description: 'An API object that manages external access to the services in a cluster, typically HTTP.',
   path: '/apis/networking.k8s.io/v1',
   resource: 'ingresses',
   scope: ResourceScope.namespaced,

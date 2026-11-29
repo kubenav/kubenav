@@ -1,10 +1,9 @@
-import 'package:flutter/material.dart';
-
 import 'package:kubenav/models/plugins/time.dart';
 import 'package:kubenav/utils/constants.dart';
 import 'package:kubenav/utils/helpers.dart';
 import 'package:kubenav/widgets/shared/app_bottom_sheet_widget.dart';
 import 'package:kubenav/widgets/shared/app_list_item.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// [times] is a list of all time values which are supported.
 List<String> times = [

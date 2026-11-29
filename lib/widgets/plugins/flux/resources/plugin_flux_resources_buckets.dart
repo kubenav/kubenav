@@ -1,7 +1,5 @@
 import 'dart:convert';
 
-import 'package:flutter/material.dart';
-
 import 'package:kubenav/models/kubernetes/schema.models.swagger.dart';
 import 'package:kubenav/utils/constants.dart';
 import 'package:kubenav/utils/resources.dart';
@@ -13,13 +11,13 @@ import 'package:kubenav/widgets/resources/helpers/details_resources_preview.dart
 import 'package:kubenav/widgets/resources/resources/resources.dart';
 import 'package:kubenav/widgets/resources/resources/resources_events.dart';
 import 'package:kubenav/widgets/resources/resources_list.dart';
+import 'package:material_ui/material_ui.dart';
 
 final Resource fluxResourceBucket = Resource(
   category: FluxResourceCategories.sourceController,
   plural: 'Buckets',
   singular: 'Bucket',
-  description:
-      'The Bucket API defines a Source to produce an Artifact for objects from storage solutions like Amazon S3, Google Cloud Storage buckets, or any other solution with a S3 compatible API such as Minio, Alibaba Cloud OSS and others',
+  description: 'The Bucket API defines a Source to produce an Artifact for objects from storage solutions like Amazon S3, Google Cloud Storage buckets, or any other solution with a S3 compatible API such as Minio, Alibaba Cloud OSS and others',
   path: '/apis/source.toolkit.fluxcd.io/v1beta2',
   resource: 'buckets',
   scope: ResourceScope.namespaced,

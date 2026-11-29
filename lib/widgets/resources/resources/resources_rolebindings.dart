@@ -1,9 +1,6 @@
 import 'dart:convert';
 
-import 'package:flutter/material.dart';
-
 import 'package:flutter_svg/svg.dart';
-
 import 'package:kubenav/models/kubernetes/schema.models.swagger.dart';
 import 'package:kubenav/utils/constants.dart';
 import 'package:kubenav/utils/helpers.dart';
@@ -21,13 +18,13 @@ import 'package:kubenav/widgets/resources/resources_details.dart';
 import 'package:kubenav/widgets/resources/resources_list.dart';
 import 'package:kubenav/widgets/shared/app_prometheus_charts_widget.dart';
 import 'package:kubenav/widgets/shared/app_vertical_list_simple_widget.dart';
+import 'package:material_ui/material_ui.dart';
 
 final resourceRoleBinding = Resource(
   category: ResourceCategories.rbac,
   plural: 'RoleBindings',
   singular: 'RoleBinding',
-  description:
-      'A role binding grants the permissions defined in a role to a user or set of users.',
+  description: 'A role binding grants the permissions defined in a role to a user or set of users.',
   path: '/apis/rbac.authorization.k8s.io/v1',
   resource: 'rolebindings',
   scope: ResourceScope.namespaced,

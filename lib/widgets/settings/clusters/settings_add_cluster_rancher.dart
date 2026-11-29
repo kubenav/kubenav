@@ -1,10 +1,5 @@
 import 'dart:convert';
 
-import 'package:flutter/material.dart';
-
-import 'package:provider/provider.dart';
-import 'package:yaml/yaml.dart';
-
 import 'package:kubenav/models/cluster_provider.dart';
 import 'package:kubenav/models/kubernetes_extensions/kubeconfig.dart';
 import 'package:kubenav/repositories/clusters_repository.dart';
@@ -16,6 +11,9 @@ import 'package:kubenav/utils/showmodal.dart';
 import 'package:kubenav/utils/themes.dart';
 import 'package:kubenav/widgets/shared/app_bottom_sheet_widget.dart';
 import 'package:kubenav/widgets/shared/app_error_widget.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:provider/provider.dart';
+import 'package:yaml/yaml.dart';
 
 class SettingsAddClusterRancher extends StatefulWidget {
   const SettingsAddClusterRancher({super.key, required this.provider});
@@ -193,9 +191,9 @@ class _SettingsAddClusterRancherState extends State<SettingsAddClusterRancher> {
               }
             },
             title: Text(
-              Characters(
-                _clusters[index].name ?? '',
-              ).replaceAll(Characters(''), Characters('\u{200B}')).toString(),
+              Characters(_clusters[index].name ?? '')
+                  .replaceAll(Characters(''), Characters('\u{200B}'))
+                  .toString(),
               style: normalTextStyle(context),
               overflow: TextOverflow.ellipsis,
             ),

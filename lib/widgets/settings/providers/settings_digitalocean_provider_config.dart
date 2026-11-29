@@ -1,8 +1,3 @@
-import 'package:flutter/material.dart';
-
-import 'package:provider/provider.dart';
-import 'package:uuid/uuid.dart';
-
 import 'package:kubenav/models/cluster_provider.dart';
 import 'package:kubenav/repositories/clusters_repository.dart';
 import 'package:kubenav/utils/constants.dart';
@@ -10,6 +5,9 @@ import 'package:kubenav/utils/logger.dart';
 import 'package:kubenav/utils/showmodal.dart';
 import 'package:kubenav/widgets/settings/clusters/settings_add_cluster_digitalocean.dart';
 import 'package:kubenav/widgets/shared/app_bottom_sheet_widget.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:provider/provider.dart';
+import 'package:uuid/uuid.dart';
 
 class SettingsDigitalOceanProvider extends StatefulWidget {
   const SettingsDigitalOceanProvider({super.key, required this.provider});

@@ -1,11 +1,10 @@
-import 'package:flutter/material.dart';
-
 import 'package:kubenav/utils/showmodal.dart';
 import 'package:kubenav/widgets/plugins/argo/actions/plugin_argo_sync.dart';
 import 'package:kubenav/widgets/plugins/argo/resources/plugin_argo_resources_applications.dart';
 import 'package:kubenav/widgets/plugins/argo/resources/plugin_argo_resources_projects.dart';
 import 'package:kubenav/widgets/resources/resources/resources.dart';
 import 'package:kubenav/widgets/shared/app_resource_actions.dart';
+import 'package:material_ui/material_ui.dart';
 
 // TODO: Implements Application and Project (AppProject), but we could implement
 // ApplicationSet as well.

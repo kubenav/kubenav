@@ -1,11 +1,9 @@
 import 'dart:io';
 
-import 'package:flutter/material.dart';
-
 import 'package:in_app_purchase/in_app_purchase.dart';
-
 import 'package:kubenav/services/sponsor_service.dart';
 import 'package:kubenav/utils/logger.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// [productIDs] is a set of product ids which are configured in the Google Play
 /// Console and in App Store Connect. The set contains all the sponsoring levels

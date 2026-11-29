@@ -1,7 +1,5 @@
 import 'dart:convert';
 
-import 'package:flutter/material.dart';
-
 import 'package:kubenav/models/kubernetes/schema.models.swagger.dart';
 import 'package:kubenav/utils/constants.dart';
 import 'package:kubenav/utils/navigate.dart';
@@ -16,13 +14,13 @@ import 'package:kubenav/widgets/resources/resources/resources.dart';
 import 'package:kubenav/widgets/resources/resources/resources_events.dart';
 import 'package:kubenav/widgets/resources/resources_details.dart';
 import 'package:kubenav/widgets/resources/resources_list.dart';
+import 'package:material_ui/material_ui.dart';
 
 final Resource certManagerResourceChallenge = Resource(
   category: CertManagerResourceCategories.acme,
   plural: 'Challenges',
   singular: 'Challenge',
-  description:
-      'Challenge is a type to represent a Challenge request with an ACME server',
+  description: 'Challenge is a type to represent a Challenge request with an ACME server',
   path: '/apis/acme.cert-manager.io/v1',
   resource: 'challenges',
   scope: ResourceScope.namespaced,

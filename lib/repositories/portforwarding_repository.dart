@@ -1,8 +1,7 @@
-import 'package:flutter/material.dart';
-
 import 'package:kubenav/models/cluster.dart';
 import 'package:kubenav/services/kubernetes_service.dart';
 import 'package:kubenav/utils/logger.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// A [PortForwardingSession] represents a single port forwarding session. Each
 /// port forwarding session requires the [id] of the session and the

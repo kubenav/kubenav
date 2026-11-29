@@ -1,7 +1,5 @@
 import 'dart:convert';
 
-import 'package:flutter/material.dart';
-
 import 'package:kubenav/models/kubernetes/schema.models.swagger.dart';
 import 'package:kubenav/utils/constants.dart';
 import 'package:kubenav/utils/navigate.dart';
@@ -16,13 +14,13 @@ import 'package:kubenav/widgets/resources/resources/resources_events.dart';
 import 'package:kubenav/widgets/resources/resources/resources_secrets.dart';
 import 'package:kubenav/widgets/resources/resources_details.dart';
 import 'package:kubenav/widgets/resources/resources_list.dart';
+import 'package:material_ui/material_ui.dart';
 
 final Resource certManagerResourceIssuer = Resource(
   category: CertManagerResourceCategories.certificates,
   plural: 'Issuers',
   singular: 'Issuer',
-  description:
-      'An Issuer represents a certificate issuing authority which can be referenced as part of issuerRef fields',
+  description: 'An Issuer represents a certificate issuing authority which can be referenced as part of issuerRef fields',
   path: '/apis/cert-manager.io/v1',
   resource: 'issuers',
   scope: ResourceScope.namespaced,
@@ -75,24 +73,23 @@ final Resource certManagerResourceIssuer = Resource(
   toJson: (dynamic item) {
     return json.decode(json.encode(item));
   },
-  listItemBuilder:
-      (BuildContext context, Resource resource, ResourceItem listItem) {
-        final item = listItem.item as IoCertManagerV1Issuer;
-        final status = listItem.status;
+  listItemBuilder: (BuildContext context, Resource resource, ResourceItem listItem) {
+    final item = listItem.item as IoCertManagerV1Issuer;
+    final status = listItem.status;
 
-        return ResourcesListItem(
-          name: item.metadata?.name ?? '',
-          namespace: item.metadata?.namespace ?? '',
-          resource: resource,
-          item: item,
-          status: status,
-          details: [
-            'Namespace: ${item.metadata?.namespace ?? '-'}',
-            'Ready: ${item.status?.conditions != null && item.status!.conditions!.isNotEmpty ? (item.status!.conditions?.where((e) => e.type == 'Ready').firstOrNull?.status ?? '-') : '-'}',
-            'Age: ${getAge(item.metadata?.creationTimestamp)}',
-          ],
-        );
-      },
+    return ResourcesListItem(
+      name: item.metadata?.name ?? '',
+      namespace: item.metadata?.namespace ?? '',
+      resource: resource,
+      item: item,
+      status: status,
+      details: [
+        'Namespace: ${item.metadata?.namespace ?? '-'}',
+        'Ready: ${item.status?.conditions != null && item.status!.conditions!.isNotEmpty ? (item.status!.conditions?.where((e) => e.type == 'Ready').firstOrNull?.status ?? '-') : '-'}',
+        'Age: ${getAge(item.metadata?.creationTimestamp)}',
+      ],
+    );
+  },
   previewItemBuilder: (dynamic listItem) {
     final item = listItem as IoCertManagerV1Issuer;
 

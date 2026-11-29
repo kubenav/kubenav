@@ -1,10 +1,8 @@
-import 'package:flutter/material.dart';
-
 import 'package:flutter_svg/svg.dart';
-
 import 'package:kubenav/utils/constants.dart';
 import 'package:kubenav/utils/helpers.dart';
 import 'package:kubenav/utils/themes.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// [AppBottomSheetWidget] is a widget which can be used within a bottom sheet
 /// to show a bottom sheet with a height of 75% of the display height, for more
@@ -127,9 +125,9 @@ class AppBottomSheetWidget extends StatelessWidget {
                   IconButton(
                     icon: Icon(
                       Icons.close_outlined,
-                      color: Theme.of(
-                        context,
-                      ).extension<CustomColors>()!.textPrimary,
+                      color: Theme.of(context)
+                          .extension<CustomColors>()!
+                          .textPrimary,
                     ),
                     onPressed: closePressed,
                   ),

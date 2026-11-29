@@ -1,7 +1,5 @@
 import 'dart:convert';
 
-import 'package:flutter/material.dart';
-
 import 'package:kubenav/models/kubernetes/schema.models.swagger.dart';
 import 'package:kubenav/models/plugins/prometheus.dart';
 import 'package:kubenav/utils/constants.dart';
@@ -13,13 +11,13 @@ import 'package:kubenav/widgets/resources/resources/resources.dart';
 import 'package:kubenav/widgets/resources/resources/resources_events.dart';
 import 'package:kubenav/widgets/resources/resources_list.dart';
 import 'package:kubenav/widgets/shared/app_prometheus_charts_widget.dart';
+import 'package:material_ui/material_ui.dart';
 
 final resourceResourceQuota = Resource(
   category: ResourceCategories.configAndStorage,
   plural: 'ResourceQuotas',
   singular: 'ResourceQuota',
-  description:
-      'Resource quotas are used to allocate and limit compute resources for individual namespaces within a cluster.',
+  description: 'Resource quotas are used to allocate and limit compute resources for individual namespaces within a cluster.',
   path: '/api/v1',
   resource: 'resourcequotas',
   scope: ResourceScope.namespaced,

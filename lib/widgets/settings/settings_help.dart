@@ -1,7 +1,4 @@
-import 'package:flutter/material.dart';
-
 import 'package:flutter_markdown/flutter_markdown.dart';
-
 import 'package:kubenav/models/help.dart' as help_model;
 import 'package:kubenav/utils/constants.dart';
 import 'package:kubenav/utils/helpers.dart';
@@ -11,6 +8,7 @@ import 'package:kubenav/widgets/shared/app_bottom_navigation_bar_widget.dart';
 import 'package:kubenav/widgets/shared/app_bottom_sheet_widget.dart';
 import 'package:kubenav/widgets/shared/app_floating_action_buttons_widget.dart';
 import 'package:kubenav/widgets/shared/app_vertical_list_simple_widget.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// The [SettingsHelp] widget displays the help screen, where the user can
 /// access all the help texts from the [help_model]. The help screen is divided

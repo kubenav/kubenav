@@ -1,8 +1,6 @@
-import 'package:flutter/material.dart';
-
-import 'package:provider/provider.dart';
-
 import 'package:kubenav/repositories/app_repository.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:provider/provider.dart';
 
 /// [navigate] navigates to the provided [widget]. If a [index] is provided, it
 /// will remove all previous screens from the stack and sets the current page

@@ -1,7 +1,3 @@
-import 'package:flutter/material.dart';
-
-import 'package:provider/provider.dart';
-
 import 'package:kubenav/models/plugins/helm.dart';
 import 'package:kubenav/repositories/app_repository.dart';
 import 'package:kubenav/repositories/clusters_repository.dart';
@@ -21,6 +17,8 @@ import 'package:kubenav/widgets/shared/app_floating_action_buttons_widget.dart';
 import 'package:kubenav/widgets/shared/app_list_item.dart';
 import 'package:kubenav/widgets/shared/app_namespaces_widget.dart';
 import 'package:kubenav/widgets/shared/app_resource_actions.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:provider/provider.dart';
 
 /// The [PluginHelmList] can be used to view all Helm releases for the currently
 /// active cluster and namespace. It shows a list of all Helm releases, with the
@@ -224,9 +222,9 @@ class _PluginHelmListState extends State<PluginHelmList> {
         title: Column(
           children: [
             Text(
-              Characters(
-                'Helm Charts',
-              ).replaceAll(Characters(''), Characters('\u{200B}')).toString(),
+              Characters('Helm Charts')
+                  .replaceAll(Characters(''), Characters('\u{200B}'))
+                  .toString(),
               textAlign: TextAlign.center,
               style: const TextStyle(
                 fontSize: 20,

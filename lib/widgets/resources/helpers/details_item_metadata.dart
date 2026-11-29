@@ -1,8 +1,7 @@
-import 'package:flutter/material.dart';
-
 import 'package:kubenav/models/kubernetes/schema.models.swagger.dart';
 import 'package:kubenav/utils/resources.dart';
 import 'package:kubenav/widgets/resources/helpers/details_item.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// The [DetailsItemMetadata] widget is used to show the metadata of a
 /// Kubernetes resource.

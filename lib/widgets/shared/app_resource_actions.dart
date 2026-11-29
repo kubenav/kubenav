@@ -1,9 +1,8 @@
-import 'package:flutter/material.dart';
-
 import 'package:kubenav/utils/constants.dart';
 import 'package:kubenav/utils/helpers.dart';
 import 'package:kubenav/utils/themes.dart';
 import 'package:kubenav/widgets/shared/app_actions_widget.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// The [AppResourceActionsMode] enum defines all the modes which are supported
 /// by the [AppResourceActions] widget.

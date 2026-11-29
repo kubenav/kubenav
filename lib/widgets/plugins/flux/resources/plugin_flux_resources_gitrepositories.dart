@@ -1,7 +1,5 @@
 import 'dart:convert';
 
-import 'package:flutter/material.dart';
-
 import 'package:kubenav/models/kubernetes/schema.models.swagger.dart';
 import 'package:kubenav/utils/constants.dart';
 import 'package:kubenav/utils/resources.dart';
@@ -13,13 +11,13 @@ import 'package:kubenav/widgets/resources/helpers/details_resources_preview.dart
 import 'package:kubenav/widgets/resources/resources/resources.dart';
 import 'package:kubenav/widgets/resources/resources/resources_events.dart';
 import 'package:kubenav/widgets/resources/resources_list.dart';
+import 'package:material_ui/material_ui.dart';
 
 final Resource fluxResourceGitRepository = Resource(
   category: FluxResourceCategories.sourceController,
   plural: 'Git Repositories',
   singular: 'Git Repository',
-  description:
-      'The GitRepository API defines a Source to produce an Artifact for a Git repository revision',
+  description: 'The GitRepository API defines a Source to produce an Artifact for a Git repository revision',
   path: '/apis/source.toolkit.fluxcd.io/v1',
   resource: 'gitrepositories',
   scope: ResourceScope.namespaced,
@@ -28,9 +26,8 @@ final Resource fluxResourceGitRepository = Resource(
   template: resourceDefaultTemplate,
   decodeListData: (ResourcesListData data) {
     final parsed = json.decode(data.list);
-    final items = IoFluxcdToolkitSourceV1GitRepositoryList.fromJson(
-      parsed,
-    ).items;
+    final items = IoFluxcdToolkitSourceV1GitRepositoryList.fromJson(parsed)
+        .items;
 
     return items.map((e) {
       final status =

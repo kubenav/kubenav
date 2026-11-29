@@ -1,12 +1,11 @@
-import 'package:flutter/material.dart';
-
 import 'package:code_text_field/code_text_field.dart';
 import 'package:highlight/languages/yaml.dart' as highlight_yaml;
-
 import 'package:kubenav/utils/constants.dart';
 import 'package:kubenav/utils/helpers.dart';
 import 'package:kubenav/utils/themes.dart';
 import 'package:kubenav/widgets/shared/app_bottom_sheet_widget.dart';
+import 'package:kubenav/widgets/shared/app_legacy_material_widget.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// The [PluginHelmDetailsManifest] widget can be used to show the manifest of a
 /// Helm chart. The manifest is shown as yaml.
@@ -72,16 +71,18 @@ class _PluginHelmDetailsManifestState extends State<PluginHelmDetailsManifest> {
             left: Constants.spacingMiddle,
             right: Constants.spacingMiddle,
           ),
-          child: CodeTheme(
-            data: CodeThemeData(
-              styles: Theme.of(context).extension<EditorColors>()!.getTheme(),
-            ),
-            child: CodeField(
-              controller: _codeController,
-              readOnly: true,
-              textStyle: TextStyle(
-                fontSize: 14,
-                fontFamily: getMonospaceFontFamily(),
+          child: AppLegacyMaterialWidget(
+            child: CodeTheme(
+              data: CodeThemeData(
+                styles: Theme.of(context).extension<EditorColors>()!.getTheme(),
+              ),
+              child: CodeField(
+                controller: _codeController,
+                readOnly: true,
+                textStyle: TextStyle(
+                  fontSize: 14,
+                  fontFamily: getMonospaceFontFamily(),
+                ),
               ),
             ),
           ),

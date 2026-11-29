@@ -1,10 +1,6 @@
 import 'dart:convert';
 
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
-
-import 'package:provider/provider.dart';
-
 import 'package:kubenav/models/kubernetes/schema.models.swagger.dart';
 import 'package:kubenav/repositories/app_repository.dart';
 import 'package:kubenav/repositories/clusters_repository.dart';
@@ -16,6 +12,8 @@ import 'package:kubenav/utils/showmodal.dart';
 import 'package:kubenav/widgets/shared/app_bottom_sheet_widget.dart';
 import 'package:kubenav/widgets/shared/app_error_widget.dart';
 import 'package:kubenav/widgets/shared/app_list_item.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:provider/provider.dart';
 
 /// [_decode] is a helper function to decode the result of the Kubernetes API
 /// call to fetch all Namespaces of the currently active cluster. The function
@@ -362,9 +360,9 @@ class _AppNamespacesWidgetState extends State<AppNamespacesWidget> {
                                           ? Icons.radio_button_checked
                                           : Icons.radio_button_unchecked,
                                       size: 24,
-                                      color: Theme.of(
-                                        context,
-                                      ).colorScheme.primary,
+                                      color: Theme.of(context)
+                                          .colorScheme
+                                          .primary,
                                     ),
                                     const SizedBox(
                                       width: Constants.spacingSmall,

@@ -1,8 +1,3 @@
-import 'package:flutter/material.dart';
-
-import 'package:provider/provider.dart';
-import 'package:uuid/uuid.dart';
-
 import 'package:kubenav/models/cluster_provider.dart';
 import 'package:kubenav/repositories/clusters_repository.dart';
 import 'package:kubenav/services/providers/oidc_service.dart';
@@ -13,6 +8,9 @@ import 'package:kubenav/utils/showmodal.dart';
 import 'package:kubenav/utils/themes.dart';
 import 'package:kubenav/widgets/settings/clusters/settings_add_cluster_oidc.dart';
 import 'package:kubenav/widgets/shared/app_bottom_sheet_widget.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:provider/provider.dart';
+import 'package:uuid/uuid.dart';
 
 class SettingsOIDCProvider extends StatefulWidget {
   const SettingsOIDCProvider({super.key, required this.provider});
@@ -567,9 +565,9 @@ class _SettingsOIDCProviderState extends State<SettingsOIDCProvider> {
                   child: Text(
                     value,
                     style: TextStyle(
-                      color: Theme.of(
-                        context,
-                      ).extension<CustomColors>()!.textPrimary,
+                      color: Theme.of(context)
+                          .extension<CustomColors>()!
+                          .textPrimary,
                     ),
                   ),
                 );
@@ -849,9 +847,9 @@ class _SettingsOIDCProviderState extends State<SettingsOIDCProvider> {
                           child: Text(
                             value.pretty(),
                             style: TextStyle(
-                              color: Theme.of(
-                                context,
-                              ).extension<CustomColors>()!.textPrimary,
+                              color: Theme.of(context)
+                                  .extension<CustomColors>()!
+                                  .textPrimary,
                             ),
                           ),
                         );

@@ -1,7 +1,5 @@
 import 'dart:convert';
 
-import 'package:flutter/material.dart';
-
 import 'package:kubenav/models/kubernetes/schema.models.swagger.dart';
 import 'package:kubenav/utils/constants.dart';
 import 'package:kubenav/utils/resources.dart';
@@ -11,13 +9,13 @@ import 'package:kubenav/widgets/resources/helpers/details_item_metadata.dart';
 import 'package:kubenav/widgets/resources/resources/resources.dart';
 import 'package:kubenav/widgets/resources/resources_list.dart';
 import 'package:kubenav/widgets/shared/app_prometheus_charts_widget.dart';
+import 'package:material_ui/material_ui.dart';
 
 final resourceCertificateSigningRequest = Resource(
   category: ResourceCategories.cluster,
   plural: 'CertificateSigningRequests',
   singular: 'CertificateSigningRequest',
-  description:
-      'A CertificateSigningRequest (CSR) resource is used to request that a certificate be signed by a denoted signer, after which the request may be approved or denied before finally being signed.',
+  description: 'A CertificateSigningRequest (CSR) resource is used to request that a certificate be signed by a denoted signer, after which the request may be approved or denied before finally being signed.',
   path: '/apis/certificates.k8s.io/v1',
   resource: 'certificatesigningrequests',
   scope: ResourceScope.cluster,
@@ -46,9 +44,8 @@ final resourceCertificateSigningRequest = Resource(
   },
   decodeList: (String data) {
     final parsed = json.decode(data);
-    return IoK8sApiCertificatesV1CertificateSigningRequestList.fromJson(
-      parsed,
-    ).items;
+    return IoK8sApiCertificatesV1CertificateSigningRequestList.fromJson(parsed)
+        .items;
   },
   getName: (dynamic item) {
     return (item as IoK8sApiCertificatesV1CertificateSigningRequest)

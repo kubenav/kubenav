@@ -1,12 +1,8 @@
 import 'dart:async';
 import 'dart:convert';
 
-import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
-
 import 'package:fl_chart/fl_chart.dart';
-import 'package:provider/provider.dart';
-
+import 'package:flutter/foundation.dart';
 import 'package:kubenav/models/kubernetes/schema.models.swagger.dart';
 import 'package:kubenav/models/kubernetes_extensions/pod_metrics.dart';
 import 'package:kubenav/repositories/app_repository.dart';
@@ -20,6 +16,8 @@ import 'package:kubenav/utils/showmodal.dart';
 import 'package:kubenav/utils/themes.dart';
 import 'package:kubenav/widgets/shared/app_actions_widget.dart';
 import 'package:kubenav/widgets/shared/app_bottom_sheet_widget.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:provider/provider.dart';
 
 /// The [ContainerMetric] model is used to store the list of data points for the
 /// container metrics.
@@ -361,9 +359,9 @@ class _LiveMetricsState extends State<LiveMetrics> {
                       decoration: BoxDecoration(
                         boxShadow: [
                           BoxShadow(
-                            color: Theme.of(
-                              context,
-                            ).extension<CustomColors>()!.shadow,
+                            color: Theme.of(context)
+                                .extension<CustomColors>()!
+                                .shadow,
                             blurRadius: Constants.sizeBorderBlurRadius,
                             spreadRadius: Constants.sizeBorderSpreadRadius,
                             offset: const Offset(0.0, 0.0),
@@ -388,13 +386,13 @@ class _LiveMetricsState extends State<LiveMetrics> {
                                   touchTooltipData: LineTouchTooltipData(
                                     fitInsideHorizontally: true,
                                     fitInsideVertically: true,
-                                    maxContentWidth: MediaQuery.of(
-                                      context,
-                                    ).size.width,
+                                    maxContentWidth: MediaQuery.of(context)
+                                        .size
+                                        .width,
                                     getTooltipColor: (LineBarSpot touchedSpot) {
-                                      return Theme.of(
-                                        context,
-                                      ).extension<CustomColors>()!.message;
+                                      return Theme.of(context)
+                                          .extension<CustomColors>()!
+                                          .message;
                                     },
                                     getTooltipItems: (touchedSpots) {
                                       return touchedSpots.map((
@@ -425,12 +423,12 @@ class _LiveMetricsState extends State<LiveMetrics> {
                                                   .extension<CustomColors>()!
                                                   .warning
                                             : e.key == 'Limits'
-                                            ? Theme.of(
-                                                context,
-                                              ).extension<CustomColors>()!.error
-                                            : Theme.of(
-                                                context,
-                                              ).colorScheme.primary,
+                                            ? Theme.of(context)
+                                                  .extension<CustomColors>()!
+                                                  .error
+                                            : Theme.of(context)
+                                                  .colorScheme
+                                                  .primary,
                                         barWidth: 4,
                                         isCurved: false,
                                       ),
@@ -558,9 +556,9 @@ class _LiveMetricsState extends State<LiveMetrics> {
                       decoration: BoxDecoration(
                         boxShadow: [
                           BoxShadow(
-                            color: Theme.of(
-                              context,
-                            ).extension<CustomColors>()!.shadow,
+                            color: Theme.of(context)
+                                .extension<CustomColors>()!
+                                .shadow,
                             blurRadius: Constants.sizeBorderBlurRadius,
                             spreadRadius: Constants.sizeBorderSpreadRadius,
                             offset: const Offset(0.0, 0.0),
@@ -585,13 +583,13 @@ class _LiveMetricsState extends State<LiveMetrics> {
                                   touchTooltipData: LineTouchTooltipData(
                                     fitInsideHorizontally: true,
                                     fitInsideVertically: true,
-                                    maxContentWidth: MediaQuery.of(
-                                      context,
-                                    ).size.width,
+                                    maxContentWidth: MediaQuery.of(context)
+                                        .size
+                                        .width,
                                     getTooltipColor: (LineBarSpot touchedSpot) {
-                                      return Theme.of(
-                                        context,
-                                      ).extension<CustomColors>()!.message;
+                                      return Theme.of(context)
+                                          .extension<CustomColors>()!
+                                          .message;
                                     },
                                     getTooltipItems: (touchedSpots) {
                                       return touchedSpots.map((
@@ -622,12 +620,12 @@ class _LiveMetricsState extends State<LiveMetrics> {
                                                   .extension<CustomColors>()!
                                                   .warning
                                             : e.key == 'Limits'
-                                            ? Theme.of(
-                                                context,
-                                              ).extension<CustomColors>()!.error
-                                            : Theme.of(
-                                                context,
-                                              ).colorScheme.primary,
+                                            ? Theme.of(context)
+                                                  .extension<CustomColors>()!
+                                                  .error
+                                            : Theme.of(context)
+                                                  .colorScheme
+                                                  .primary,
                                         barWidth: 4,
                                         isCurved: false,
                                       ),

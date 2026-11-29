@@ -1,9 +1,5 @@
-import 'package:flutter/material.dart';
-
 import 'package:fl_chart/fl_chart.dart';
 import 'package:intl/intl.dart';
-import 'package:provider/provider.dart';
-
 import 'package:kubenav/models/plugins/prometheus.dart';
 import 'package:kubenav/models/plugins/time.dart';
 import 'package:kubenav/repositories/app_repository.dart';
@@ -14,6 +10,8 @@ import 'package:kubenav/utils/helpers.dart';
 import 'package:kubenav/utils/themes.dart';
 import 'package:kubenav/widgets/shared/app_bottom_sheet_widget.dart';
 import 'package:kubenav/widgets/shared/app_error_widget.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:provider/provider.dart';
 
 /// The [AppPrometheusChartWidget] widget renders the chart with the metrics
 /// returned by Prometheus for a list of PromQL [queries].
@@ -126,9 +124,9 @@ class _AppPrometheusChartWidgetState extends State<AppPrometheusChartWidget> {
                     decoration: BoxDecoration(
                       boxShadow: [
                         BoxShadow(
-                          color: Theme.of(
-                            context,
-                          ).extension<CustomColors>()!.shadow,
+                          color: Theme.of(context)
+                              .extension<CustomColors>()!
+                              .shadow,
                           blurRadius: Constants.sizeBorderBlurRadius,
                           spreadRadius: Constants.sizeBorderSpreadRadius,
                           offset: const Offset(0.0, 0.0),
@@ -152,13 +150,13 @@ class _AppPrometheusChartWidgetState extends State<AppPrometheusChartWidget> {
                                 touchTooltipData: LineTouchTooltipData(
                                   fitInsideHorizontally: true,
                                   fitInsideVertically: true,
-                                  maxContentWidth: MediaQuery.of(
-                                    context,
-                                  ).size.width,
+                                  maxContentWidth: MediaQuery.of(context)
+                                      .size
+                                      .width,
                                   getTooltipColor: (LineBarSpot touchedSpot) {
-                                    return Theme.of(
-                                      context,
-                                    ).extension<CustomColors>()!.message;
+                                    return Theme.of(context)
+                                        .extension<CustomColors>()!
+                                        .message;
                                   },
                                   getTooltipItems: (touchedSpots) {
                                     return touchedSpots.map((
@@ -189,9 +187,9 @@ class _AppPrometheusChartWidgetState extends State<AppPrometheusChartWidget> {
                                     (e) => LineChartBarData(
                                       spots: e.toSpots(),
                                       dotData: const FlDotData(show: false),
-                                      color: Theme.of(
-                                        context,
-                                      ).colorScheme.primary,
+                                      color: Theme.of(context)
+                                          .colorScheme
+                                          .primary,
                                       barWidth: 4,
                                       isCurved: false,
                                     ),
@@ -209,13 +207,12 @@ class _AppPrometheusChartWidgetState extends State<AppPrometheusChartWidget> {
                                   sideTitles: SideTitles(
                                     showTitles: true,
                                     reservedSize: 96,
-                                    getTitlesWidget:
-                                        (double value, TitleMeta meta) {
-                                          return Text(
-                                            '${NumberFormat.compact(locale: "en_US").format(value)} ${widget.unit}',
-                                            style: secondaryTextStyle(context),
-                                          );
-                                        },
+                                    getTitlesWidget: (double value, TitleMeta meta) {
+                                      return Text(
+                                        '${NumberFormat.compact(locale: "en_US").format(value)} ${widget.unit}',
+                                        style: secondaryTextStyle(context),
+                                      );
+                                    },
                                   ),
                                 ),
                                 bottomTitles: AxisTitles(
@@ -251,18 +248,18 @@ class _AppPrometheusChartWidgetState extends State<AppPrometheusChartWidget> {
                                 show: true,
                                 getDrawingHorizontalLine: (value) {
                                   return FlLine(
-                                    color: Theme.of(
-                                      context,
-                                    ).extension<CustomColors>()!.textSecondary,
+                                    color: Theme.of(context)
+                                        .extension<CustomColors>()!
+                                        .textSecondary,
                                     strokeWidth: 0.4,
                                     dashArray: [8, 4],
                                   );
                                 },
                                 getDrawingVerticalLine: (value) {
                                   return FlLine(
-                                    color: Theme.of(
-                                      context,
-                                    ).extension<CustomColors>()!.textSecondary,
+                                    color: Theme.of(context)
+                                        .extension<CustomColors>()!
+                                        .textSecondary,
                                     strokeWidth: 0.4,
                                     dashArray: [8, 4],
                                   );

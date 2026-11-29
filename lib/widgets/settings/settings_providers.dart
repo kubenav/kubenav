@@ -1,8 +1,4 @@
-import 'package:flutter/material.dart';
-
 import 'package:flutter_svg/svg.dart';
-import 'package:provider/provider.dart';
-
 import 'package:kubenav/models/cluster_provider.dart';
 import 'package:kubenav/repositories/clusters_repository.dart';
 import 'package:kubenav/utils/constants.dart';
@@ -13,6 +9,8 @@ import 'package:kubenav/widgets/settings/providers/settings_provider_actions.dar
 import 'package:kubenav/widgets/shared/app_bottom_navigation_bar_widget.dart';
 import 'package:kubenav/widgets/shared/app_floating_action_buttons_widget.dart';
 import 'package:kubenav/widgets/shared/app_list_item.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:provider/provider.dart';
 
 /// The [SettingsProviders] widgets can be used to display a page with all
 /// providers which were added by a user. The user can then modify or delete
