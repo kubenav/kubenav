@@ -15,6 +15,7 @@ import (
 	"k8s.io/client-go/rest"
 	"k8s.io/client-go/tools/portforward"
 	"k8s.io/client-go/transport/spdy"
+	"k8s.io/streaming/pkg/httpstream"
 )
 
 // CreateRequest is the structure of a request to initalize a port forwarding
@@ -133,14 +134,27 @@ func (s *Session) Start(restConfig *rest.Config, clusterServer, path string, rem
 	// Finally we can create our transporter and upgrader which can be used with
 	// SPDY. The transporter and upgrader are then used to create a new dialer
 	// that connects to the provided URL and upgrades the connection to SPDY.
-	// The dialer is then used to forward the requested port.
 	transport, upgrader, err := spdy.RoundTripperFor(restConfig)
 	if err != nil {
 		return err
 	}
 
-	dialer := spdy.NewDialer(upgrader, &http.Client{Transport: transport}, http.MethodPost, requestURL)
-	pf, err := portforward.New(dialer, []string{fmt.Sprintf("%d:%d", s.LocalPort, remotePort)}, s.StopCh, s.ReadyCh, s.Streams.Out, s.Streams.ErrOut)
+	spdyDialer := spdy.NewDialerForStreaming(upgrader, &http.Client{Transport: transport}, http.MethodPost, requestURL)
+
+	// Like kubectl, we always try to tunnel the SPDY connection over WebSockets
+	// first and fall back to SPDY, when the upgrade to WebSockets fails. This
+	// is required for clusters behind a proxy, which does not support SPDY
+	// (e.g. Envoy). The dialer is then used to forward the requested port.
+	tunnelingDialer, err := portforward.NewSPDYOverWebsocketDialerForStreaming(requestURL, restConfig)
+	if err != nil {
+		return err
+	}
+
+	dialer := portforward.NewFallbackDialerForStreaming(tunnelingDialer, spdyDialer, func(err error) bool {
+		return httpstream.IsUpgradeFailure(err) || httpstream.IsHTTPSProxyError(err)
+	})
+
+	pf, err := portforward.NewForStreaming(dialer, []string{fmt.Sprintf("%d:%d", s.LocalPort, remotePort)}, s.StopCh, s.ReadyCh, s.Streams.Out, s.Streams.ErrOut)
 	if err != nil {
 		return err
 	}
