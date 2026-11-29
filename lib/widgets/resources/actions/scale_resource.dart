@@ -131,10 +131,10 @@ class _ScaleResourceState extends State<ScaleResource> {
     /// provided item, which should be a Deployment or StatefulSet.
     if (widget.item is IoK8sApiAppsV1Deployment) {
       _replicasController.text =
-          '${(widget.item as IoK8sApiAppsV1Deployment).spec?.replicas ?? 0}';
+          '${(widget.item as IoK8sApiAppsV1Deployment).spec.replicas ?? 0}';
     } else if (widget.item is IoK8sApiAppsV1StatefulSet) {
       _replicasController.text =
-          '${(widget.item as IoK8sApiAppsV1StatefulSet).spec?.replicas ?? 0}';
+          '${(widget.item as IoK8sApiAppsV1StatefulSet).spec.replicas ?? 0}';
     } else {
       _replicasController.text = '0';
     }

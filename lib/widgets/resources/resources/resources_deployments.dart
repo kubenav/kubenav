@@ -117,8 +117,8 @@ final resourceDeployment = Resource(
                   message: e.message ?? '',
                   observedGeneration: null,
                   reason: e.reason ?? '',
-                  status: e.status,
-                  type: e.type,
+                  status: e.status ?? '',
+                  type: e.type ?? '',
                 ),
               )
               .toList(),
@@ -127,26 +127,26 @@ final resourceDeployment = Resource(
         DetailsItem(
           title: 'Configuration',
           details: [
-            DetailsItemModel(name: 'Replicas', values: item.spec?.replicas),
+            DetailsItemModel(name: 'Replicas', values: item.spec.replicas),
             DetailsItemModel(
               name: 'Revision History Limit',
-              values: item.spec?.revisionHistoryLimit,
+              values: item.spec.revisionHistoryLimit,
             ),
             DetailsItemModel(
               name: 'Progress Deadline Seconds',
-              values: item.spec?.progressDeadlineSeconds,
+              values: item.spec.progressDeadlineSeconds,
             ),
             DetailsItemModel(
               name: 'Min. Ready Seconds',
-              values: item.spec?.minReadySeconds,
+              values: item.spec.minReadySeconds,
             ),
             DetailsItemModel(
               name: 'Update Strategy',
-              values: item.spec?.strategy?.type?.value,
+              values: item.spec.strategy?.type?.value,
             ),
             DetailsItemModel(
               name: 'Selector',
-              values: item.spec?.selector.matchLabels?.entries
+              values: item.spec.selector.matchLabels?.entries
                   .map((matchLabel) => '${matchLabel.key}=${matchLabel.value}')
                   .toList(),
             ),
@@ -182,7 +182,7 @@ final resourceDeployment = Resource(
         DetailsResourcesPreview(
           resource: resourcePod,
           namespace: item.metadata?.namespace,
-          selector: getSelector(item.spec?.selector),
+          selector: getSelector(item.spec.selector),
           filter: null,
         ),
         const SizedBox(height: Constants.spacingMiddle),

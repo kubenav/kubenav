@@ -113,8 +113,8 @@ final resourceReplicaSet = Resource(
                   message: e.message ?? '',
                   observedGeneration: null,
                   reason: e.reason ?? '',
-                  status: e.status,
-                  type: e.type,
+                  status: e.status ?? '',
+                  type: e.type ?? '',
                 ),
               )
               .toList(),
@@ -123,10 +123,10 @@ final resourceReplicaSet = Resource(
         DetailsItem(
           title: 'Configuration',
           details: [
-            DetailsItemModel(name: 'Replicas', values: item.spec?.replicas),
+            DetailsItemModel(name: 'Replicas', values: item.spec.replicas),
             DetailsItemModel(
               name: 'Selector',
-              values: item.spec?.selector.matchLabels?.entries
+              values: item.spec.selector.matchLabels?.entries
                   .map((matchLabel) => '${matchLabel.key}=${matchLabel.value}')
                   .toList(),
             ),
@@ -162,7 +162,7 @@ final resourceReplicaSet = Resource(
         DetailsResourcesPreview(
           resource: resourcePod,
           namespace: item.metadata?.namespace,
-          selector: getSelector(item.spec?.selector),
+          selector: getSelector(item.spec.selector),
           filter: null,
         ),
         const SizedBox(height: Constants.spacingMiddle),

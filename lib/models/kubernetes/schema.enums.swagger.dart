@@ -679,6 +679,24 @@ enum IoFluxcdExtensionsSourceV1beta1ArtifactGenerator$Spec$Artifacts$Item$Copy$I
   );
 }
 
+enum IoFluxcdExtensionsSourceV1beta1ArtifactGenerator$Spec$ManagedNamespaces$Metadata$From$ItemStrategy {
+  @JsonValue(null)
+  swaggerGeneratedUnknown(null),
+
+  @JsonValue('Reset')
+  reset('Reset'),
+  @JsonValue('Override')
+  $override('Override'),
+  @JsonValue('Merge')
+  merge('Merge');
+
+  final String? value;
+
+  const IoFluxcdExtensionsSourceV1beta1ArtifactGenerator$Spec$ManagedNamespaces$Metadata$From$ItemStrategy(
+    this.value,
+  );
+}
+
 enum IoFluxcdExtensionsSourceV1beta1ArtifactGenerator$Spec$Sources$ItemKind {
   @JsonValue(null)
   swaggerGeneratedUnknown(null),
@@ -717,6 +735,70 @@ enum IoFluxcdExtensionsSourceV1beta1ArtifactGenerator$Status$Conditions$ItemStat
   const IoFluxcdExtensionsSourceV1beta1ArtifactGenerator$Status$Conditions$ItemStatus(
     this.value,
   );
+}
+
+enum IoFluxcdExtensionsSourceV1beta1ArtifactGenerator$Status$Inventory$ItemKind {
+  @JsonValue(null)
+  swaggerGeneratedUnknown(null),
+
+  @JsonValue('ExternalArtifact')
+  externalartifact('ExternalArtifact'),
+  @JsonValue('Namespace')
+  namespace('Namespace');
+
+  final String? value;
+
+  const IoFluxcdExtensionsSourceV1beta1ArtifactGenerator$Status$Inventory$ItemKind(
+    this.value,
+  );
+}
+
+enum IoFluxcdToolkitHelmV2HelmRelease$Spec$ChartKind {
+  @JsonValue(null)
+  swaggerGeneratedUnknown(null),
+
+  @JsonValue('HelmChart')
+  helmchart('HelmChart'),
+  @JsonValue('OCIRepository')
+  ocirepository('OCIRepository');
+
+  final String? value;
+
+  const IoFluxcdToolkitHelmV2HelmRelease$Spec$ChartKind(this.value);
+}
+
+enum IoFluxcdToolkitHelmV2HelmRelease$Spec$Chart$Spec$LayerSelectorOperation {
+  @JsonValue(null)
+  swaggerGeneratedUnknown(null),
+
+  @JsonValue('extract')
+  extract('extract'),
+  @JsonValue('copy')
+  copy('copy');
+
+  final String? value;
+
+  const IoFluxcdToolkitHelmV2HelmRelease$Spec$Chart$Spec$LayerSelectorOperation(
+    this.value,
+  );
+}
+
+enum IoFluxcdToolkitHelmV2HelmRelease$Spec$Chart$SpecProvider {
+  @JsonValue(null)
+  swaggerGeneratedUnknown(null),
+
+  @JsonValue('generic')
+  generic('generic'),
+  @JsonValue('aws')
+  aws('aws'),
+  @JsonValue('azure')
+  azure('azure'),
+  @JsonValue('gcp')
+  gcp('gcp');
+
+  final String? value;
+
+  const IoFluxcdToolkitHelmV2HelmRelease$Spec$Chart$SpecProvider(this.value);
 }
 
 enum IoFluxcdToolkitHelmV2HelmRelease$Spec$Chart$SpecReconcileStrategy {
@@ -1305,6 +1387,136 @@ enum IoFluxcdToolkitKustomizeV1Kustomization$Status$Conditions$ItemStatus {
   );
 }
 
+enum IoFluxcdToolkitNotificationV1Alert$SpecEventSeverity {
+  @JsonValue(null)
+  swaggerGeneratedUnknown(null),
+
+  @JsonValue('info')
+  info('info'),
+  @JsonValue('error')
+  error('error');
+
+  final String? value;
+
+  const IoFluxcdToolkitNotificationV1Alert$SpecEventSeverity(this.value);
+}
+
+enum IoFluxcdToolkitNotificationV1Alert$Spec$EventSources$ItemKind {
+  @JsonValue(null)
+  swaggerGeneratedUnknown(null),
+
+  @JsonValue('Bucket')
+  bucket('Bucket'),
+  @JsonValue('GitRepository')
+  gitrepository('GitRepository'),
+  @JsonValue('Kustomization')
+  kustomization('Kustomization'),
+  @JsonValue('HelmRelease')
+  helmrelease('HelmRelease'),
+  @JsonValue('HelmChart')
+  helmchart('HelmChart'),
+  @JsonValue('HelmRepository')
+  helmrepository('HelmRepository'),
+  @JsonValue('ImageRepository')
+  imagerepository('ImageRepository'),
+  @JsonValue('ImagePolicy')
+  imagepolicy('ImagePolicy'),
+  @JsonValue('ImageUpdateAutomation')
+  imageupdateautomation('ImageUpdateAutomation'),
+  @JsonValue('OCIRepository')
+  ocirepository('OCIRepository'),
+  @JsonValue('ArtifactGenerator')
+  artifactgenerator('ArtifactGenerator'),
+  @JsonValue('ExternalArtifact')
+  externalartifact('ExternalArtifact');
+
+  final String? value;
+
+  const IoFluxcdToolkitNotificationV1Alert$Spec$EventSources$ItemKind(
+    this.value,
+  );
+}
+
+enum IoFluxcdToolkitNotificationV1Provider$SpecType {
+  @JsonValue(null)
+  swaggerGeneratedUnknown(null),
+
+  @JsonValue('slack')
+  slack('slack'),
+  @JsonValue('discord')
+  discord('discord'),
+  @JsonValue('msteams')
+  msteams('msteams'),
+  @JsonValue('rocket')
+  rocket('rocket'),
+  @JsonValue('generic')
+  generic('generic'),
+  @JsonValue('generic-hmac')
+  genericHmac('generic-hmac'),
+  @JsonValue('github')
+  github('github'),
+  @JsonValue('gitlab')
+  gitlab('gitlab'),
+  @JsonValue('gitea')
+  gitea('gitea'),
+  @JsonValue('giteapullrequestcomment')
+  giteapullrequestcomment('giteapullrequestcomment'),
+  @JsonValue('bitbucketserver')
+  bitbucketserver('bitbucketserver'),
+  @JsonValue('bitbucket')
+  bitbucket('bitbucket'),
+  @JsonValue('azuredevops')
+  azuredevops('azuredevops'),
+  @JsonValue('googlechat')
+  googlechat('googlechat'),
+  @JsonValue('googlepubsub')
+  googlepubsub('googlepubsub'),
+  @JsonValue('webex')
+  webex('webex'),
+  @JsonValue('sentry')
+  sentry('sentry'),
+  @JsonValue('azureeventhub')
+  azureeventhub('azureeventhub'),
+  @JsonValue('telegram')
+  telegram('telegram'),
+  @JsonValue('lark')
+  lark('lark'),
+  @JsonValue('matrix')
+  matrix('matrix'),
+  @JsonValue('opsgenie')
+  opsgenie('opsgenie'),
+  @JsonValue('alertmanager')
+  alertmanager('alertmanager'),
+  @JsonValue('grafana')
+  grafana('grafana'),
+  @JsonValue('githubdispatch')
+  githubdispatch('githubdispatch'),
+  @JsonValue('githubpullrequestcomment')
+  githubpullrequestcomment('githubpullrequestcomment'),
+  @JsonValue('gitlabmergerequestcomment')
+  gitlabmergerequestcomment('gitlabmergerequestcomment'),
+  @JsonValue('pagerduty')
+  pagerduty('pagerduty'),
+  @JsonValue('datadog')
+  datadog('datadog'),
+  @JsonValue('nats')
+  nats('nats'),
+  @JsonValue('zulip')
+  zulip('zulip'),
+  @JsonValue('otel')
+  otel('otel'),
+  @JsonValue('zoom')
+  zoom('zoom'),
+  @JsonValue('incident.io')
+  incidentIo('incident.io'),
+  @JsonValue('mastodon')
+  mastodon('mastodon');
+
+  final String? value;
+
+  const IoFluxcdToolkitNotificationV1Provider$SpecType(this.value);
+}
+
 enum IoFluxcdToolkitNotificationV1Receiver$Spec$Resources$ItemKind {
   @JsonValue(null)
   swaggerGeneratedUnknown(null),
@@ -1512,7 +1724,11 @@ enum IoFluxcdToolkitNotificationV1beta3Provider$SpecType {
   @JsonValue('zulip')
   zulip('zulip'),
   @JsonValue('otel')
-  otel('otel');
+  otel('otel'),
+  @JsonValue('zoom')
+  zoom('zoom'),
+  @JsonValue('incident.io')
+  incidentIo('incident.io');
 
   final String? value;
 
@@ -2159,6 +2375,8 @@ enum IoK8sApiAppsV1StatefulSetUpdateStrategyType {
 
   @JsonValue('OnDelete')
   ondelete('OnDelete'),
+  @JsonValue('Recreate')
+  recreate('Recreate'),
   @JsonValue('RollingUpdate')
   rollingupdate('RollingUpdate');
 
@@ -2579,6 +2797,34 @@ enum IoK8sApiCoreV1EphemeralContainerTerminationMessagePolicy {
   final String? value;
 
   const IoK8sApiCoreV1EphemeralContainerTerminationMessagePolicy(this.value);
+}
+
+enum IoK8sApiCoreV1GRPCActionMode {
+  @JsonValue(null)
+  swaggerGeneratedUnknown(null),
+
+  @JsonValue('Plaintext')
+  plaintext('Plaintext'),
+  @JsonValue('TLS')
+  tls('TLS');
+
+  final String? value;
+
+  const IoK8sApiCoreV1GRPCActionMode(this.value);
+}
+
+enum IoK8sApiCoreV1HTTPGetActionProtocol {
+  @JsonValue(null)
+  swaggerGeneratedUnknown(null),
+
+  @JsonValue('HTTP1')
+  http1('HTTP1'),
+  @JsonValue('HTTP2')
+  http2('HTTP2');
+
+  final String? value;
+
+  const IoK8sApiCoreV1HTTPGetActionProtocol(this.value);
 }
 
 enum IoK8sApiCoreV1HTTPGetActionScheme {
@@ -3405,6 +3651,22 @@ enum IoK8sApiCoreV1TopologySpreadConstraintWhenUnsatisfiable {
   const IoK8sApiCoreV1TopologySpreadConstraintWhenUnsatisfiable(this.value);
 }
 
+enum IoK8sApiCoreV1VolumeHealthConditionStatus {
+  @JsonValue(null)
+  swaggerGeneratedUnknown(null),
+
+  @JsonValue('DataLoss')
+  dataloss('DataLoss'),
+  @JsonValue('Degraded')
+  degraded('Degraded'),
+  @JsonValue('Inaccessible')
+  inaccessible('Inaccessible');
+
+  final String? value;
+
+  const IoK8sApiCoreV1VolumeHealthConditionStatus(this.value);
+}
+
 enum IoK8sApiCoreV1VolumeMountMountPropagation {
   @JsonValue(null)
   swaggerGeneratedUnknown(null),
@@ -3545,6 +3807,24 @@ enum IoK8sApiResourceV1DeviceAllocationConfigurationSource {
   const IoK8sApiResourceV1DeviceAllocationConfigurationSource(this.value);
 }
 
+enum IoK8sApiResourceV1DeviceRequestAllocationResultSkipNodeOperations {
+  @JsonValue(null)
+  swaggerGeneratedUnknown(null),
+
+  @JsonValue('*')
+  undefined('*'),
+  @JsonValue('NodePrepareResources')
+  nodeprepareresources('NodePrepareResources'),
+  @JsonValue('NodeUnprepareResources')
+  nodeunprepareresources('NodeUnprepareResources');
+
+  final String? value;
+
+  const IoK8sApiResourceV1DeviceRequestAllocationResultSkipNodeOperations(
+    this.value,
+  );
+}
+
 enum IoK8sApiResourceV1DeviceSubRequestAllocationMode {
   @JsonValue(null)
   swaggerGeneratedUnknown(null),
@@ -3619,6 +3899,22 @@ enum IoK8sApiResourceV1ExactDeviceRequestAllocationMode {
   const IoK8sApiResourceV1ExactDeviceRequestAllocationMode(this.value);
 }
 
+enum IoK8sApiResourceV1ResourceSliceSpecSkipNodeOperations {
+  @JsonValue(null)
+  swaggerGeneratedUnknown(null),
+
+  @JsonValue('*')
+  undefined('*'),
+  @JsonValue('NodePrepareResources')
+  nodeprepareresources('NodePrepareResources'),
+  @JsonValue('NodeUnprepareResources')
+  nodeunprepareresources('NodeUnprepareResources');
+
+  final String? value;
+
+  const IoK8sApiResourceV1ResourceSliceSpecSkipNodeOperations(this.value);
+}
+
 enum IoK8sApiSchedulingV1PriorityClassPreemptionPolicy {
   @JsonValue(null)
   swaggerGeneratedUnknown(null),
@@ -3661,6 +3957,52 @@ enum IoK8sApiStorageV1StorageClassVolumeBindingMode {
   final String? value;
 
   const IoK8sApiStorageV1StorageClassVolumeBindingMode(this.value);
+}
+
+enum IoK8sApiStorageV1StorageHealthConditionAccessMode {
+  @JsonValue(null)
+  swaggerGeneratedUnknown(null),
+
+  @JsonValue('ReadOnlyMany')
+  readonlymany('ReadOnlyMany'),
+  @JsonValue('ReadWriteMany')
+  readwritemany('ReadWriteMany'),
+  @JsonValue('ReadWriteOnce')
+  readwriteonce('ReadWriteOnce'),
+  @JsonValue('ReadWriteOncePod')
+  readwriteoncepod('ReadWriteOncePod');
+
+  final String? value;
+
+  const IoK8sApiStorageV1StorageHealthConditionAccessMode(this.value);
+}
+
+enum IoK8sApiStorageV1StorageHealthConditionStatus {
+  @JsonValue(null)
+  swaggerGeneratedUnknown(null),
+
+  @JsonValue('StorageDegraded')
+  storagedegraded('StorageDegraded'),
+  @JsonValue('StorageUnreachable')
+  storageunreachable('StorageUnreachable');
+
+  final String? value;
+
+  const IoK8sApiStorageV1StorageHealthConditionStatus(this.value);
+}
+
+enum IoK8sApiStorageV1StorageHealthConditionVolumeMode {
+  @JsonValue(null)
+  swaggerGeneratedUnknown(null),
+
+  @JsonValue('Block')
+  block('Block'),
+  @JsonValue('Filesystem')
+  filesystem('Filesystem');
+
+  final String? value;
+
+  const IoK8sApiStorageV1StorageHealthConditionVolumeMode(this.value);
 }
 
 enum IoK8sApiextensionsApiserverPkgApisApiextensionsV1ValidationRuleReason {

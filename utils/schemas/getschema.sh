@@ -21,7 +21,7 @@ docker run \
   -v .:/output \
   -p 6443:6443 \
   --name kubenav-schemas \
-  rancher/k3s:v1.36.0-k3s1 server --disable-helm-controller --disable servicelb --disable traefik
+  rancher/k3s:v1.37.2-k3s1 server --disable-helm-controller --disable servicelb --disable traefik
 
 sleep 5
 export KUBECONFIG=kubeconfig.yaml
