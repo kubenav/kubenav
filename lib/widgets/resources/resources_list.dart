@@ -1,13 +1,7 @@
-import 'dart:convert';
-
-import 'package:code_text_field/code_text_field.dart';
 import 'package:flutter/foundation.dart';
-import 'package:highlight/languages/json.dart' as highlight_json;
-import 'package:highlight/languages/yaml.dart' as highlight_yaml;
 import 'package:kubenav/repositories/app_repository.dart';
 import 'package:kubenav/repositories/bookmarks_repository.dart';
 import 'package:kubenav/repositories/clusters_repository.dart';
-import 'package:kubenav/services/helpers_service.dart';
 import 'package:kubenav/services/kubernetes_service.dart';
 import 'package:kubenav/utils/constants.dart';
 import 'package:kubenav/utils/custom_icons.dart';
@@ -16,6 +10,7 @@ import 'package:kubenav/utils/logger.dart';
 import 'package:kubenav/utils/navigate.dart';
 import 'package:kubenav/utils/showmodal.dart';
 import 'package:kubenav/utils/themes.dart';
+import 'package:kubenav/widgets/resources/actions/apply_manifest.dart';
 import 'package:kubenav/widgets/resources/resources/resources.dart';
 import 'package:kubenav/widgets/resources/resources/resources_nodes.dart';
 import 'package:kubenav/widgets/resources/resources/resources_pods.dart';
@@ -24,13 +19,11 @@ import 'package:kubenav/widgets/shared/app_bottom_navigation_bar_widget.dart';
 import 'package:kubenav/widgets/shared/app_bottom_sheet_widget.dart';
 import 'package:kubenav/widgets/shared/app_error_widget.dart';
 import 'package:kubenav/widgets/shared/app_floating_action_buttons_widget.dart';
-import 'package:kubenav/widgets/shared/app_legacy_material_widget.dart';
 import 'package:kubenav/widgets/shared/app_list_item.dart';
 import 'package:kubenav/widgets/shared/app_namespaces_widget.dart';
 import 'package:kubenav/widgets/shared/app_resource_actions.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
-import 'package:yaml/yaml.dart';
 
 /// The [ResourcesListData] model is used for the data returned by the
 /// `_fetchItems` function in the [ResourcesList] widget. The model contains the
@@ -507,13 +500,10 @@ class ResourcesListActions extends StatelessWidget {
       mode: AppResourceActionsMode.header,
       actions: [
         AppResourceActionsModel(
-          title: 'Create',
-          icon: Icons.create,
+          title: 'Apply',
+          icon: Icons.publish,
           onTap: () {
-            showModal(
-              context,
-              ResourcesListItemCreateResource(resource: resource),
-            );
+            showModal(context, ApplyManifest(resource: resource));
           },
         ),
         AppResourceActionsModel(
@@ -814,223 +804,6 @@ class ResourcesListItemActions extends StatelessWidget {
         resource,
         item,
         null,
-      ),
-    );
-  }
-}
-
-/// [_createResourceJson] is a helper function to prettify the provided
-/// [template] in the [ResourcesListItemCreateResource] widget, when the user
-/// has enabled the `json` option in the settings.
-String _createResourceJson(String template) {
-  final parsedTemplate = json.decode(template);
-  JsonEncoder encoder = const JsonEncoder.withIndent('  ');
-  return encoder.convert(parsedTemplate);
-}
-
-/// [_createResourceDecodeJson] is a helper function to decode the provided
-/// [template] in the [ResourcesListItemCreateResource] widget, when the user
-/// has enabled the `json` option in the settings.
-///
-/// This is required to run the `json.decode` function in an isolate.
-dynamic _createResourceDecodeJson(String template) {
-  return json.decode(template);
-}
-
-/// [_createResourceDecodeJson] is a helper function to decode the provided
-/// [template] in the [ResourcesListItemCreateResource] widget, when the user
-/// has enabled the `yaml` option in the settings.
-///
-/// This is required to run the `json.decode` function in an isolate.
-dynamic _createResourceDecodeYaml(String template) {
-  return loadYaml(template);
-}
-
-/// The [ResourcesListItemCreateResource] widget can be used to create a new
-/// [resource]. The widget renders the provided [resource.template] in a code
-/// editor, where the user can modify the template. The user can then create the
-/// resource by pressing the action button.
-class ResourcesListItemCreateResource extends StatefulWidget {
-  const ResourcesListItemCreateResource({super.key, required this.resource});
-
-  final Resource resource;
-
-  @override
-  State<ResourcesListItemCreateResource> createState() =>
-      _ResourcesListItemCreateResourceState();
-}
-
-class _ResourcesListItemCreateResourceState
-    extends State<ResourcesListItemCreateResource> {
-  CodeController _codeController = CodeController();
-  bool _isLoading = false;
-
-  /// [_init] is called when the widget is initialized. Within the [_init]
-  /// function we prettify the provided [widget.resource.template] and convert
-  /// it to either a json document or a yaml document depending on the users
-  /// settings.
-  Future<void> _init() async {
-    AppRepository appRepository = Provider.of<AppRepository>(
-      context,
-      listen: false,
-    );
-
-    _codeController = CodeController(
-      text: '',
-      language: appRepository.settings.editorFormat == 'json'
-          ? highlight_json.json
-          : highlight_yaml.yaml,
-    );
-
-    try {
-      if (appRepository.settings.editorFormat == 'json') {
-        _codeController.text = await compute(
-          _createResourceJson,
-          widget.resource.template,
-        );
-      } else {
-        final data = await HelpersService().prettifyYAML(
-          widget.resource.template,
-        );
-        _codeController.text = data;
-      }
-    } catch (err) {
-      Logger.log(
-        'ResourcesListItemCreateResource _init',
-        'Encoding Failed',
-        err,
-      );
-    }
-  }
-
-  /// [_createResource] creates the resources, which was defined by the user via
-  /// the code editor. To create the resource we have to extract the name and
-  /// namespace of the resource from the user input. Then we run a post request
-  /// against the Kubernetes API to create the resource.
-  Future<void> _createResource() async {
-    ClustersRepository clustersRepository = Provider.of<ClustersRepository>(
-      context,
-      listen: false,
-    );
-    AppRepository appRepository = Provider.of<AppRepository>(
-      context,
-      listen: false,
-    );
-
-    try {
-      setState(() {
-        _isLoading = true;
-      });
-
-      final cluster = await clustersRepository.getClusterWithCredentials(
-        clustersRepository.activeClusterId,
-      );
-      final manifest = appRepository.settings.editorFormat == 'json'
-          ? await compute(_createResourceDecodeJson, _codeController.text)
-          : await compute(_createResourceDecodeYaml, _codeController.text);
-      final name =
-          manifest['metadata'] != null && manifest['metadata']['name'] != null
-          ? manifest['metadata']['name']
-          : '';
-      final namespace =
-          manifest['metadata'] != null &&
-              manifest['metadata']['namespace'] != null
-          ? manifest['metadata']['namespace']
-          : '';
-      final url =
-          '${widget.resource.path}${namespace != null && namespace != '' ? '/namespaces/$namespace' : ''}/${widget.resource.resource}';
-
-      Logger.log(
-        'ResourcesListItemCreateResource _createResource',
-        'Create ${widget.resource.singular}',
-        'Url: $url Manifest: $manifest',
-      );
-
-      await KubernetesService(
-        cluster: cluster!,
-        proxy: appRepository.settings.proxy,
-        timeout: appRepository.settings.timeout,
-      ).postRequest(url, jsonEncode(manifest));
-
-      setState(() {
-        _isLoading = false;
-      });
-      if (mounted) {
-        showSnackbar(
-          context,
-          '${widget.resource.singular} Created',
-          namespace != null && namespace != ''
-              ? 'The ${widget.resource.singular} $namespace/$name was created'
-              : 'The ${widget.resource.singular} $name was created',
-        );
-        Navigator.pop(context);
-      }
-    } catch (err) {
-      Logger.log(
-        'ResourcesListItemCreateResource _createResource',
-        'Creation Failed',
-        err,
-      );
-      setState(() {
-        _isLoading = false;
-      });
-      if (mounted) {
-        showSnackbar(context, 'Creation Failed', err.toString());
-      }
-    }
-  }
-
-  @override
-  void initState() {
-    super.initState();
-    _init();
-  }
-
-  @override
-  void dispose() {
-    _codeController.dispose();
-    super.dispose();
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    return AppBottomSheetWidget(
-      title: 'Create',
-      subtitle: widget.resource.singular,
-      icon: Icons.create,
-      closePressed: () {
-        Navigator.pop(context);
-      },
-      actionText: 'Create',
-      actionPressed: () {
-        _createResource();
-      },
-      actionIsLoading: _isLoading,
-      child: SingleChildScrollView(
-        physics: const ClampingScrollPhysics(),
-        child: Padding(
-          padding: const EdgeInsets.only(
-            top: Constants.spacingMiddle,
-            bottom: Constants.spacingMiddle,
-            left: Constants.spacingMiddle,
-            right: Constants.spacingMiddle,
-          ),
-          child: AppLegacyMaterialWidget(
-            child: CodeTheme(
-              data: CodeThemeData(
-                styles: Theme.of(context).extension<EditorColors>()!.getTheme(),
-              ),
-              child: CodeField(
-                controller: _codeController,
-                enabled: true,
-                textStyle: TextStyle(
-                  fontSize: 14,
-                  fontFamily: getMonospaceFontFamily(),
-                ),
-              ),
-            ),
-          ),
-        ),
       ),
     );
   }

@@ -9,6 +9,7 @@ import (
 	"regexp"
 	"strings"
 
+	"github.com/kubenav/kubenav/cmd/kubenav/apply"
 	"github.com/kubenav/kubenav/cmd/kubenav/kube"
 	"github.com/kubenav/kubenav/cmd/kubenav/server"
 
@@ -177,6 +178,54 @@ func kubernetesGetLogs(clientset *kubernetes.Clientset, clusterServer, name, nam
 	}
 
 	return logs, nil
+}
+
+// KubernetesApply applies the given manifest via server-side apply, similar to
+// "kubectl apply --server-side -f <file>". The manifest can contain multiple
+// resources as YAML documents, JSON objects or a JSON array. Namespaced
+// resources without a namespace are applied in the provided "namespace". The
+// "options" parameter must be a JSON encoded "apply.Options" object. The
+// function returns a JSON encoded list with the result for each resource.
+func KubernetesApply(clusterServer, clusterTLSServerName, clusterCertificateAuthorityData string, clusterInsecureSkipTLSVerify bool, userClientCertificateData, userClientKeyData, userToken, userUsername, userPassword, proxy string, timeout int64, namespace, manifest, options string) (_ string, err error) {
+	defer func() {
+		if r := recover(); r != nil {
+			err = fmt.Errorf("panic: %#v", r)
+		}
+	}()
+
+	var applyOptions apply.Options
+	if options != "" {
+		if err := json.Unmarshal([]byte(options), &applyOptions); err != nil {
+			return "", err
+		}
+	}
+
+	objects, err := apply.ParseManifest(manifest)
+	if err != nil {
+		return "", err
+	}
+	if len(objects) == 0 {
+		return "", fmt.Errorf("manifest does not contain any resources")
+	}
+
+	restConfig, _, err := kube.NewClient(clusterServer, clusterTLSServerName, clusterCertificateAuthorityData, clusterInsecureSkipTLSVerify, userClientCertificateData, userClientKeyData, userToken, userUsername, userPassword, proxy, timeout)
+	if err != nil {
+		return "", err
+	}
+
+	applier, err := apply.NewApplier(restConfig)
+	if err != nil {
+		return "", err
+	}
+
+	results := applier.Apply(context.Background(), namespace, objects, applyOptions)
+
+	resultsBytes, err := json.Marshal(results)
+	if err != nil {
+		return "", err
+	}
+
+	return string(resultsBytes), nil
 }
 
 // KubernetesStartServer starts an Go server which listens on "14122". The

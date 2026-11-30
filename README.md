@@ -43,6 +43,8 @@ for development.
   mange Custom Resources.
 - **Modify Resources:** Edit and delete all available resources or scale your
   Deployments, StatefulSets, DaemonSets.
+- **Apply Manifests:** Create or update resources of any kind via server-side
+  apply, including manifests with multiple YAML documents or JSON objects.
 - **Filter and Search:** Filter the resources by Namespace and find them by
   their name.
 - **Status Information:** Fast overview of the status of workloads and detailed

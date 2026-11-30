@@ -251,6 +251,27 @@ public class KubenavPlugin: NSObject, FlutterPlugin {
       } else {
         result(FlutterError(code: "BAD_ARGUMENTS", message: nil, details: nil))
       }
+    } else if call.method == "kubernetesApply" {
+      if let args = call.arguments as? Dictionary<String, Any>,
+        let clusterServer = args["clusterServer"] as? String,
+        let clusterTLSServerName = args["clusterTLSServerName"] as? String,
+        let clusterCertificateAuthorityData = args["clusterCertificateAuthorityData"] as? String,
+        let clusterInsecureSkipTLSVerify = args["clusterInsecureSkipTLSVerify"] as? Bool,
+        let userClientCertificateData = args["userClientCertificateData"] as? String,
+        let userClientKeyData = args["userClientKeyData"] as? String,
+        let userToken = args["userToken"] as? String,
+        let userUsername = args["userUsername"] as? String,
+        let userPassword = args["userPassword"] as? String,
+        let proxy = args["proxy"] as? String,
+        let timeout = args["timeout"] as? Int64,
+        let namespace = args["namespace"] as? String,
+        let manifest = args["manifest"] as? String,
+        let options = args["options"] as? String
+      {
+        kubernetesApply(clusterServer: clusterServer, clusterTLSServerName: clusterTLSServerName, clusterCertificateAuthorityData: clusterCertificateAuthorityData, clusterInsecureSkipTLSVerify: clusterInsecureSkipTLSVerify, userClientCertificateData: userClientCertificateData, userClientKeyData: userClientKeyData, userToken: userToken, userUsername: userUsername, userPassword: userPassword, proxy: proxy, timeout: timeout, namespace: namespace, manifest: manifest, options: options, result: result)
+      } else {
+        result(FlutterError(code: "BAD_ARGUMENTS", message: nil, details: nil))
+      }
     } else if call.method == "oidcGetLink" {
       if let args = call.arguments as? Dictionary<String, Any>,
         let discoveryURL = args["discoveryURL"] as? String,
@@ -520,6 +541,17 @@ public class KubenavPlugin: NSObject, FlutterPlugin {
     let data = KubenavHelmUninstallRelease(clusterServer, clusterTLSServerName, clusterCertificateAuthorityData, clusterInsecureSkipTLSVerify, userClientCertificateData, userClientKeyData, userToken, userUsername, userPassword, proxy, timeout, namespace, name, options, &error)
     if error != nil {
       result(FlutterError(code: "HELM_UNINSTALL_RELEASE_FAILED", message: error?.localizedDescription ?? "", details: nil))
+    } else {
+      result(data)
+    }
+  }
+
+  private func kubernetesApply(clusterServer: String, clusterTLSServerName: String, clusterCertificateAuthorityData: String, clusterInsecureSkipTLSVerify: Bool, userClientCertificateData: String, userClientKeyData: String, userToken: String, userUsername: String, userPassword: String, proxy: String, timeout: Int64, namespace: String, manifest: String, options: String, result: FlutterResult) {
+    var error: NSError?
+
+    let data = KubenavKubernetesApply(clusterServer, clusterTLSServerName, clusterCertificateAuthorityData, clusterInsecureSkipTLSVerify, userClientCertificateData, userClientKeyData, userToken, userUsername, userPassword, proxy, timeout, namespace, manifest, options, &error)
+    if error != nil {
+      result(FlutterError(code: "KUBERNETES_APPLY_FAILED", message: error?.localizedDescription ?? "", details: nil))
     } else {
       result(data)
     }
