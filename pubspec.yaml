@@ -41,13 +41,13 @@ dependencies:
   code_text_field: ^1.0.2
   collection: ^1.19.0
   cupertino_ui: ^1.1.7
-  file_picker: ^13.3.0
-  fl_chart: ^1.3.0
+  file_picker: ^13.4.1
+  fl_chart: ^1.3.2
   flutter_markdown: ^0.7.7
   flutter_native_splash: ^2.4.7
   flutter_secure_storage: ^11.2.0
-  flutter_slidable: ^4.0.3
-  flutter_svg: ^2.3.2
+  flutter_slidable: ^5.2.0
+  flutter_svg: ^2.5.1
   highlight: ^0.7.0
   http: ^1.6.0
   in_app_purchase: ^3.3.1
