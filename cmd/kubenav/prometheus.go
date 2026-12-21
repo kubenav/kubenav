@@ -294,6 +294,7 @@ func getRoundTripper(p prometheus) http.RoundTripper {
 	}
 
 	if p.InsecureSkipTLSVerify {
+		//nolint:gosec
 		tr.TLSClientConfig.InsecureSkipVerify = true
 	}
 
