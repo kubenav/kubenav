@@ -86,7 +86,7 @@ We are using `gofmt` to format the Go code.
 
 ### Working with the Flutter Code
 
-In the following section we descibe how to use the Flutter code for the app.
+In the following section we describe how to use the Flutter code for the app.
 When working with the Flutter code ensure that there are no linting errors when
 you commit your code and that you have sorted all imports.
 
@@ -185,7 +185,7 @@ build and run the app on this device:
 flutter run --release --device-id=00008027-0004785E0A31002E
 ```
 
-With the above command we can also savely quit the terminal process (by pressing
+With the above command we can also safely quit the terminal process (by pressing
 `q`) and continue testing on the device is not connected to our development
 machine.
 
