@@ -150,26 +150,46 @@ double cpuMetricsStringToDouble(String metric) {
   return double.parse(metric) * 1000 * 1000 * 1000;
 }
 
+/// [_memoryUnits] contains the number of bytes for all units, which can be used
+/// for the memory in Kubernetes. See
+/// https://kubernetes.io/docs/reference/kubernetes-api/common-definitions/quantity/
+const _memoryUnits = <String, double>{
+  'm': 1 / 1000,
+  '': 1,
+  'k': 1000,
+  'M': 1000.0 * 1000,
+  'G': 1000.0 * 1000 * 1000,
+  'T': 1000.0 * 1000 * 1000 * 1000,
+  'P': 1000.0 * 1000 * 1000 * 1000 * 1000,
+  'E': 1000.0 * 1000 * 1000 * 1000 * 1000 * 1000,
+  'Ki': 1024,
+  'Mi': 1024.0 * 1024,
+  'Gi': 1024.0 * 1024 * 1024,
+  'Ti': 1024.0 * 1024 * 1024 * 1024,
+  'Pi': 1024.0 * 1024 * 1024 * 1024 * 1024,
+  'Ei': 1024.0 * 1024 * 1024 * 1024 * 1024 * 1024,
+  'ki': 1024,
+  'mi': 1024.0 * 1024,
+  'gi': 1024.0 * 1024 * 1024,
+};
+
+/// [_memoryRegExp] splits a memory metric into the number, which can contain an
+/// exponent (e.g. `1e9`), and the unit.
+final _memoryRegExp = RegExp(r'^(\d*\.?\d+(?:[eE][+-]?\d+)?)([a-zA-Z]*)$');
+
 /// [memoryMetricsStringToDouble] converts the given [metric] `String` into an
-/// `double` value. The `double` value uses the smalles unit for Memory `Ki`.
+/// `double` value. The `double` value uses `Ki` as unit. If the [metric] is
+/// invalid the function returns `0`.
 double memoryMetricsStringToDouble(String metric) {
-  if (metric == '') {
+  final match = _memoryRegExp.firstMatch(metric);
+  final value = double.tryParse(match?.group(1) ?? '');
+  final unit = _memoryUnits[match?.group(2)];
+
+  if (value == null || unit == null) {
     return 0;
   }
 
-  if (metric.endsWith('Ki') || metric.endsWith('ki')) {
-    return double.parse(metric.substring(0, metric.length - 2));
-  }
-
-  if (metric.endsWith('Mi') || metric.endsWith('mi')) {
-    return double.parse(metric.substring(0, metric.length - 2)) * 1024;
-  }
-
-  if (metric.endsWith('Gi') || metric.endsWith('gi')) {
-    return double.parse(metric.substring(0, metric.length - 2)) * 1024 * 1024;
-  }
-
-  return 0;
+  return value * unit / 1024;
 }
 
 /// [formatCpuMetric] format a CPU metric value as it is returned by the
