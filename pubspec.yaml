@@ -40,29 +40,29 @@ dependencies:
   chopper: ^8.7.1
   code_text_field: ^1.0.2
   collection: ^1.19.0
-  cupertino_ui: ^1.1.7
-  file_picker: ^13.4.1
+  cupertino_ui: ^1.1.8
+  file_picker: ^13.6.3
   fl_chart: ^1.3.2
   flutter_markdown: ^0.7.7
   flutter_native_splash: ^2.4.7
   flutter_secure_storage: ^11.2.0
-  flutter_slidable: ^5.2.0
+  flutter_slidable: ^5.3.0
   flutter_svg: ^2.5.1
   highlight: ^0.7.0
-  http: ^1.6.0
-  in_app_purchase: ^3.3.1
+  http: ^1.7.0
+  in_app_purchase: ^3.3.2
   intl: ^0.20.2
   json_annotation: ^4.11.0
   json_path: ^0.9.0
   jwt_decode: ^0.3.1
-  local_auth: ^3.0.1
-  material_ui: ^1.11.1
+  local_auth: ^3.0.4
+  material_ui: ^1.14.0
   package_info_plus: ^10.2.2
-  path_provider: ^2.1.5
-  provider: ^6.1.5
+  path_provider: ^2.1.7
+  provider: ^6.1.6
   quick_actions: ^1.1.0
   url_launcher: ^6.3.3
-  uuid: ^4.5.3
+  uuid: ^4.7.0
   web_socket_channel: ^3.0.3
   xterm:
     git:
@@ -80,7 +80,7 @@ dev_dependencies:
   # rules and activating additional ones.
   flutter_lints: ^6.0.0
 
-  build_runner: ^2.16.2
+  build_runner: ^2.17.2
   chopper_generator: ^8.6.1
   flutter_launcher_icons: ^0.14.4
   json_serializable: ^6.15.2
