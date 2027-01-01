@@ -25,7 +25,7 @@ jobs:
           cache-dependency-path: go.sum
 
       - name: Lint Go
-        uses: golangci/golangci-lint-action@v9
+        uses: golangci/golangci-lint-action@v10
 
       - name: Generate Bindings
         run: |
@@ -118,7 +118,7 @@ jobs:
           cache-dependency-path: go.sum
 
       - name: Lint Go
-        uses: golangci/golangci-lint-action@v9
+        uses: golangci/golangci-lint-action@v10
 
       - name: Generate Bindings
         run: |
